@@ -6990,14 +6990,44 @@ html body .tf-correction-report{margin:5px 0 12px;padding:10px 12px;border-inlin
 })();
 
 </script>
+<!-- v627 --><style id="lsLogoCss627" data-ls-author-only="true">
+/* v627 — the mark of the Course Hub. A pen point draws the C, comes to rest in its opening, and the book in the middle opens.
+   Without its animations every part stands where it ends, so a browser that wants less motion shows the finished mark.
+   --lt shifts the whole performance in time: the welcome screen takes it over from the loading screen without a second start. */
+.hl{--lt:0ms;display:block;overflow:visible;color:#fff}
+.hl *{transform-box:view-box;transform-origin:48px 48px}
+.hl-ring{fill:none;stroke:currentColor;stroke-width:6.5;stroke-linecap:round;stroke-dasharray:1 2;animation:hlDraw 1.1s cubic-bezier(.55,.05,.35,1) calc(.15s + var(--lt)) backwards}
+.hl-pen{fill:var(--hl-pen,#f2c46d);animation:hlPen 1.7s calc(.15s + var(--lt)) backwards}
+.hl-page{fill:color-mix(in srgb,currentColor 15%,transparent);stroke:currentColor;stroke-width:2.8;stroke-linejoin:round;animation:hlOpen .75s cubic-bezier(.25,1.35,.45,1) calc(1.05s + var(--lt)) backwards}
+.hl-text{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.72;stroke-dasharray:1 2;animation:hlDraw .5s ease-out calc(1.6s + var(--lt)) backwards}
+.hl-text+.hl-text{animation-delay:calc(1.72s + var(--lt))}
+.hl-leaf{fill:color-mix(in srgb,currentColor 30%,transparent);stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;opacity:0;animation:hlTurn 6.5s ease-in-out calc(3.2s + var(--lt)) infinite}
+.hl.is-still .hl-leaf{animation:none}
+.hl.is-busy .hl-leaf{animation:hlLeaf 1.5s ease-in-out calc(1.9s + var(--lt)) infinite}
+@keyframes hlDraw{from{stroke-dashoffset:1}}
+@keyframes hlPen{0%{transform:rotate(318deg);animation-timing-function:cubic-bezier(.55,.05,.35,1)}64.7%{transform:rotate(42deg);animation-timing-function:cubic-bezier(.2,.8,.3,1.3)}100%{transform:rotate(0deg)}}
+@keyframes hlOpen{from{transform:scaleX(0);opacity:0}30%{opacity:1}}
+@keyframes hlTurn{0%{opacity:0;transform:scaleX(1)}1%{opacity:1;transform:scaleX(1)}6%{transform:scaleX(.04) skewY(-9deg)}11%{opacity:1;transform:scaleX(-1)}12%,100%{opacity:0;transform:scaleX(-1)}}
+@keyframes hlLeaf{0%{opacity:0;transform:scaleX(1)}8%{opacity:1;transform:scaleX(1)}38%{transform:scaleX(.04) skewY(-9deg)}68%{opacity:1;transform:scaleX(-1)}78%,100%{opacity:0;transform:scaleX(-1)}}
+@keyframes hlWord{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.hl.hl *{animation:none}}
+/* while the file loads */
+#lsBootLogo{display:none}
+html.ls-boot493:not(.ls-studio-shut):not(.gh-athome) #lsBootLogo{position:fixed;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:22px;pointer-events:none;color:#3d4a80;background:#f1f3fb;font:800 30px/1 'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;letter-spacing:-.02em}
+#lsBootLogo .hl{color:#3d4a80;--hl-pen:#d99b2b}
+html.ls-web:not(.ls-studio-shut):not(.gh-athome) #lsBootLogo{color:#fff;background:linear-gradient(150deg,#56629a 0%,#3d4a80 45%,#28315a 100%)}
+html.ls-web #lsBootLogo .hl{color:#fff;--hl-pen:#f2c46d}
+#lsBootLogo span{animation:hlWord .6s cubic-bezier(.2,.7,.2,1) 1.2s backwards}
+@media (prefers-reduced-motion:reduce){#lsBootLogo span{animation:none}}
+@media print{#lsBootLogo{display:none!important}}
+</style><!-- /v627 -->
 <!-- v493 head -->
 <style id="lsV493StartCss">
 /* v493 — the Course Hub is the start screen: Lecture Studio's bar and workspace are not shown until it is opened
    from its card. They keep their place in the layout (visibility, not display), so nothing is measured wrongly. */
 html.ls-boot493 #topbar,html.ls-boot493 #editorMain,
 html.ls-studio-shut #topbar,html.ls-studio-shut #editorMain,html.ls-studio-shut body>.v7-rail{visibility:hidden!important;pointer-events:none!important}
-/* while the file wakes up */
-html.ls-boot493:not(.ls-studio-shut) #editor::before{content:"Course Hub";position:fixed;inset:0;display:grid;place-items:center;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8a8fa6;pointer-events:none}
+/* while the file wakes up: the mark, see lsLogoCss627 */
 /* between the hub and whatever it started */
 #lsStudioShut{position:fixed;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
 #lsStudioShut[hidden]{display:none}
@@ -7008,10 +7038,11 @@ html.ls-boot493:not(.ls-studio-shut) #editor::before{content:"Course Hub";positi
 @media (prefers-reduced-motion:reduce){#lsStudioShut .ss-back{animation-duration:.01s}}
 @media print{#lsStudioShut{display:none!important}}
 </style>
-<script id="lsV493StartBoot">(function(){var d=document.documentElement;try{if((window.__LSBOOT&&window.__LSBOOT.student)||window.top!==window){d.classList.remove("ls-boot493","ls-studio-shut");return;}}catch(e){d.classList.remove("ls-boot493","ls-studio-shut");return;}d.classList.add("ls-boot493");window.__lsBoot493=setTimeout(function(){d.classList.remove("ls-boot493");},15000);})();</script>
+<script id="lsV493StartBoot">(function(){var d=document.documentElement;try{if((window.__LSBOOT&&window.__LSBOOT.student)||window.top!==window){d.classList.remove("ls-boot493","ls-studio-shut");return;}}catch(e){d.classList.remove("ls-boot493","ls-studio-shut");return;}d.classList.add("ls-boot493");if(/^https?:$/.test(location.protocol))d.classList.add("ls-web");window.__lsBoot493=setTimeout(function(){d.classList.remove("ls-boot493");},15000);})();</script>
 <!-- /v493 head -->
 </head>
 <body>
+<!--LS298_HTML_BEGIN--><div data-ls-author-ui="true" id="lsBootLogo" aria-hidden="true"><svg class="hl" viewBox="0 0 96 96" width="132" height="132" aria-hidden="true" focusable="false"><path class="hl-ring" pathLength="1" d="M74.753 23.911A36 36 0 1 0 74.753 72.089"/><path class="hl-page" d="M48 39.5C43.5 36 37 35.2 31 36.4V59.4C37 58.2 43.5 59 48 62.5Z"/><path class="hl-page" d="M48 39.5C52.5 36 59 35.2 65 36.4V59.4C59 58.2 52.5 59 48 62.5Z"/><path class="hl-text" pathLength="1" d="M35.6 43C38.4 42.8 41 43.4 43.4 44.7"/><path class="hl-text" pathLength="1" d="M35.6 49.4C38.4 49.2 41 49.8 43.4 51.1"/><path class="hl-leaf" d="M48 39.5C52.5 36 59 35.2 65 36.4V59.4C59 58.2 52.5 59 48 62.5Z"/><g class="hl-pen"><circle cx="84" cy="48" r="5.4"/></g></svg><span>Course Hub</span></div><!--LS298_HTML_END-->
 
 <!-- ================= EDITOR ================= -->
 <!--LS298_HTML_BEGIN--><div data-ls-author-ui="true" id="editor">
@@ -9558,6 +9589,7 @@ function openMergeDialog(theirs, fname) {/*LS298_AUTHOR_BEGIN*/
   wrap.appendChild(card);
 /*LS298_AUTHOR_END*/}
 function editorName() {/*LS298_AUTHOR_BEGIN*/
+  if (window.lsGit && lsGit.me) return lsGit.me.name;   /* v627: signed in on GitHub */
   if (!state.settings.editorName) {
     const n = prompt("Your name for edit stamps (shown when merging with a colleague's copy):", "");
     state.settings.editorName = (n || "unnamed").trim();
@@ -9570,7 +9602,7 @@ function snapshot() {
   const now = lsEditorSnapshots.stringify(state);
   if (now !== lastSnap) {
     const u = state.units && state.units[curUnit];
-    if (u && !u._revision) u.__ed = { by: state.settings.editorName || "", at: Date.now() };
+    if (u && !u._revision) u.__ed = { by: window.lsGit && lsGit.me && lsGit.me.name || state.settings.editorName || "", at: Date.now() };
     undoStack.push(lastSnap);
     if (undoStack.length > 60) undoStack.shift();
     /* The edit stamp is part of the saved course too.  Keeping the pre-stamp
@@ -10094,7 +10126,7 @@ document.addEventListener("DOMContentLoaded", () => {
      both modes retain a pristine DOM
      clone (text storage is shared by the browser) and turn it into a string only
      when an export actually asks for it. */
-  try { TEMPLATE_ROOT = document.documentElement.cloneNode(true); /* v493: where the teacher happens to be is not part of the file */ /*LS298_AUTHOR_BEGIN*/TEMPLATE_ROOT.classList.remove("gh-athome");/*LS298_AUTHOR_END*/TEMPLATE_ROOT.classList.remove("ls-boot493","ls-studio-shut"); if(!TEMPLATE_ROOT.getAttribute("class"))TEMPLATE_ROOT.removeAttribute("class"); const embedded=TEMPLATE_ROOT.querySelector('#lecture-data');if(embedded)embedded.textContent=''; TEMPLATE_ROOT.querySelectorAll('link[data-ls-runtime]').forEach(n=>n.remove()); } catch (e) { TEMPLATE_ROOT = null; }
+  try { TEMPLATE_ROOT = document.documentElement.cloneNode(true); /* v493: where the teacher happens to be is not part of the file */ /*LS298_AUTHOR_BEGIN*/TEMPLATE_ROOT.classList.remove("gh-athome","ls-web");TEMPLATE_ROOT.querySelectorAll("#lsWelcome").forEach(n=>n.remove());/* v627: the welcome screen, with names of editors and courses, is never part of a file *//*LS298_AUTHOR_END*/TEMPLATE_ROOT.classList.remove("ls-boot493","ls-studio-shut"); if(!TEMPLATE_ROOT.getAttribute("class"))TEMPLATE_ROOT.removeAttribute("class"); const embedded=TEMPLATE_ROOT.querySelector('#lecture-data');if(embedded)embedded.textContent=''; TEMPLATE_ROOT.querySelectorAll('link[data-ls-runtime]').forEach(n=>n.remove()); } catch (e) { TEMPLATE_ROOT = null; }
   if (state && Array.isArray(state.pages)) { // migrate v1 project
     state.units = [{ id: "demo-13", title: "Lecture 1", pages: state.pages }];
     delete state.pages;
@@ -144567,22 +144599,116 @@ body.darkmode .ghw .ghw-note.is-bad{color:#f0a98a}
 .ghw-bar{height:2px;margin:4px 0 6px;overflow:hidden;background:var(--p-line)}
 .ghw-bar>i{display:block;width:34%;height:100%;background:var(--p-ac);animation:ghRun 1.3s ease-in-out infinite}
 @keyframes ghRun{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
-/* the start page of the online editor */
-html.gh-athome body{overflow:hidden}
-.gh-back:not(.is-home)>.ghh{display:none}
 .ghw-body>.pl5-btn{align-self:flex-start}
-html.gh-athome body>:not(.gh-back):not(script):not(style){display:none!important}
-.gh-back.is-home{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:26px;padding:0 16px 40px;overflow:auto;background:linear-gradient(105deg,color-mix(in srgb,var(--v1,#3d4a80) 88%,#fff),var(--v1,#3d4a80) 45%,color-mix(in srgb,var(--v1,#3d4a80) 68%,#0b1026)) top/100% 232px no-repeat,var(--bg,#f3f4fb);backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
-body.darkmode .gh-back.is-home{background-color:var(--bg,#17131f)}
-.ghh{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:min(680px,100%);margin:62px 0 0;color:#fff;flex:none}
-.ghh-i{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgb(255 255 255/.28);border-radius:9px}
-.ghh b{display:block;font:700 30px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.2px}
-.ghh small{display:block;margin-top:4px;font-size:13.5px;color:rgb(255 255 255/.86)}
-.gh-back.is-home>.ghw{width:min(680px,100%);max-height:none;flex:none;box-shadow:0 14px 40px -18px rgb(14 20 50/.4);animation:none}
-.gh-back.is-home .ghw-body{overflow:visible;padding-bottom:20px}
-.ghw .ghw-more{border-top:1px solid var(--p-line);padding-top:6px}
-.ghw .ghw-more .ghw-row{border-bottom:0;min-height:50px}
-@media (max-width:560px){.gh-back.is-home{gap:18px;padding:0 12px 24px;background-size:100% 170px,auto}.ghh{margin-top:26px}.ghh b{font-size:24px}}
+/* v627 — the welcome screen of the online editor: signing in, and the courses as covers. It keeps the hub's own colours, whatever course is open behind it. */
+html.gh-athome body{overflow:hidden}
+html.gh-athome body>:not(.gh-back):not(.whub):not(script):not(style){display:none!important}
+.ghw .hl{color:oklch(from var(--p-ac) clamp(var(--rl0,0),l,var(--rl1,.515)) c h);--hl-pen:#d99b2b;margin:6px auto 2px}
+.whub{--w:#3d4a80;--w-deep:#28315a;--w-ink:#141a33;--w-soft:#5a5f70;--w-line:#d8dbe6;--w-card:#fff;--w-bg:#f1f3fb;--w-act:#3d4a80;--w-gold:#f2c46d;--w-bad:#a5431f;
+ --w-font:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--w-head:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+ position:fixed;inset:0;z-index:300800;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--w-bg);color:var(--w-ink);font:400 15px/1.5 var(--w-font);text-align:left}
+body.darkmode .whub{--w-ink:#eceefb;--w-soft:#adb2ca;--w-line:#363c58;--w-card:#1f2439;--w-bg:#141828;--w-act:#aab4e6;--w-bad:#f0a98a}
+.whub *,.whub *::before,.whub *::after{box-sizing:border-box}
+.whub [hidden]{display:none!important}
+.whub:focus,.whub h1:focus{outline:none}
+.whub h1,.whub h2,.whub h3,.whub p{margin:0;padding:0;text-transform:none}
+.whub h1,.whub h2,.whub h3{font-family:var(--w-head);letter-spacing:-.02em}
+.whub a{color:var(--w-act);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.whub :focus-visible{outline:3px solid var(--w-gold);outline-offset:2px}
+.whub-btn.whub-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:0;padding:8px 16px;border:1px solid var(--w-line);border-radius:10px;background:var(--w-card);color:var(--w-ink);font:650 14px/1.2 var(--w-font);cursor:pointer;box-shadow:none;white-space:nowrap;transition:background .15s,border-color .15s,filter .15s}
+.whub-btn.is-main{border-color:#3d4a80;background:#3d4a80;color:#fff}
+.whub-btn.is-glass{border-color:rgb(255 255 255/.26);background:rgb(255 255 255/.1);color:#fff}
+.whub-btn:disabled{opacity:.6;cursor:default}
+@media (hover:hover){.whub-btn:hover:not(:disabled){border-color:var(--w-act)}.whub-btn.is-main:hover:not(:disabled){filter:brightness(1.14)}.whub-btn.is-glass:hover{background:rgb(255 255 255/.2);border-color:rgb(255 255 255/.4)}}
+/* the slate-blue ground with the rings of the hub's banner */
+.whub-sky{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgb(138 147 194/.5),transparent 58%),linear-gradient(150deg,#56629a 0%,var(--w) 45%,var(--w-deep) 100%)}
+.whub-sky::before{content:"";position:absolute;z-index:-1;right:-120px;top:-300px;width:560px;height:560px;border-radius:50%;border:1px solid rgb(255 255 255/.16);box-shadow:0 0 0 52px rgb(255 255 255/.035),0 0 0 104px rgb(255 255 255/.03);pointer-events:none}
+/* before signing in */
+.whub-sign{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:center;gap:40px clamp(40px,7vw,110px);min-height:100%;padding:48px max(28px,calc((100% - 1080px)/2))}
+.whub-sign::before{left:-170px;right:auto;top:auto;bottom:-360px;width:760px;height:760px}
+.whub-brand{display:grid;justify-items:start;gap:26px}
+.whub-brand h1{font-size:clamp(40px,5.4vw,68px);font-weight:800;line-height:1.02;color:#fff}
+.whub-brand p{margin-top:14px;max-width:26em;font-size:18px;line-height:1.5;color:rgb(255 255 255/.86)}
+.whub-card{align-self:center;padding:28px;border-radius:18px;background:var(--w-card);color:var(--w-ink);box-shadow:0 34px 70px -34px rgb(8 12 34/.75)}
+.whub-card h2{font-size:23px;font-weight:800;line-height:1.2}
+.whub-card>p{margin-top:5px;color:var(--w-soft);font-size:14.5px}
+.whub-f{display:block;margin-top:16px;font-weight:400}
+.whub-f>span{display:block;margin-bottom:6px;font-size:13.5px;font-weight:650}
+.whub .whub-in{display:block;width:100%;height:46px;margin:0;padding:0 13px;border:1px solid color-mix(in srgb,var(--w-ink) 28%,transparent);border-radius:10px;background:color-mix(in srgb,var(--w-ink) 2.5%,var(--w-card))!important;color:var(--w-ink)!important;font:400 16px/1.2 var(--w-font);box-shadow:none}
+.whub .whub-in::placeholder{color:var(--w-soft);opacity:.85}
+.whub .whub-in:focus{outline:2px solid var(--w-act);outline-offset:0;border-color:var(--w-act)}
+.whub-tick{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:14px;font-weight:400;line-height:1.45;cursor:pointer}
+.whub-tick input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#3d4a80}
+.whub-tick small{display:block;font-size:13px;color:var(--w-soft)}
+.whub-say{margin-top:12px!important;font-size:14px;color:var(--w-soft)}
+.whub-say:empty{display:none}
+.whub-say.is-bad{color:var(--w-bad)!important;font-weight:600}
+.whub-act{display:flex;gap:10px;margin-top:18px}.whub-act .is-main{flex:1;min-height:46px;font-size:15px}
+.whub-help{margin-top:20px;border-top:1px solid var(--w-line)}
+.whub-help details{border-bottom:1px solid var(--w-line)}
+.whub-help details:last-child{border-bottom:0;margin-bottom:-10px}
+.whub-help summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 2px;font-size:14.5px;font-weight:650;cursor:pointer;list-style:none}
+.whub-help summary::-webkit-details-marker{display:none}
+.whub-help summary svg{flex:none;color:var(--w-soft);transition:transform .2s}
+.whub-help details[open] summary svg{transform:rotate(90deg)}
+.whub-help ol{margin:0 0 14px;padding:0 0 0 22px;font-size:14px;line-height:1.55}
+.whub-help li{margin:0 0 8px;padding-left:4px}.whub-help li::marker{font-weight:700;color:var(--w-act)}
+.whub-help .whub-fine{margin:0 0 14px 22px;font-size:13px;color:var(--w-soft)}
+.whub-help .whub-tick{margin:0 0 16px 22px}
+/* signed in */
+.whub-in-w{width:min(1140px,100% - 48px);margin:0 auto}
+.whub-top{display:flex;align-items:center;gap:12px;padding:20px 0 0}
+.whub-name{margin-right:auto;font:800 19px/1.1 var(--w-head);letter-spacing:-.02em}
+.whub-name small{display:block;margin-top:4px;font:400 13px/1.2 var(--w-font);letter-spacing:0;color:rgb(255 255 255/.82)}
+.whub-me{display:flex;align-items:center;gap:10px;padding-left:12px;border-left:1px solid rgb(255 255 255/.22);font-size:14px;font-weight:650;line-height:1.25}
+.whub-me>span:last-child{max-width:180px;overflow-wrap:anywhere}
+.whub .whub-out{display:block;margin:1px 0 0;padding:3px 0;border:0;background:none;color:rgb(255 255 255/.86);font:400 13px/1.2 var(--w-font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none}
+.whub-face{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;width:var(--f,38px);height:var(--f,38px);border-radius:50%;background:var(--fc,#56629a);color:#fff;font:700 calc(var(--f,38px)*.36)/1 var(--w-font)}
+.whub-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.whub-faces{display:inline-flex}.whub-faces .whub-face{box-shadow:0 0 0 2px var(--ring,var(--w-card))}.whub-faces .whub-face+.whub-face{margin-left:calc(var(--f,38px)*-.12)}
+.whub-hello{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding:46px 0 44px}
+.whub-hello h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;line-height:1.08;color:#fff;text-wrap:balance}
+.whub-hello h1+p{margin-top:10px;font-size:16px;color:rgb(255 255 255/.88)}
+.whub-team{display:flex;align-items:center;gap:14px;--ring:#3a4679;--f:34px}
+.whub-team p{max-width:270px;font-size:13.5px;line-height:1.45;color:rgb(255 255 255/.9)}
+.whub-body{padding:28px 0 64px}
+.whub-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.whub-bar h2{margin-right:auto;font-size:21px;font-weight:800}
+.whub-note{margin:0 0 18px!important;padding:11px 14px!important;border:1px solid var(--w-line);border-radius:10px;background:var(--w-card);font-size:14px}
+.whub-note.is-bad{color:var(--w-bad);font-weight:600}
+.whub-note .whub-btn{margin:10px 10px 0 0}
+.whub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;margin:0;padding:0;list-style:none}
+.whub-grid>li{display:grid;margin:0;padding:0;animation:whubRise .55s cubic-bezier(.2,.7,.2,1) calc(var(--i,0)*70ms) backwards}
+@keyframes whubRise{from{opacity:0;transform:translateY(16px)}}
+.whub .whub-course{display:flex;flex-direction:column;width:100%;min-height:248px;margin:0;padding:0;overflow:hidden;border:1px solid var(--w-line);border-radius:14px;background:var(--w-card);color:var(--w-ink);font:400 14px/1.45 var(--w-font);text-align:left;white-space:normal;cursor:pointer;box-shadow:0 10px 26px -20px rgb(20 26 51/.5);transition:transform .2s,box-shadow .2s,border-color .2s}
+/* the cover: the course's banner in small, in its own colour */
+.whub-cover{--c1:oklch(from var(--c) min(l,.47) c h);position:relative;isolation:isolate;overflow:hidden;flex:1 1 auto;display:flex;align-items:flex-end;min-height:158px;padding:20px;color:#fff;
+ background:radial-gradient(110% 130% at 100% 0%,color-mix(in srgb,var(--c1) 66%,#fff),transparent 58%),linear-gradient(150deg,color-mix(in srgb,var(--c1) 88%,#fff),var(--c1) 48%,color-mix(in srgb,var(--c1) 66%,#0b0f22))}
+.whub-cover::before{content:"";position:absolute;z-index:-1;left:var(--x,70%);top:var(--y,-40%);width:210px;height:210px;border:1px solid rgb(255 255 255/.2);border-radius:50%;box-shadow:0 0 0 24px rgb(255 255 255/.045),0 0 0 48px rgb(255 255 255/.035);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.whub-cover i{position:absolute;z-index:-1;right:14px;top:4px;font:800 128px/1 var(--w-head);font-style:normal;color:transparent;-webkit-text-stroke:1.4px rgb(255 255 255/.26)}
+.whub-cover b{font:800 22px/1.18 var(--w-head);letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 14px rgb(0 0 0/.28);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.whub-info{display:flex;align-items:center;gap:12px;min-height:80px;padding:13px 14px 13px 18px}
+.whub-info>span:first-child{flex:1;min-width:0}
+.whub-info b{display:block;font-weight:650;font-size:14px}
+.whub-last{min-height:22px;display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--w-soft);--f:22px}
+.whub-go{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c1x,#3d4a80);color:#fff;transition:transform .2s}
+.whub-now{flex:none;padding:5px 10px;border-radius:7px;background:#fce9c4;color:#6b4300;font-size:12.5px;font-weight:700}
+.whub-course:has(.whub-now){cursor:default}
+@media (hover:hover){.whub .whub-course:hover:not(:disabled){transform:translateY(-4px);border-color:color-mix(in srgb,var(--c,#3d4a80) 55%,var(--w-line));box-shadow:0 26px 44px -28px rgb(20 26 51/.65)}.whub-course:hover .whub-cover::before{transform:scale(1.16)}.whub-course:hover .whub-go{transform:translateX(3px)}}
+.whub .whub-course.is-new{align-items:center;justify-content:center;gap:10px;border:1.5px dashed color-mix(in srgb,var(--w-ink) 30%,transparent);background:transparent;box-shadow:none;text-align:center;padding:24px}
+.is-new .whub-go{width:44px;height:44px}.is-new b{font:800 17px/1.2 var(--w-head)}.is-new small{font-size:13.5px;color:var(--w-soft)}
+.whub-wait .whub-cover,.whub-wait .whub-info{animation:whubWait 1.4s ease-in-out infinite alternate}
+.whub-wait .whub-course.whub-course{cursor:default}.whub-wait .whub-cover{--c:#8a93c2;opacity:.5}
+@keyframes whubWait{to{opacity:.28}}
+.whub-files{margin-top:34px}.whub-files h2{font-size:17px;font-weight:800}.whub-files p{margin:3px 0 12px;font-size:13.5px;color:var(--w-soft)}
+.whub-files div{display:flex;flex-wrap:wrap;gap:10px}
+.whub-files .whub-btn{white-space:normal;text-align:left}
+.whub.is-leaving{opacity:0;transition:opacity .28s;pointer-events:none}
+@media (max-width:860px){.whub-sign{grid-template-columns:minmax(0,1fr);align-content:start;justify-items:center;gap:26px;padding:34px 18px 40px}.whub-brand{justify-items:center;gap:14px;text-align:center}.whub-brand .hl{width:92px;height:92px}.whub-brand h1{font-size:38px}.whub-brand p{margin-top:8px;font-size:16px}.whub-card{width:min(460px,100%);padding:22px 20px}}
+@media (max-width:680px){.whub-in-w{width:calc(100% - 32px)}.whub-top{flex-wrap:wrap;padding-top:14px}.whub-me{order:9;width:100%;padding:12px 0 0;border-left:0;border-top:1px solid rgb(255 255 255/.18)}.whub-me>span:last-child{max-width:none;display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px}.whub .whub-out{min-height:40px}
+ .whub-hello{padding:28px 0}.whub-bar{flex-wrap:wrap}.whub-bar h2{flex:1 1 100%}.whub-bar .whub-btn{flex:1;min-height:44px}.whub-top .whub-btn{min-height:44px}.whub-t{display:none}.whub-course{min-height:220px}}
+@media (prefers-reduced-motion:reduce){.whub *,.whub *::before,.whub.is-leaving{animation:none!important;transition:none!important}}
+@media print{.whub{display:none!important}}
 /* in the Saving menu */
 .sv5 .gh-hint{margin:0 0 4px;padding:0;font-size:12px;line-height:1.45;color:color-mix(in srgb,var(--p-ink) 76%,transparent)}
 .gh-links{display:flex;flex-wrap:wrap;gap:2px;margin-left:20px}
@@ -144712,13 +144838,14 @@ function giveRecords(d,rec){
   return n>0;
 }
 const nice=v=>JSON.stringify(v,null,1)+"\n",clean=s=>str(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"course";
+const toneOf=()=>{try{const v=getComputedStyle(document.body).getPropertyValue("--v1").trim().toLowerCase();return /^#[0-9a-f]{6}$/.test(v)&&v!=="#3d4a80"?v:undefined;}catch(e){return undefined;}};
 /* cut now, while the state stands still; the slow part follows */
 function cut(){
   try{if(window.courseHub&&courseHub.flushProjectConfig)courseHub.flushProjectConfig();}catch(e){oops(e,"flush");}
   try{if(typeof prepareMatchingForSave==="function")prepareMatchingForSave();}catch(e){oops(e,"match");}
   if(!state.pid)ensurePid();
   const S=lsEditorSnapshots,text=S.stringify(state),media=new Map();S.ids(text).forEach(id=>media.set(id,S.value(id)));
-  return {pid:state.pid,text,media,sign:signOf(text),course:str(state.courseId),title:str(state.title)||"Course",at:Date.now(),records:!!set.records};
+  return {pid:state.pid,text,media,sign:signOf(text),course:str(state.courseId),title:str(state.title)||"Course",at:Date.now(),records:!!set.records,tone:toneOf()};
 }
 async function pieces(c){
   const names=new Map();for(const [id,v] of c.media){if(typeof v!=="string")throw new Stop("other","A picture could not be read.");names.set(id,await nameOf(id,v));}
@@ -144762,9 +144889,14 @@ async function project(key,repo){
   const p=(await ask("GET","/repos/"+repo,null,{key})).j;
   if(!p.private)throw new Stop("public","This project is public: everybody could read your course, with the exam questions. Choose a private project.");
   if(p.permissions&&!p.permissions.push)throw new Stop("right","This key may only read the project. It needs Contents: Read and write.");
-  return {repo:p.full_name,branch:p.default_branch||"main"};
+  return {repo:p.full_name,branch:p.default_branch||"main",admin:!p.permissions||!!p.permissions.admin};
 }
-async function safePlace(){if(Date.now()-checkedAt<36e5)return;const p=await project(set.key,set.repo);if(p.repo!==set.repo||p.branch!==set.branch){set.repo=p.repo;set.branch=p.branch;keep();head=null;}checkedAt=Date.now();}
+/* v627: whose key this is. Each editor has a key of their own, so GitHub notes under every save who made it */
+async function whoami(key){try{const u=obj((await ask("GET","/user",null,{key})).j);return u.login?{login:str(u.login),name:str(u.name)||str(u.login),pic:str(u.avatar_url)}:null;}catch(e){return null;}}
+const me=()=>set&&set.me&&set.me.login?set.me:null,isMe=p=>!!me()&&!!p&&str(p.login).toLowerCase()===me().login.toLowerCase(),by=()=>me()?{login:me().login,name:me().name}:undefined,other=p=>p&&p.login&&!isMe(p)?str(p.name||p.login):"";
+/* names and marks are saved by all editors of a project or by none: one editor without them would take them out for everybody */
+const keepsRecords=h=>{for(const f of h.tree.keys())if(/^saved-work\/[^/]+\/parts\/(classNames|courseHub\.(gradebook|examMarks))\.json$/.test(f))return true;return false;};
+async function safePlace(){if(Date.now()-checkedAt<36e5)return;const p=await project(set.key,set.repo);if(set.admin!==p.admin){set.admin=p.admin;keep();}if(p.repo!==set.repo||p.branch!==set.branch){set.repo=p.repo;set.branch=p.branch;keep();head=null;}checkedAt=Date.now();}
 const refPath=()=>R()+"/git/ref/heads/"+encodeURIComponent(set.branch);
 const README="# Course hub\n\nThis private project is kept by the course hub editor.\n\n- `saved-work`: the courses, saved while you edit. Please change nothing here by hand.\n- `master-files`: whole course files. Download one to open it without the internet. Course files you put here can be opened in the editor too.\n\nNothing here is shown to students.\n";
 async function lookUp(force){
@@ -144845,7 +144977,7 @@ async function push(c,note){
     if(t.length>6e5)entries.set(P+f,{sha:await sendBlob(await toB64(new Blob([t])),c.shas.get(f))});else entries.set(P+f,{text:t,own:c.shas.get(f)});}
   gone.forEach(f=>entries.set(P+f,null));
   const now0=new Map(c.shas);skip.forEach(f=>now0.delete(f));
-  const old=b.tree.has("about.json")?await about(b.tree):{},ab=nice({title:c.title,pid,course:c.course,at:c.at,of:await print(now0),gist:c.gist,lectures:c.lectures,pages:c.pages,sign:c.sign,big:c.big||undefined,ed:c.ed,complete:old.complete,completeAt:old.completeAt});entries.set(P+"about.json",{text:ab,own:await gitSha(utf(ab))});
+  const old=b.tree.has("about.json")?await about(b.tree):{},ab=nice({title:c.title,pid,course:c.course,at:c.at,of:await print(now0),gist:c.gist,lectures:c.lectures,pages:c.pages,sign:c.sign,big:c.big||undefined,ed:c.ed,by:by(),tone:c.tone,complete:old.complete,completeAt:old.completeAt});entries.set(P+"about.json",{text:ab,own:await gitSha(utf(ab))});
   await step(entries,note||(first?"First save of "+c.title:noteOf(c,ch.concat(gone))||"Small changes"),pid);
   const tree=new Map(c.shas);skip.forEach(f=>tree.delete(f));tree.set("about.json",head.tree.get(P+"about.json"));
   setBase(pid,{folder:b.folder,commit:head.commit,tree,sign:c.sign});await remember(pid,c.gist,head.commit);return ch.concat(gone);
@@ -144908,7 +145040,7 @@ async function look1(){
     else{far.push(...diff(c.shas,remote));if(!far.length){setBase(pid,{folder,commit:head.commit,tree:remote,sign:c.sign});now[pid]={at:ab.at,big:ab.big||0};ask0=null;fail=null;draw();return;}}
     const there={names:new Map(c.names)};if(far.length<60)await Promise.all(far.filter(f=>f.startsWith("lectures/")&&remote.has(f)).map(async f=>{const t=str(JSON.parse(await text(remote.get(f))).title)||"Lecture";there.names.set(f,t);if(!c.names.has(f))c.names.set(f,t);}));
     if(state.pid!==pid)return;
-    ask0={pid,folder,commit:head.commit,remote,base,open:!!base&&near.length>0,known:!!base,far,near,both,slip:!!base&&!old&&!open&&diff(base.tree,c.shas).length>0,cut:c,at:ab.at,made:Date.now()};fail=null;ask0.names=(l,far)=>noteOf(far?there:c,l);draw();
+    ask0={pid,folder,commit:head.commit,remote,base,open:!!base&&near.length>0,known:!!base,far,near,both,slip:!!base&&!old&&!open&&diff(base.tree,c.shas).length>0,cut:c,at:ab.at,by:other(ab.by),made:Date.now()};fail=null;ask0.names=(l,far)=>noteOf(far?there:c,l);draw();
   }catch(e){if(state.pid===pid)trouble(e,pid);}
 }
 /* both changed, but different lectures: the parts are put together */
@@ -144936,7 +145068,7 @@ async function settle(how){
         for(const f of near){const s=c.shas.get(f);if(f==="course.json"&&course){e.set(P+f,{text:course,own:await gitSha(utf(course))});want.set(f,e.get(P+f).own);continue;}
           if(!s){e.set(P+f,null);want.delete(f);}else{e.set(P+f,{sha:await sendBlob(await toB64(new Blob([c.files.get(f)])),s)});want.set(f,s);}}
         for(const [f,m] of c.blobs)if(!want.has(f)){if(![...head.tree.values()].includes(m.sha))await sendBlob(m.plain?await toB64(new Blob([m.val])):m.val.slice(m.val.indexOf(";base64,")+8),m.sha);e.set(P+f,{sha:m.sha});want.set(f,m.sha);}
-        const ab=await about(a.remote),info=nice(Object.assign({},ab,{title:c.title,at:Date.now(),of:"",sign:"",lectures:[...want.keys()].filter(f=>f.startsWith("lectures/")).length,ed:Object.assign({},ab.ed,Object.fromEntries(near.filter(f=>c.ed[f]).map(f=>[f,c.ed[f]])))}));e.set(P+"about.json",{text:info,own:await gitSha(utf(info))});
+        const ab=await about(a.remote),info=nice(Object.assign({},ab,{title:c.title,at:Date.now(),by:by(),of:"",sign:"",lectures:[...want.keys()].filter(f=>f.startsWith("lectures/")).length,ed:Object.assign({},ab.ed,Object.fromEntries(near.filter(f=>c.ed[f]).map(f=>[f,c.ed[f]])))}));e.set(P+"about.json",{text:info,own:await gitSha(utf(info))});
         bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});await step(e,"Put together: "+(noteOf(c,near)||"both versions"),a.pid);
         await fetchInto(within(head,a.folder),{pid:a.pid,folder:a.folder,commit:head.commit});}
       else{
@@ -144987,7 +145119,7 @@ async function leave(){
 }
 const loose=()=>{let p=false;try{p=lsPendingChanges();}catch(e){}return on()?dirty:p&&acted;};
 async function openCourse(x){
-  await leave();
+  await settled;await leave();
   return line(async()=>{try{say("Opening");await lookUp(true);
     if(x.folder){const was=x.pid&&state.courseId;let g=null;if(was&&!dirty){g=cut();await pieces(g);}const t=within(head,x.folder);await fetchInto(t,{pid:x.pid,folder:x.folder,commit:head.commit});if(g&&was===state.courseId)await remember(x.pid,g.gist,head.commit);}
     else{const b=(await ask("GET",R()+"/git/blobs/"+head.tree.get(FULL+x.file),null,{raw:true,long:true})).b,t=await b.text();const m=/<script type="application\/json" id="lecture-data">/.test(t);if(!m)throw new Stop("other","This file does not hold a course.");
@@ -144998,9 +145130,9 @@ async function openCourse(x){
 }
 const courses=()=>line(courses1);
 async function courses1(){
-  await safePlace();await lookUp(true);const out=[],full=new Set(),dirs=new Set();
+  await safePlace();await lookUp(true);if(hosted&&!set.records&&!set.recSet&&keepsRecords(head)){set.records=true;set.recNew=1;keep();}const out=[],full=new Set(),dirs=new Set();
   for(const f of head.tree.keys())if(f.startsWith(WORK)&&f.endsWith("/course.json"))dirs.add(f.slice(WORK.length).split("/")[0]);
-  await Promise.all([...dirs].map(async d=>{const a=await about(within(head,d));if(a.complete)full.add(a.complete);out.push({folder:d,pid:str(a.pid)||d.split("-").pop(),title:str(a.title)||d,at:+a.at||0,lectures:+a.lectures||0,pages:+a.pages||0});}));
+  await Promise.all([...dirs].map(async d=>{const a=await about(within(head,d));if(a.complete)full.add(a.complete);out.push({folder:d,pid:str(a.pid)||d.split("-").pop(),title:str(a.title)||d,at:+a.at||0,lectures:+a.lectures||0,pages:+a.pages||0,tone:/^#[0-9a-f]{6}$/i.test(str(a.tone))?a.tone:""});}));
   for(const f of head.tree.keys())if(f.startsWith(FULL)&&/\.html?$/i.test(f)&&!full.has(f.slice(FULL.length)))out.push({file:f.slice(FULL.length),title:f.slice(FULL.length).replace(/\.html?$/i,""),at:0});
   return out.sort((a,b)=>(b.at-a.at)||a.title.localeCompare(b.title));
 }
@@ -145069,7 +145201,7 @@ const exp0=window.lsExportData;window.lsExportData=function(student,given){const
 const imp0=window.importProject;window.importProject=function(){if(!quietly&&on()&&dirty&&!ask0&&pace())save();const was=state,r=imp0.apply(this,arguments);if(state!==was){window.__lsNoPid=!state.pid;if(!quietly){adopt();if(hosted&&set&&!athome)markOn();bases.delete(state.pid);current="";}}/* a file may be older than what this window knew: look again */if(!quietly)setTimeout(course,0);return r;};
 
 async function link(repo,key,o){
-  const p=await project(key,repo),again=!!set&&set.repo===p.repo;set={v:1,repo:p.repo,branch:p.branch,key,records:!!o.records,brief:!!o.brief,on:again?obj(set.on):{},ids:again?obj(set.ids):{}};
+  const p=await project(key,repo),who=await whoami(key),again=!!set&&set.repo===p.repo;set={v:1,repo:p.repo,branch:p.branch,admin:p.admin,key,me:who||undefined,records:!!o.records,brief:!!o.brief,on:again?obj(set.on):{},ids:again?obj(set.ids):{}};
   if(athome){keep();head=null;refTag="";past.clear();bases.clear();checkedAt=Date.now();fail=null;restUntil=0;return true;}
   head=null;refTag="";if(!again){past.clear();bases.clear();text0=null;}checkedAt=Date.now();fail=null;ask0=null;restUntil=0;adopt();markOn();current=state.pid;tries=0;draw();
   await look();if(again&&dirty&&!ask0&&!busy)await save({now:true});return true;
@@ -145079,9 +145211,9 @@ window.addEventListener("storage",e=>{try{
   if(e.storageArea!==localStorage||e.key!==null&&e.key!==SET||set&&set.brief)return;
   const n=load0(),was=set;if(JSON.stringify(n)===JSON.stringify(was))return;
   set=n;if(!n||!was||n.repo!==was.repo){head=null;refTag="";past.clear();bases.clear();text0=null;fail=null;ask0=null;}else if(n.key!==was.key){fail=null;restUntil=0;tries=0;}
-  draw();if(athome&&!win.hold)door(set?"list":"setup");
+  draw();if(home&&!(win&&win.hold)){if(win)shut();if(set)showHome();else if(athome)showHome();else homeOff();}
 }catch(x){oops(x,"storage");}});
-function unlink(){set=null;keep();head=null;bases.clear();fail=null;ask0=null;dirty=false;draw();}
+function unlink(){try{if(set)localStorage.setItem(LAST,set.repo);}catch(e){}set=null;keep();head=null;bases.clear();fail=null;ask0=null;dirty=false;draw();}
 function turn(yes){if(!set)return;ensurePid();if(yes)markOn();else{const o=Object.assign({},set.on);delete o[state.pid];set.on=o;keep();}fail=null;ask0=null;if(yes){current=state.pid;look();}else dirty=false;draw();}
 /* ---------- what the teacher sees ---------- */
 const E=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
@@ -145095,7 +145227,7 @@ function view(){
   if(!set)return {k:"off"};if(!on())return {k:"no",head:"This course is not saved on GitHub",detail:""};
   const n=obj(now[state.pid]),p=pace(),big=n.big?" "+count(n.big,"recording")+" too large for GitHub "+(n.big===1?"stays":"stay")+" in your file only.":"";
   if(step0)return {k:"saving",head:step0+"…",detail:"You can go on working."};
-  if(ask0)return ask0.open||!ask0.known?{k:"error",head:"Two different versions",detail:"Choose which one goes on. Until then nothing is sent to GitHub.",act:"Choose…"}:{k:"error",head:"GitHub has newer work",detail:"Saved "+when(ask0.at)+", on another computer or in another window.",act:"See it…"};
+  if(ask0)return ask0.open||!ask0.known?{k:"error",head:"Two different versions",detail:"Choose which one goes on. Until then nothing is sent to GitHub.",act:"Choose…"}:{k:"error",head:"GitHub has newer work",detail:"Saved "+when(ask0.at)+(ask0.by?" by "+ask0.by+".":", on another computer or in another window."),act:"See it…"};
   if(fail)return /^(net|busy|limit)$/.test(fail.kind)?{k:"pending",head:fail.kind==="net"?"Waiting for the internet":"Waiting for GitHub",detail:fail.message}:{k:"error",head:"Not saved on GitHub",detail:fail.message,act:/^(key|right|gone|public)$/.test(fail.kind)?"Put it right…":"Try again"};
   if(dirty)return {k:"pending",head:"Changes waiting for GitHub",detail:(p?"They are sent shortly after you stop.":"They are sent when you press Save now.")+big};
   return bases.has(state.pid)?{k:"saved",head:"Saved on GitHub",detail:(n.at?"The last change was saved "+when(n.at)+".":"Nothing is waiting.")+big}:{k:"saving",head:"Looking at GitHub…",detail:""};
@@ -145118,11 +145250,13 @@ const link0=(t,f)=>{const b=E("button","sv5-link gh-link",t);b.type="button";b.a
 
 /* ---------- the window ---------- */
 let win=null;
-function shut(){if(!win||win.hold||athome)return;const w=win;win=null;w.back.remove();draw();document.removeEventListener("keydown",w.keys,true);if(w.from&&w.from.isConnected)try{w.from.focus({preventScroll:true});}catch(e){}}
+function shut(){if(!win||win.hold)return;const w=win;win=null;w.back.remove();draw();document.removeEventListener("keydown",w.keys,true);if(w.from&&w.from.isConnected)try{w.from.focus({preventScroll:true});}catch(e){}}
 function door(name,o){
+  /* v627: online, the list of courses is the welcome screen; so is signing in, until a course is open */
+  if(hosted&&(name==="list"||name==="setup"&&athome)){if(win){win.hold=false;shut();}if(name==="setup")showHome({sign:true});else if(!home||home.dataset.view!=="courses"||o&&o.say)showHome(o);return;}
   if(!win){
     const back=E("div","pl5-back gh-back"),card=E("section","pl5 ghw");back.setAttribute("data-ls-keep-shape","1");back.setAttribute("data-ls-runtime","1");card.setAttribute("role","dialog");card.setAttribute("aria-modal","true");card.setAttribute("aria-labelledby","ghwTitle");card.tabIndex=-1;
-    if(athome){back.classList.add("is-home");const h=E("div","ghh"),i=E("span","ghh-i");i.innerHTML=pic('<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" stroke-width="2.6"/>',20);const hw=E("div");hw.append(E("b","","Course Hub"),E("small","","Editor for teachers"));h.append(i,hw);back.append(h);}back.append(card);win={back,card,from:document.activeElement,hold:false,keys:e=>{if(!win)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();shut();}
+    back.append(card);win={back,card,from:document.activeElement,hold:false,keys:e=>{if(!win)return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();shut();}
       else if(e.key==="Tab"){const f=[...card.querySelectorAll("button,input,a[href]")].filter(n=>!n.disabled&&n.offsetParent!==null);if(!f.length)return;const k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(k<0||k===f.length-1)){e.preventDefault();f[0].focus();}}}};
     back.addEventListener("mousedown",e=>{if(e.target===back)shut();});document.addEventListener("keydown",win.keys,true);document.body.append(back);
   }
@@ -145131,7 +145265,7 @@ function door(name,o){
 function frame(title,sub,back0){
   const h=E("header","pl5-head"),t=E("span","pl5-tile"),w=E("div","pl5-words"),ti=E("h2","pl5-title",title),x=E("button","pl5-x"),b=E("div","ghw-body"),f=E("footer","pl5-foot ghw-foot");ti.id="ghwTitle";t.innerHTML=pic(CLOUD,18);t.setAttribute("aria-hidden","true");
   if(back0){const k=E("button","pl5-x ghw-back");k.type="button";k.innerHTML=pic(BACK,17);k.setAttribute("aria-label","Back");k.title="Back";k.addEventListener("click",()=>door(back0));h.append(k);}else h.append(t);
-  if(athome)x.hidden=true;else win.back.classList.remove("is-home");x.type="button";x.innerHTML=pic(CROSS,15);x.setAttribute("aria-label","Close");x.title="Close (Esc)";x.addEventListener("click",shut);w.append(ti,E("p","pl5-sub",sub));h.append(w,x);win.card.replaceChildren(h,b,f);return {b,f};
+  x.type="button";x.innerHTML=pic(CROSS,15);x.setAttribute("aria-label","Close");x.title="Close (Esc)";x.addEventListener("click",shut);w.append(ti,E("p","pl5-sub",sub));h.append(w,x);win.card.replaceChildren(h,b,f);return {b,f};
 }
 const btn=(t,f,main)=>{const b=E("button","pl5-btn"+(main?" gh-main":""),t);b.type="button";b.addEventListener("click",f);return b;};
 const note=()=>{const n=E("p","ghw-note");n.setAttribute("role","status");return n;};
@@ -145141,10 +145275,10 @@ async function during(title,f,done){
   try{const r=await f();if(win)win.hold=false;if(done)done(r);else shut();return r;}catch(e){if(win){win.hold=false;VIEWS.sorry({title,text:e&&e.message||"This did not work."});}return null;}
 }
 const VIEWS={
-  wait(o){const {b,f}=frame(o.title,"One moment");f.remove();win.card.querySelector(".pl5-x").hidden=true;const n=E("p","ghw-wait","Working…");n.setAttribute("role","status");b.append(n);const bar=E("div","ghw-bar");bar.append(E("i"));b.append(bar);},
+  wait(o){const {b,f}=frame(o.title,"One moment");f.remove();win.card.querySelector(".pl5-x").hidden=true;const n=E("p","ghw-wait","Working…");n.setAttribute("role","status");if(hosted){b.append(mark(84,"is-busy"),n);n.style.textAlign="center";return;}b.append(n);const bar=E("div","ghw-bar");bar.append(E("i"));b.append(bar);},
   sorry(o){const {b,f}=frame(o.title,"This did not work");b.append(E("p","ghw-p",athome&&/^No connection/.test(o.text)?"No connection to GitHub. Check the internet, then try again.":o.text));f.append(E("span"),btn("Back to the courses",()=>door("list")));},
   setup(){
-    const {b,f}=athome?frame("Open your courses","They are in your private project on GitHub, and are saved there while you edit.",set?"list":""):frame("Save on GitHub","Your course is saved in a private project of your own while you edit. Students see nothing of it.",set?"list":"");
+    const {b,f}=frame("Save on GitHub","Your course is saved in a private project of your own while you edit. Students see nothing of it.",set?"list":"");
     const old=set||{},ol=E("ol","ghw-steps"),st=(t,...x)=>{const l=E("li"),d=E("div");d.append(E("b","",t),...x);l.append(d);ol.append(l);return d;},a=(t,u)=>{const n=E("a","ghw-a",t);n.href=u;n.target="_blank";n.rel="noopener noreferrer";return n;};
     const p=t=>E("p","ghw-p",t);
     const s1=p("Sign in to GitHub first; an account is free. ");s1.append(a("Open a new project","https://github.com/new?name=course-hub&visibility=private"),document.createTextNode(", check that Private is chosen, and press Create repository. A project you made before for this is fine too."));
@@ -145163,22 +145297,34 @@ const VIEWS={
       const bad=(t,i)=>{say0.textContent=t;say0.className="ghw-note is-bad";if(i)i.focus();};
       if(!/^[\w.-]+\/[\w.-]+$/.test(name))return bad("Put in the project with your name in front, as in the address: your-name/course-hub.",repo);if(!k)return bad("Paste the access key.",key);if(!/^[\x21-\x7e]{20,300}$/.test(k))return bad("This does not look like an access key. Copy it again, completely.",key);
       ok.disabled=true;say0.className="ghw-note";say0.textContent="Asking GitHub…";
-      try{await link(name,k,{records:rec.checked,brief:brief.checked});key.value="";if(!win)return;if(athome){startPage();return;}if(ask0){door("ask");return;}door("done");}
+      try{await link(name,k,{records:rec.checked,brief:brief.checked});key.value="";if(!win)return;if(ask0){door("ask");return;}door("done");}
       catch(e){ok.disabled=false;bad(e.message||"This did not work.",/key|Copy/.test(e.message)?key:repo);}
     }
   },
   done(){const {b,f}=frame("Connected",set.repo);b.append(E("p","ghw-p","“"+str(state.title||"Course")+"” is being saved there now. From now on your changes follow by themselves, shortly after you stop."),E("p","ghw-p",(fileOf()?"Your file on this computer keeps saving as before. ":"You can also keep a file on this computer: see the Saving menu. ")+"Students get nothing new until you export the student package, as you do now."),E("p","ghw-p","Other courses: open one, then switch on Save this course on GitHub in the Saving menu."));const ok=btn("Done",shut,true);ok.setAttribute("data-first","");f.append(E("span"),ok);},
-  off(){const {b,f}=frame("Disconnect from GitHub?",set?set.repo:"","setup");b.append(E("p","ghw-p","This browser forgets the project and the key. What is saved on GitHub stays there"+(athome?"":hosted?", but the course open now is then saved nowhere until you choose a file for it":", and your file goes on as before")+". To end the key itself, delete it on GitHub."));f.append(btn("Keep it",()=>door("list")),btn("Disconnect",()=>{unlink();if(athome)door("setup");else shut();},true));},
+  /* v627: somebody else can sign in afterwards */
+  off(){if(hosted){const p=me(),{b,f}=frame("Sign out?",p?p.name+" · "+set.repo:set.repo);
+      b.append(E("p","ghw-p",athome?"This browser forgets your access key. The courses stay on GitHub, and you or somebody else can sign in here again.":"The open course is saved on GitHub first. Then this browser forgets your access key, and you or somebody else can sign in here."),E("p","ghw-p","Recovery copies of courses that were open here stay in this browser for two weeks."));
+      const ok=btn("Sign out",()=>athome?(unlink(),shut(),showHome()):during("Signing out",async()=>{await leave();unlink();history.replaceState(null,"",location.pathname+location.search);location.reload();await wait(3e4);}),true);ok.setAttribute("data-first","");f.append(btn("Stay signed in",shut),ok);return;}
+    const {b,f}=frame("Disconnect from GitHub?",set?set.repo:"","setup");b.append(E("p","ghw-p","This browser forgets the project and the key. What is saved on GitHub stays there, and your file goes on as before. To end the key itself, delete it on GitHub."));f.append(btn("Keep it",()=>door("list")),btn("Disconnect",()=>{unlink();shut();},true));},
+  invite(){
+    const {b,f}=frame("Invite an editor",set.repo),ol=E("ol","ghw-steps"),st=(t,...x)=>{const l=E("li"),d=E("div");d.append(E("b","",t),...x);l.append(d);ol.append(l);},s1=E("p","ghw-p"),boss=set.repo.split("/")[0];
+    if(set.admin===false)s1.textContent="Only "+boss+" can do this: ask them to add your colleague to the project on GitHub.";
+    else{const a=E("a","ghw-a","Open the list of people");a.href="https://github.com/"+set.repo+"/settings/access";a.target="_blank";a.rel="noopener noreferrer";s1.append(a,document.createTextNode(", press Add people, and put in your colleague’s name on GitHub. If you are asked for a role, choose Write."));}
+    st("Add your colleague to the project",s1);
+    if(/^https?:$/.test(location.protocol)){const u=location.href.split("#")[0]+"#join="+set.repo,k=btn("Copy the link",async()=>{try{await navigator.clipboard.writeText(u);n.textContent="Copied.";}catch(e){n.textContent=u;}},true),n=note();k.style.marginTop="8px";k.setAttribute("data-first","");st("Send them this link",E("p","ghw-p","It opens this page with the project filled in, and explains how to get a key of their own."),k,n);}
+    else st("Give them this editor",E("p","ghw-p","They sign in with the project "+set.repo+" and a key of their own."));
+    b.append(ol,E("p","ghw-fine","An editor can open and change every course in this project. Never give away your own key: with a key of their own, GitHub shows who saved what."));f.append(E("span"),btn("Done",shut));
+  },
   list(o){
     if(!set){door("setup");return;}
-    const {b,f}=frame(hosted?"Your courses":"Your courses on GitHub",set.repo),l=E("div","ghw-list"),n=note();n.textContent="Reading the list…";if(o&&o.say)b.append(E("p","ghw-p",o.say));b.append(n,l);
-    if(hosted){const m=E("div","ghw-list ghw-more"),r=(i,t,x,go1)=>{const k=E("button","ghw-row"),w=E("span","ghw-w"),y=E("span","ghw-si");k.type="button";y.innerHTML=pic(i,18);w.append(E("b","",t),E("small","",x));k.append(y,w);k.addEventListener("click",go1);m.append(k);};r(PLUS,"New course","Empty, with one lecture",()=>door("fresh"));r(FILES,"Add course files…","Your master files from this computer, one or several",pickFiles);b.append(m);}
+    const {b,f}=frame("Your courses on GitHub",set.repo),l=E("div","ghw-list"),n=note();n.textContent="Reading the list…";if(o&&o.say)b.append(E("p","ghw-p",o.say));b.append(n,l);
     const s=btn("Settings",()=>door("more"));f.append(s,on()&&bases.has(state.pid)?btn("Older versions of this course",()=>door("old")):E("span"));
-    const mine=win;courses().then(x=>{if(win!==mine||mine.name!=="list")return;n.textContent=x.length?"":hosted?"No courses here yet. Add your course files, or begin a new course.":"No courses there yet.";n.hidden=!!x.length;let split=false;
+    const mine=win;courses().then(x=>{if(win!==mine||mine.name!=="list")return;n.textContent=x.length?"":"No courses there yet.";n.hidden=!!x.length;let split=false;
       x.forEach(c=>{const open=c.pid&&c.pid===state.pid;if(c.file&&!split){split=true;l.append(E("h3","ghw-h","Whole course files in master-files"));}
         const r=E("button","ghw-row"+(open?" is-on":"")),w=E("span","ghw-w");r.type="button";w.append(E("b","",c.title),E("small","",c.file?"Course file":[count(c.lectures,"lecture"),count(c.pages,"page"),c.at?"saved "+when(c.at):""].filter(Boolean).join(" · ")));r.append(w,open?E("span","ghw-now","Open now"):Object.assign(E("span","ghw-go"),{innerHTML:pic(GO,15)}));
-        if(open)r.disabled=true;else r.addEventListener("click",()=>athome?during("Opening “"+c.title+"”",()=>openCourse(c)):door("open",c));l.append(r);});},
-      e=>{if(win!==mine||mine.name!=="list")return;n.textContent=e.kind==="net"?"No connection to GitHub. Check the internet, then try again.":e.kind==="limit"||e.kind==="busy"?"GitHub does not answer just now. Try again in a moment.":e.message||"The list could not be read.";n.className="ghw-note is-bad";if(/^(net|busy|limit|other)$/.test(e.kind))n.after(btn("Try again",()=>{restUntil=0;if(athome)startPage();else door("list");}));if(/^(key|right|gone|public)$/.test(e.kind))b.append(btn("Put it right…",()=>door("setup")));});
+        if(open)r.disabled=true;else r.addEventListener("click",()=>door("open",c));l.append(r);});},
+      e=>{if(win!==mine||mine.name!=="list")return;n.textContent=e.kind==="net"?"No connection to GitHub. Check the internet, then try again.":e.kind==="limit"||e.kind==="busy"?"GitHub does not answer just now. Try again in a moment.":e.message||"The list could not be read.";n.className="ghw-note is-bad";if(/^(net|busy|limit|other)$/.test(e.kind))n.after(btn("Try again",()=>{restUntil=0;door("list");}));if(/^(key|right|gone|public)$/.test(e.kind))b.append(btn("Put it right…",()=>door("setup")));});
   },
   open(c){
     const {b,f}=frame("Open “"+c.title+"”?",c.at?"Saved "+when(c.at):"From master-files","list"),ln=loose();
@@ -145198,19 +145344,19 @@ const VIEWS={
         const r=E("button","ghw-row"+(i?"":" is-on")),w=E("span","ghw-w");r.type="button";w.append(E("b","",v.note),E("small","",t.split(" at ")[1]));r.append(w,i?Object.assign(E("span","ghw-go"),{innerHTML:pic(GO,15)}):E("span","ghw-now","Newest"));if(!i)r.disabled=true;else r.addEventListener("click",()=>door("back",v));l.append(r);});},
       e=>{if(win===mine){n.textContent=e.message||"The list could not be read.";n.className="ghw-note is-bad";}});
   },
-  back(v){const {b,f}=frame("Go back to this version?","Saved "+when(v.at),"old");b.append(E("p","ghw-p",v.note),E("p","ghw-p","The whole course goes back to how it was then. What you have now stays in this list as a version too, so you can return to it."));const ok=btn("Go back to it",()=>during("Going back",()=>goBack(v)),true);ok.setAttribute("data-first","");f.append(btn("Cancel",()=>door("old")),ok);},
+  back(v){const {b,f}=frame("Go back to this version?","Saved "+when(v.at),"old");b.append(E("p","ghw-p",v.note),E("p","ghw-p","The whole course goes back to how it was then. What you have now stays in this list as a version too, so you can return to it."));const ok=btn("Go back to it",()=>during("Going back",()=>goBack(v),()=>{shut();homeOff();}),true);ok.setAttribute("data-first","");f.append(btn("Cancel",()=>door("old")),ok);},
   more(){
     const {b,f}=frame("Settings",set.repo,"list"),n=note(),a=E("a","ghw-a","See the project on GitHub");a.href="https://github.com/"+set.repo;a.target="_blank";a.rel="noopener noreferrer";
     const l=E("label","sv5-opt ghw-t"),i=E("input"),x=E("span","sv5-box"),w=E("span","sv5-ow");i.type="checkbox";i.checked=!!set.records;x.innerHTML=pic('<path d="m5.5 12.5 4.2 4.2 8.8-9.4"/>',12);x.setAttribute("aria-hidden","true");w.append(E("b","","Also save students’ names, groups and marks"),E("small","","GitHub keeps every older version, so names saved once are hard to remove."));l.append(i,x,w);
-    i.addEventListener("change",()=>{set.records=i.checked;keep();if(on()){dirty=true;dirtyAt=dirtyAt||Date.now();draw();}});
+    i.addEventListener("change",()=>{set.records=i.checked;set.recSet=1;keep();if(on()){dirty=true;dirtyAt=dirtyAt||Date.now();draw();}});
     const h=E("div","ghw-sec");h.append(E("b","","Whole course file"),E("small","","A complete file you can download and open without the internet. A new one goes to master-files about once a week."));
-    const k=btn("Send a new one now",async()=>{k.disabled=true;n.className="ghw-note";const t=setInterval(()=>{n.textContent=step0?step0+"…":"";},200);try{if(dirty&&!await saveNow())throw fail||new Stop("other","The course could not be saved first.");const r=await whole();clearInterval(t);n.textContent=r?"Sent: "+r:"";}catch(e){clearInterval(t);n.textContent=e.message||"This did not work.";n.className="ghw-note is-bad";}k.disabled=false;});k.disabled=!on()||!bases.has(state.pid);h.append(k);
-    b.append(a,l,h,n);f.append(btn("Disconnect",()=>door("off")),btn("Project and key",()=>door("setup")));
+    const k=btn("Send a new one now",async()=>{k.disabled=true;n.className="ghw-note";const t=setInterval(()=>{n.textContent=step0?step0+"…":"";},200);try{if(dirty&&!await saveNow())throw fail||new Stop("other","The course could not be saved first.");const r=await whole();clearInterval(t);n.textContent=r?"Sent: "+r:"";}catch(e){clearInterval(t);n.textContent=e.message||"This did not work.";n.className="ghw-note is-bad";}k.disabled=false;});k.disabled=!on()||!bases.has(state.pid);h.append(k);h.hidden=athome;
+    b.append(a,l,h,n);f.append(btn(hosted?"Sign out":"Disconnect",()=>door("off")),btn("Project and key",()=>door("setup")));
   },
   ask(){
     const a=ask0;if(!a){door("list");return;}
     const two=a.open||!a.known,{b,f}=frame(two?"Two different versions":"GitHub has newer work",str(state.title||"Course")),row=(t,s)=>{const r=E("div","ghw-sec");r.append(E("b","",t),E("small","",s));b.append(r);};
-    row("On GitHub","Saved "+when(a.at)+(a.known&&a.far.length?". Changed there: "+a.names(a.far,true):!a.known&&a.names(a.far,true)?". Different from the one here in: "+a.names(a.far,true):""));
+    row("On GitHub","Saved "+when(a.at)+(a.by?" by "+a.by:"")+(a.known&&a.far.length?". Changed there: "+a.names(a.far,true):!a.known&&a.names(a.far,true)?". Different from the one here in: "+a.names(a.far,true):""));
     row("Open here",a.open?"Changed here: "+a.names(a.near):a.known?"An older state of the same course.":"Different from the one on GitHub in: "+(a.names(a.far)||"small things"));
     if(a.word)b.append(Object.assign(E("p","ghw-note is-bad",a.word),{}));b.append(E("p","ghw-p",two?"Whatever you choose, the other version stays in the list of older versions.":"Open it to go on where the work stopped."));
     const theirs=()=>during("Opening the version from GitHub",()=>settle("theirs").then(done)),mine=()=>during("Saving this version",()=>settle("mine").then(done)),both=()=>during("Putting the two together",()=>settle("both").then(done));
@@ -145227,9 +145373,9 @@ let strip=null,later="",told="";
 function tell(t){told=t;draw();}
 function bar(){
   let v=null;if(told)v={id:"t"+told,t:told,no:"Close",x:()=>{told="";}};
-  else if(ask0&&!step0)v={id:"a"+ask0.commit+ask0.open,t:ask0.open||!ask0.known?"The version on GitHub and the one open here are different.":"GitHub has newer work on this course, saved "+when(ask0.at)+".",go:ask0.open||!ask0.known?"Choose…":"Open it…",f:()=>door("ask")};
+  else if(ask0&&!step0)v={id:"a"+ask0.commit+ask0.open,t:ask0.open||!ask0.known?"The version on GitHub and the one open here are different.":"GitHub has newer work on this course, saved "+when(ask0.at)+(ask0.by?" by "+ask0.by:"")+".",go:ask0.open||!ask0.known?"Choose…":"Open it…",f:()=>door("ask")};
   else if(fail&&!/^(net|busy|limit)$/.test(fail.kind)&&(fail.kind!=="other"||tries>2))v={id:"f"+fail.kind,t:"Not saved on GitHub: "+fail.message,go:/^(key|right|gone|public)$/.test(fail.kind)?"Put it right…":"Try again",f:()=>/^(key|right|gone|public)$/.test(fail.kind)?door("setup"):saveNow()};
-  if(!v||v.id===later||win||!teacher()||document.body.classList.contains("ls-previewing")){if(strip){strip.remove();strip=null;}return;}
+  if(!v||v.id===later||win||home||!teacher()||document.body.classList.contains("ls-previewing")){if(strip){strip.remove();strip=null;}return;}
   if(strip&&strip.dataset.id===v.id)return;if(strip)strip.remove();strip=E("div","gh-bar");strip.dataset.id=v.id;strip.setAttribute("role","status");strip.setAttribute("data-ls-runtime","1");strip.setAttribute("data-ls-keep-shape","1");const i=E("span","gh-bar-i");i.innerHTML=pic(CLOUD,17);
   strip.append(i,E("span","gh-bar-t",v.t));if(v.go){const g=E("button","gh-bar-b is-go",v.go);g.type="button";g.addEventListener("click",v.f);strip.append(g);}
   const n=E("button","gh-bar-b",v.no||"Later");n.type="button";n.addEventListener("click",()=>{if(v.x)v.x();else later=v.id;draw();});strip.append(n);document.body.append(strip);
@@ -145240,28 +145386,27 @@ function paint(){if(win&&win.name&&step0){const w=win.card.querySelector(".ghw-w
 function shelf(){
   const b=E("button","ghw-shelf"),w=E("span","ghw-w");b.type="button";w.append(E("b","","On GitHub"),E("small","",set?"Courses saved in "+set.repo:"Keep your courses in a private project of your own, saved while you edit"));const i=E("span","ghw-si");i.innerHTML=pic(CLOUD,18);b.append(i,w,Object.assign(E("span","ghw-go"),{innerHTML:pic(GO,15)}));b.addEventListener("click",()=>door(set?"list":"setup"));return b;
 }
-function start(){if(hosted){try{setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);current="";startPage();}catch(e){oops(e,"start");}return;}try{if(state&&state._gh){window.__lsGitMark=state._gh;delete state._gh;}}catch(e){}adopt();current="";course();setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);}
+function start(){if(hosted){try{setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);current="";settle1();if(set&&wanted())startPage(true);}catch(e){oops(e,"start");settle1();}return;}try{if(state&&state._gh){window.__lsGitMark=state._gh;delete state._gh;}}catch(e){}adopt();current="";course();setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(start,1500));else setTimeout(start,1500);
-window.lsGit={get hosted(){return hosted;},get athome(){return athome;},open:()=>door(set?"list":"setup"),door,view,inMenu,shelf,saveNow,on,get linked(){return !!set;},get dirty(){return dirty;},_t:{set:()=>set,look:()=>look(),save,beat,get ask(){return ask0;},get fail(){return fail;},bases,settle,whole,versions,courses,cut,pieces,openCourse,goBack}};
+window.lsGit={get hosted(){return hosted;},get athome(){return athome;},open:()=>door(set?"list":"setup"),door,view,inMenu,shelf,saveNow,on,get me(){return on()?me():null;},get linked(){return !!set;},get dirty(){return dirty;},_t:{set:()=>set,look:()=>look(),save,beat,get ask(){return ask0;},get fail(){return fail;},bases,settle,whole,versions,courses,cut,pieces,openCourse,goBack}};
 /* ---------- the hub opened through a link: no course inside, a start page instead ---------- */
 /* The online editor is this same file with an empty course in it ("_home"), so that a public page holds nothing of the
    courses. They come from the private project; the address ends with the sign of the open one, so each has its own link. */
 const hosted=!!(()=>{try{const t=document.getElementById("lecture-data").textContent;return /^\s*\{"_home":/.test(t)&&(window.__lsHome=JSON.parse(t)._home);}catch(e){return "";}})();
 let athome=hosted;
-if(hosted)document.documentElement.classList.add("gh-athome");
 const PLUS='<path d="M12 5.5v13M5.5 12h13"/>',FILES='<path d="M13.5 4H7a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 7 20h10a1.5 1.5 0 0 0 1.5-1.5V9z"/><path d="M13.5 4v5h5M12 17v-5M9.8 14 12 11.8l2.2 2.2"/>';
 const owner=()=>{const m=/^([\w-]+)\.github\.io$/i.exec(location.hostname);return m?m[1]:"";};
 const wanted=()=>{const m=/^#(p[a-z0-9]{4,20})$/.exec(location.hash);return m?m[1]:"";};
 const point=()=>{if(hosted&&!athome&&on()&&wanted()!==state.pid)try{history.replaceState(null,"","#"+state.pid);}catch(e){}};
-async function startPage(){
+async function startPage(shown){
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-  if(!set){door("setup");return;}
-  const p=wanted();if(!p){door("list");return;}
+  if(!shown||!home)showHome();const p=wanted();if(!set||!p)return;
   await during("Opening your course",async()=>{const c=(await courses()).find(x=>x.folder&&x.pid===p);if(!c)throw new Stop("other","The course of this link is not in "+set.repo+".");return openCourse(c);});
 }
 /* a course is open: the start page goes */
 function arrived(){
   if(athome){athome=false;document.documentElement.classList.remove("gh-athome");try{courseHub.home();}catch(e){oops(e,"home");}}
+  if(home){home.from=null;homeOff(true);}
   point();if(hosted&&window.lsOfferCopies)setTimeout(()=>{if(!ask0)lsOfferCopies();},1500);
 }
 window.addEventListener("hashchange",()=>{const p=wanted();if(!hosted||athome||!p||p===state.pid||win)return;
@@ -145271,7 +145416,7 @@ window.addEventListener("hashchange",()=>{const p=wanted();if(!hosted||athome||!
 async function settleIn(){adopt();markOn();bases.delete(state.pid);current=state.pid;acted=false;text0=null;dirty=true;dirtyAt=Date.now();fail=null;ask0=null;later="";await look();if(fail)throw fail;}
 const short=()=>{let s="";while(s.length<8)s+=Math.random().toString(36).slice(2);return s.slice(0,8);};
 async function newOne(title){
-  await leave();const d={title,author:"",courseId:short(),settings:{email:"",gate:true},units:[{id:short(),title:"Lecture 1",pages:[{id:short(),title:"Page 1",blocks:[]}]}]};
+  await settled;await leave();const d={title,author:"",courseId:short(),settings:{email:"",gate:true},units:[{id:short(),title:"Lecture 1",pages:[{id:short(),title:"Page 1",blocks:[]}]}]};
   quietly++;try{importProject(JSON.stringify(d),title,"replace");}finally{quietly--;}
   if(state.courseId!==d.courseId)throw new Stop("other","The course could not be made.");
   await settleIn();arrived();return true;
@@ -145280,6 +145425,7 @@ function look0(t){let d=null;try{const s=t.trimStart(),m=s[0]==="{"?[0,s]:/<scri
   return !d||!Array.isArray(d.units)&&!Array.isArray(d.pages)?"is not a course file":d._home?"is the empty editor":d._student?"is a copy for students, not a course file":"";}
 /* whole course files from this computer: one opens and stays open, several go up one after the other */
 async function addFiles(list){
+  await settled;
   const out={added:[],there:[],bad:[]};let n=0;
   for(const f of list){
     n++;const head0=list.length>1?n+" of "+list.length+": ":"";say(head0+"Reading "+f.name);await leave();const t=await f.text(),no=look0(t);if(no){out.bad.push("“"+f.name+"” "+no);continue;}
@@ -145295,6 +145441,143 @@ function pickFiles(){
   const i=E("input");i.type="file";i.multiple=true;i.accept=".html,.htm,.json,text/html,application/json";i.className="gh-pick";i.hidden=true;document.body.append(i);
   i.addEventListener("change",()=>{const l=[...i.files];i.remove();if(l.length)during(l.length>1?"Adding your courses":"Adding your course",()=>addFiles(l),r=>{if(ask0)door("ask");else if(l.length>1)door("list",{say:r.words});else shut();});});
   i.addEventListener("cancel",()=>i.remove());i.click();
+}
+/* ---------- the welcome screen (v627) ---------- */
+/* Before signing in: the mark, and a card for the project and the key. Afterwards: a cover for each course, and who worked on it last.
+   Each editor signs in with a key of their own, so GitHub itself notes who saved what. It is also the list of courses while one is open. */
+let home=null,homeKeys=null,homeRun=0,settle1;const settled=new Promise(r=>{settle1=r;});
+const LAST="lsGitLastV627",last=()=>{try{return str(localStorage.getItem(LAST));}catch(e){return "";}},joinRepo=()=>{const m=/^#join=([\w.-]+\/[\w.-]+)$/.exec(location.hash);return m?m[1]:"";};
+const TONES=["#3d4a80","#2c6470","#6b3f73","#3b664d","#80394c","#7a5528","#4b55a0","#4a5a6b"],HUBTONE=TONES[0];
+const num=s=>{let h=7;for(const c of str(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h;};
+/* a colour for each course: its own, else one that no other course beside it has */
+function tones(l){const m=new Map(),used=new Set();l.forEach(c=>{if(c.tone){m.set(c,c.tone);used.add(c.tone);}});
+  l.filter(c=>!m.has(c)).sort((a,b)=>str(a.pid)<str(b.pid)?-1:1).forEach(c=>{let i=num(c.pid)%TONES.length,n=0;while(used.has(TONES[i])&&n++<TONES.length)i=(i+1)%TONES.length;used.add(TONES[i]);m.set(c,TONES[i]);});return m;}
+const face=p=>{const n=E("span","whub-face",str(p.name||p.login).trim().split(/\s+/).map(w=>w[0]).filter((x,i,a)=>!i||i===a.length-1).join("").toUpperCase());n.style.setProperty("--fc",TONES[num(p.login)%TONES.length]);n.title=p.name||p.login;n.setAttribute("aria-hidden","true");
+  if(/^https:\/\/avatars\.githubusercontent\.com\//.test(str(p.pic))){const i=E("img");i.alt="";i.referrerPolicy="no-referrer";i.addEventListener("error",()=>i.remove());i.src=p.pic+(p.pic.includes("?")?"&":"?")+"s=96";n.append(i);}return n;};
+const faces=l=>{const n=E("span","whub-faces");l.forEach(p=>n.append(face(p)));return n;};
+const wbtn=(t,f,c,ic)=>{const b=E("button","whub-btn"+(c?" "+c:""));b.type="button";if(ic)b.innerHTML=pic(ic,17);if(t)b.append(E("span",ic&&c==="is-glass"?"whub-t":"",t));b.addEventListener("click",f);return b;};
+const out=(t,u)=>{const n=E("a","",t);n.href=u;n.target="_blank";n.rel="noopener noreferrer";return n;};
+function mark(size,o){
+  const s=document.querySelector("#lsBootLogo svg");if(!s)return E("span");const n=s.cloneNode(true);n.setAttribute("width",size);n.setAttribute("height",size);n.classList.add(...[o].filter(Boolean));return n;
+}
+/* the mark of the loading screen moves to its new place, and goes on where it was */
+function takeOver(n,from){
+  if(!from||!n.getBoundingClientRect||!n.animate)return;n.style.setProperty("--lt",-Math.round(from.t)+"ms");if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const a=from.r,b=n.getBoundingClientRect();if(!a.width||!b.width)return;
+  n.animate([{transform:"translate("+(a.left+a.width/2-b.left-b.width/2)+"px,"+(a.top+a.height/2-b.top-b.height/2)+"px) scale("+a.width/b.width+")"},{transform:"none"}],{duration:750,easing:"cubic-bezier(.3,.8,.2,1)"});
+}
+const bootMark=()=>{const s=document.querySelector("#lsBootLogo svg"),r=s&&s.getBoundingClientRect();if(!r||!r.width)return null;let t=9e3;try{const a=s.querySelector(".hl-pen").getAnimations()[0];if(a)t=Number(a.currentTime)||0;}catch(e){}return {r,t};};
+
+function homeOff(soft){
+  if(!home)return;const h=home;home=null;homeRun++;document.removeEventListener("keydown",homeKeys,true);
+  if(soft){h.classList.add("is-leaving");setTimeout(()=>h.remove(),300);}else h.remove();
+  if(h.from&&h.from.isConnected)try{h.from.focus({preventScroll:true});}catch(e){}draw();
+}
+function homeOn(){
+  if(home)return;home=E("main","whub");home.id="lsWelcome";home.tabIndex=-1;home.from=document.activeElement;home.setAttribute("data-ls-runtime","1");home.setAttribute("data-ls-keep-shape","1");home.setAttribute("aria-label","Course Hub");
+  if(!athome){home.setAttribute("role","dialog");home.setAttribute("aria-modal","true");}
+  homeKeys=e=>{if(!home||win)return;if(e.key==="Escape"&&!athome){e.preventDefault();e.stopPropagation();homeOff();}
+    else if(e.key==="Tab"){const f=[...home.querySelectorAll("button,input,a[href],summary")].filter(n=>!n.disabled&&n.getClientRects().length);if(!f.length)return;const k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&k===f.length-1){e.preventDefault();f[0].focus();}}};
+  document.addEventListener("keydown",homeKeys,true);document.body.append(home);
+}
+const noJoinLink=()=>{if(joinRepo())try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}};
+function showHome(o){
+  o=o||{};const from=o.from||null;homeOn();homeRun++;home.scrollTop=0;
+  const j=joinRepo();if(set&&j&&j.toLowerCase()===set.repo.toLowerCase())noJoinLink();
+  if(!set||o.sign||joinRepo())signIn(from,o);else shelfPage(from,o);draw();
+}
+
+function signIn(from,o){
+  const old=set||{},asked=joinRepo(),repo0=asked||old.repo||last()||(owner()?owner()+"/course-hub":"");
+  const page=E("div","whub-sky whub-sign"),brand=E("div","whub-brand"),bw=E("div"),m=mark(148),card=E("form","whub-card"),say0=E("p","whub-say");home.dataset.view="sign";
+  bw.append(E("h1","","Course Hub"),E("p","","Write your courses, alone or with colleagues, and find them on every computer."));brand.append(m,bw);
+  card.noValidate=true;card.append(E("h2","",asked?"You are invited":"Sign in"),E("p","",asked?"To edit the courses in "+asked+". Sign in with a key of your own.":"Your courses are in a private project on GitHub."));
+  const F=(l,ph,type)=>{const w=E("label","whub-f"),i=E("input","whub-in");i.type=type;i.placeholder=ph;i.spellcheck=false;i.setAttribute("autocapitalize","off");w.append(E("span","",l),i);card.append(w);return i;};
+  const repo=F("Project","your-name/course-hub","text"),key=F("Your access key","github_pat_… or ghp_…","password");repo.value=repo0;repo.name="username";repo.autocomplete="username";key.name="password";key.autocomplete="current-password";
+  const tick=(t,s,c)=>{const l=E("label","whub-tick"),i=E("input"),w=E("span","",t);i.type="checkbox";i.checked=!!c;if(s)w.append(E("small","",s));l.append(i,w);return [l,i];};
+  const [bl,brief]=tick("Forget the key when the browser closes","For a computer that others use too.",old.brief);card.append(bl);
+  say0.setAttribute("role","status");const act=E("div","whub-act"),ok=wbtn("Sign in",()=>{},"is-main");ok.type="submit";if(set)act.append(wbtn("Back",()=>{noJoinLink();showHome();}));act.append(ok);card.append(say0,act);
+  /* how to get a key: another one is needed for a project of one's own than for somebody else's */
+  const help=E("div","whub-help"),fold=(t,...x)=>{const d=E("details"),s=E("summary","",t);s.insertAdjacentHTML("beforeend",pic(GO,16));d.setAttribute("name","whubHelp");d.append(s,...x);help.append(d);return d;},li=(...x)=>{const l=E("li");l.append(...x);return l;},ol=(...x)=>{const l=E("ol");l.append(...x);return l;};
+  const [rl,rec]=tick("Also save students’ names, groups and marks in the project","Without this they stay only in this browser. With it, GitHub also keeps them in every older version.",old.records);
+  fold("Set up a project of your own",ol(
+    li("Sign in to GitHub; an account is free. ",out("Open a new project","https://github.com/new?name=course-hub&visibility=private"),", check that Private is chosen, and press Create repository."),
+    li(out("Open a new key","https://github.com/settings/personal-access-tokens/new?name=Course+hub&expires_in=366&contents=write"),". Under Repository access choose Only select repositories and pick your project. Under Permissions, Contents must say Read and write."),
+    li("Press Generate token, copy the key, and paste it above. GitHub shows it only once.")),rl);
+  const inv=out("Accept the invitation","https://github.com/notifications"),aim=()=>{const n=nameIn();inv.href=/^[\w.-]+\/[\w.-]+$/.test(n)?"https://github.com/"+n+"/invitations":"https://github.com/notifications";};
+  const guest=fold("Join a colleague’s project",ol(
+    li("Your colleague adds you to the project on GitHub. ",inv,", signed in with your own account."),
+    li(out("Open a new key","https://github.com/settings/tokens/new?scopes=repo&description=Course+hub"),". Leave “repo” ticked, choose how long the key lasts, and press Generate token."),
+    li("Copy the key and paste it above.")),E("p","whub-fine","This kind of key opens all your projects on GitHub, so show it to nobody. GitHub’s narrower keys do not work for a project in another person’s account."));
+  card.append(help);if(asked)guest.open=true;
+  page.append(brand,card);home.replaceChildren(page);
+  function nameIn(){return repo.value.trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i,"").replace(/[?#].*$/,"").replace(/\.git$|\/+$/g,"").split("/").slice(0,2).join("/");}
+  repo.addEventListener("input",aim);aim();
+  card.addEventListener("submit",async e=>{
+    e.preventDefault();if(ok.disabled)return;const name=nameIn(),k=key.value.trim()||(old.repo===name&&!fail&&!o.bad?str(old.key):""),run=homeRun;
+    const bad=(t,i)=>{say0.textContent=t;say0.className="whub-say is-bad";if(i)i.focus();};
+    if(!/^[\w.-]+\/[\w.-]+$/.test(name))return bad("Put in the project with its owner in front, as in the address: your-name/course-hub.",repo);
+    if(!k)return bad("Paste your access key.",key);if(!/^[\x21-\x7e]{20,300}$/.test(k))return bad("This does not look like an access key. Copy it again, completely.",key);
+    ok.disabled=true;say0.className="whub-say";say0.textContent="Asking GitHub…";
+    try{await link(name,k,{records:rec.checked,brief:brief.checked});key.value="";try{localStorage.setItem(LAST,set.repo);}catch(x){}noJoinLink();if(home&&run===homeRun)startPage();}
+    catch(x){ok.disabled=false;const gone=x.kind==="gone";bad(gone?"GitHub does not find "+name+" with this key. Check the name. In a colleague’s project, first accept the invitation, and use the key described under “Join a colleague’s project”.":x.kind==="net"?"No connection to GitHub. Check the internet, then try again.":x.message||"This did not work.",x.kind==="key"||x.kind==="right"?key:x.kind==="net"?null:repo);if(gone)guest.open=true;}
+  });
+  if(o.bad){say0.textContent=o.bad;say0.className="whub-say is-bad";}
+  takeOver(m,from);if(matchMedia("(pointer:fine)").matches)(repo0?key:repo).focus({preventScroll:true});
+}
+
+function shelfPage(from,o){
+  const run=homeRun,mine=()=>home&&run===homeRun,sky=E("div","whub-sky"),w1=E("div","whub-in-w"),top=E("header","whub-top"),name=E("div","whub-name","Course Hub"),m=mark(48,"is-still"),hello=E("div","whub-hello"),hw=E("div"),h1=E("h1"),sub=E("p"),team=E("div","whub-team");home.dataset.view="courses";
+  name.append(E("small","","Editor for teachers"));top.append(m,name);
+  if(!athome)top.append(wbtn("Back to the course",()=>homeOff(),"is-glass",BACK));
+  const dark=wbtn("",()=>{setDark(!document.body.classList.contains("darkmode"));lamp();},"is-glass"),lamp=()=>{const d=document.body.classList.contains("darkmode"),t=d?"Light mode":"Dark mode";dark.innerHTML=pic(d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',17);dark.setAttribute("aria-label",t);dark.title=t;};
+  if(typeof setDark==="function"){lamp();top.append(dark);}
+  const gear=wbtn("Settings",()=>door("more"),"is-glass",'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>');gear.setAttribute("aria-label","Settings");top.append(gear);
+  const person=E("div","whub-me"),paintMe=()=>{const p=me(),x=E("span","",p?p.name:"Signed in"),q=E("button","whub-out","Sign out"),t=new Date().getHours();q.type="button";q.addEventListener("click",()=>door("off"));x.append(q);person.replaceChildren(...(p?[face(p)]:[]),x);h1.textContent=(t<5?"Good evening":t<12?"Good morning":t<18?"Good afternoon":"Good evening")+(p?", "+p.name:"");};
+  paintMe();if(!me())whoami(set.key).then(p=>{if(p&&set){set.me=p;keep();if(mine())paintMe();}});
+  top.append(person);h1.tabIndex=-1;sub.textContent=set.repo;hw.append(h1,sub);hello.append(hw,team);w1.append(top,hello);sky.append(w1);
+  const body=E("div","whub-in-w whub-body"),bar=E("div","whub-bar"),note0=E("p","whub-note"),grid=E("ul","whub-grid whub-wait"),li=(n,i)=>{const l=E("li");l.style.setProperty("--i",i);l.append(n);return l;};
+  note0.setAttribute("role","status");note0.hidden=!o.say;note0.textContent=o.say||"";
+  if(!athome&&on()&&bases.has(state.pid))bar.append(wbtn("Older versions of this course",()=>door("old")));
+  bar.prepend(E("h2","","Your courses"));bar.append(wbtn("Invite an editor",()=>door("invite"),"",'<circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5c.5-3.6 3-5.6 6.5-5.6 1.6 0 3 .4 4 1.2M18 13.5v6M15 16.5h6"/>'),wbtn("Add course files",pickFiles,"",FILES));
+  const blank=()=>{const c=E("div","whub-course"),v=E("span","whub-cover"),i=E("span","whub-info");c.append(v,i);c.setAttribute("aria-hidden","true");return c;};grid.append(...[0,1,2].map(i=>li(blank(),i)));grid.setAttribute("aria-busy","true");
+  body.append(bar,note0,grid);home.replaceChildren(sky,body);takeOver(m,from);if(!from)m.style.setProperty("--lt","-9s");h1.focus({preventScroll:true});
+  const fresh=()=>{const b=E("button","whub-course is-new"),g=E("span","whub-go");b.type="button";g.innerHTML=pic(PLUS,20);b.append(g,E("b","","New course"),E("small","","Empty, with one lecture"));b.addEventListener("click",()=>door("fresh"));return b;};
+  const openIt=c=>athome?during("Opening “"+c.title+"”",()=>openCourse(c)):door("open",c);
+  courses().then(l=>{
+    if(!mine())return;const real=l.filter(c=>c.folder),files=l.filter(c=>c.file),tone=tones(real),spots=new Map();
+    sub.textContent=(real.length?count(real.length,"course")+" in ":"")+set.repo;grid.classList.remove("whub-wait");grid.removeAttribute("aria-busy");
+    if(set.recNew){delete set.recNew;keep();note0.hidden=false;note0.textContent=(note0.textContent+" Students’ names and marks are kept in this project, so they are saved there from this browser too. You can change this in Settings.").trim();}
+    grid.replaceChildren(...real.map((c,i)=>{
+      const open=!athome&&c.pid&&state&&c.pid===state.pid,b=E("button","whub-course"),v=E("span","whub-cover"),q=E("i","",(c.title.trim().match(/[\p{L}\p{N}]/u)||["C"])[0].toUpperCase()),n=E("span","whub-info"),w=E("span"),z=E("span","whub-last"),h=num(c.pid);
+      b.type="button";b.style.setProperty("--c",tone.get(c));v.style.setProperty("--x",20+h%52+"%");v.style.setProperty("--y",(h>>6)%2?"-62%":"44%");q.setAttribute("aria-hidden","true");v.append(q,E("b","",c.title));
+      z.append(E("span","",c.at?"Saved "+when(c.at):"Not saved yet"));w.append(E("b","",[count(c.lectures,"lecture"),count(c.pages,"page")].join(" · ")),z);
+      const g=E("span",open?"whub-now":"whub-go",open?"Open now":null);if(!open){g.style.background="oklch(from "+tone.get(c)+" min(l,.47) c h)";g.innerHTML=pic(GO,17);}n.append(w,g);b.append(v,n);
+      b.addEventListener("click",()=>open?homeOff():openIt(c));spots.set(c,z);return li(b,i);}),li(fresh(),real.length));
+    if(!real.length){note0.hidden=false;note0.textContent=(note0.textContent+" No courses here yet. Begin a new course, or add course files you already have.").trim();}
+    if(files.length){const s=E("section","whub-files"),d=E("div");files.forEach(c=>d.append(wbtn(c.title,()=>openIt(c),"",FILES)));s.append(E("h2","","Whole course files"),E("p","","Files in the folder master-files that are not among your courses yet."),d);body.append(s);}
+    credit(real,spots,team,mine);
+  },e=>{
+    if(!mine())return;const lock=/^(key|right|gone|public)$/.test(e.kind);grid.replaceChildren();grid.classList.remove("whub-wait");note0.hidden=false;note0.className="whub-note is-bad";
+    note0.textContent=e.kind==="net"?"No connection to GitHub. Check the internet, then try again.":e.kind==="limit"||e.kind==="busy"?"GitHub does not answer just now. Try again in a moment.":e.message||"The courses could not be read.";
+    note0.append(E("br"),lock?wbtn("Sign in again",()=>athome?showHome({sign:true,bad:e.message}):door("setup")):wbtn("Try again",()=>{restUntil=0;showHome();}));});
+}
+/* who worked on a course last, from GitHub's own record */
+async function credit(real,spots,team,mine){
+  const all=new Map(),news=[];let i=0;const list=real.slice(0,30);
+  await Promise.all(Array.from({length:5},async()=>{while(i<list.length){const c=list[i++];try{
+    const l=arr((await ask("GET",R()+"/commits?sha="+encodeURIComponent(set.branch)+"&path="+encodeURIComponent(WORK+c.folder)+"&per_page=10")).j).map(x=>{const a=obj(x.author),g=obj(obj(x.commit).author);return {login:str(a.login)||str(g.name),name:str(g.name)||str(a.login),pic:str(a.avatar_url),at:Date.parse(g.date)||0};}).filter(p=>p.login);
+    if(!mine())return;if(!l.length)continue;const p=[...new Map(l.slice().reverse().map(x=>[x.login,x])).values()].sort((x,y)=>y.at-x.at),own=isMe(l[0]);
+    p.forEach(x=>{if(!all.has(x.login)||all.get(x.login).at<x.at)all.set(x.login,x);});if(!own)news.push({p:l[0],c,at:l[0].at});
+    spots.get(c).replaceChildren(faces(p.slice(0,3)),E("span","",(own?"You":l[0].name)+", "+when(c.at||l[0].at)));
+  }catch(e){if(e.kind==="net"||e.kind==="limit")return;}}}));
+  if(!mine()||!set)return;const p=[...all.values()].sort((x,y)=>y.at-x.at);if(!p.some(x=>!isMe(x)))return;
+  news.sort((x,y)=>y.at-x.at);const n=news[0];team.replaceChildren(faces(p.slice(0,5)),E("p","",n?n.p.name+" saved “"+n.c.title+"” "+when(n.at)+".":p.length+" people edit these courses."));
+}
+if(hosted){
+  const from=bootMark();document.documentElement.classList.add("gh-athome");
+  const ic=E("link");ic.rel="icon";ic.setAttribute("data-ls-runtime","1");ic.href="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#3d4a80"/><g transform="translate(9 9) scale(.8125)"><path d="M74.753 23.911A36 36 0 1 0 74.753 72.089" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M48 39.500C43.500 36 37 35.200 31 36.400V59.400C37 58.200 43.500 59 48 62.500C52.500 59 59 58.200 65 59.400V36.400C59 35.200 52.500 36 48 39.500Z" fill="#fff"/><circle cx="84" cy="48" r="8" fill="#f2c46d"/></g></svg>');document.head.append(ic);
+  try{showHome({from});}catch(e){oops(e,"home1");}
 }
 })();
 /*LS298_AUTHOR_END*/

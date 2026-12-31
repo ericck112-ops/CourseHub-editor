@@ -94862,7 +94862,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
   if(!await closeProject())return;try{if(window.lsHome&&lsHome.isOpen)lsHome.close();}catch(e){self.lsQuiet&&lsQuiet(e,"courseHubV268~5")}hideScreens();if(hub)hub.remove();hub=mk('main','hub-screen');hub.id='courseHubScreen';hub.append(toolbar(false,'home'));const master=!STUDENT;
   /* LS-275/279: a hero with the course name and how far the student has come, then a card per part
      of the course with a live line about it (tasks done, the student's group) and a clear way in */
-  const wrap=mk('div','hub-wrap'),hero=mk('header','hub-hero'),words=mk('div','hub-hero-words');hero.style.setProperty('--i','0');
+  const wrap=mk('div','hub-wrap'),hero=mk('header','hub-hero'),words=mk('div','hub-hero-words');hero.style.setProperty('--i','0');hero.style.setProperty('--tl',String(state.title||L('hubTitle')).length);
   const who=String(progress.name||'').trim();
   const mark=mk('span','hub-hero-mark',(String(state.title||'C').trim().match(/[A-Za-zÀ-ž0-9]/)||['C'])[0].toUpperCase());mark.setAttribute('aria-hidden','true');
   words.append(mk('h1','hub-title',state.title||L('hubTitle')),mk('p','hub-lead',L('hubChoose')));hero.append(mark,words);const art=heroArt();if(art){hero.prepend(art);hero.classList.add('has-art');}
@@ -95140,32 +95140,42 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
  const oldCover=window.showCover;window.showCover=function(){if(STUDENT&&SCORM.active&&SCORM.id){if(SCORM.name)progress.name=SCORM.name;return enter();}return oldCover.apply(this,arguments);};
  const oldDash=window.openClassDash;lsHook("openClassDash", "courseHubV268", { after(r) { const card=document.querySelector('#classModal .modal-card')||document.querySelector('#classModal .class-card');if(card&&!card.querySelector('.hub-project-dashboard-link')){const b=button('Project dashboard',()=>{document.getElementById('classModal').classList.add('hidden');open('projects',true);},'uiClass');b.classList.add('hub-project-dashboard-link','btn-sm','btn-ghost');b.title='Groups, documents, marking and private forms';const ref=document.getElementById('lsHiddenBtn')||document.getElementById('classCsvBtn');if(ref&&card.contains(ref))ref.parentNode.insertBefore(b,ref.parentNode.firstChild);else card.prepend(b);} } });
  const oldBuild=window.buildSettings;window.buildSettings=function(){const r=oldBuild.apply(this,arguments);settingsPane();return r;};
-  /* LS-276: the teacher's own banner picture or logo, laid softly into the hero */
+  /* LS-276: the teacher's own logo, laid softly into the hero. v629: a banner picture shows at full strength in its own colours;
+     its settings are show and dye, so that the soft and tint every older course carries no longer fade it */
   const ART_SRC=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
-  function heroArt(a){a=a||config().banner;if(!a||!ART_SRC.test(a.src||''))return null;const logo=a.kind==='logo',n=mk('span','hub-hero-art '+(logo?'is-logo':'is-banner')+(a.tint===false?'':' is-tinted'));
-   n.setAttribute('aria-hidden','true');n.dataset.pos=logo&&a.pos==='center'?'center':'right';n.style.setProperty('--art','url("'+a.src+'")');n.style.setProperty('--soft',String(Math.max(.04,Math.min(.9,+a.soft||(logo?.35:.3)))));return n;}
+  function heroArt(a){a=a||config().banner;if(!a||!ART_SRC.test(a.src||''))return null;const logo=a.kind==='logo',n=mk('span','hub-hero-art '+(logo?'is-logo':'is-banner')+((logo?a.tint!==false:a.dye===true)?' is-tinted':''));
+   n.setAttribute('aria-hidden','true');n.dataset.pos=logo&&a.pos==='center'?'center':'right';n.style.setProperty('--art','url("'+a.src+'")');n.style.setProperty('--soft',String(logo?Math.max(.04,Math.min(.9,+a.soft||.35)):Math.max(.3,Math.min(1,+a.show||1))));if(!logo)readTone(a.src,n);return n;}
+  /* v629: a dark tone of the picture for the strip along it (a light one, with dark letters, if the picture is pale), and how much of that tone the letters need where the course name stands */
+  const TONES=new Map();
+  function readTone(src,n){const put=t=>{const h=n.closest('.hub-hero');if(h){h.style.setProperty('--pic',t.pic);h.style.setProperty('--veil',t.veil);h.style.setProperty('--pic-ink',t.ink);}};
+   if(TONES.has(src)){Promise.resolve().then(()=>put(TONES.get(src)));return;}
+   const img=new Image();img.onload=()=>safe(()=>{const W=40,H=10,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data,px=[],all=[0,0,0];for(let i=0;i<W*H;i++){const p=[d[4*i],d[4*i+1],d[4*i+2]];p.forEach((v,k)=>all[k]+=v/(W*H));if(i%W<17&&i<W*8)px.push(p);}
+    const lum=p=>p.reduce((s,v,k)=>{v/=255;return s+[.2126,.7152,.0722][k]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4);},0),top=Math.max(...all,1),light=lum(all)>.42,dark=all.map(v=>Math.round(light?v+(255-v)*.72:v*Math.min(.3,62/top)));
+    const hard=px.sort((a,b)=>light?lum(a)-lum(b):lum(b)-lum(a))[Math.floor(px.length*.04)],now=v=>lum(hard.map((q,k)=>q*(1-v)+dark[k]*v));let v=.12;while(v<.9&&(light?now(v)<.4:now(v)>.16))v+=.04;
+    const t={pic:'rgb('+dark.join(',')+')',veil:v.toFixed(2),ink:light?'#161a2b':'#fff'};if(TONES.size>4)TONES.clear();TONES.set(src,t);put(t);});img.src=src;}
   function readArt(file,kind){return new Promise((resolve,reject)=>{if(!file||!/^image\//.test(file.type))return reject(Error('Choose an image file (PNG, JPEG, WebP or SVG).'));const url=URL.createObjectURL(file),img=new Image();
    img.onload=()=>{URL.revokeObjectURL(url);const max=kind==='logo'?900:1800,w0=img.naturalWidth||img.width||max,h0=img.naturalHeight||img.height||max/3,scale=Math.min(1,max/Math.max(w0,h0)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w0*scale));c.height=Math.max(1,Math.round(h0*scale));
     c.getContext('2d').drawImage(img,0,0,c.width,c.height);let out=kind==='logo'?c.toDataURL('image/png'):c.toDataURL('image/webp',.82);if(!/^data:image\/webp/.test(out)&&kind!=='logo')out=c.toDataURL('image/jpeg',.82);if(kind==='logo'&&out.length>900000)out=c.toDataURL('image/webp',.86);resolve(out);};
    img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('This image could not be read.'));};img.src=url;});}
   function bannerSettings(pane){/*LS298_AUTHOR_BEGIN*/
-   const box=mk('section','hub-settings-section hub-banner-settings'),a=()=>config().banner||(config().banner={kind:'banner',soft:.3,tint:true,src:''});
-   box.append(mk('h3','','Hub banner'),mk('p','set-hint','A picture or logo laid softly into the banner at the top of the Course Hub, behind the course name. It goes out with the student package and online updates.'));
+   const box=mk('section','hub-settings-section hub-banner-settings'),a=()=>config().banner||(config().banner={kind:'banner',soft:.35,tint:true,src:''});
+   box.append(mk('h3','','Hub banner'),mk('p','set-hint','A picture across the banner at the top of the Course Hub, or a logo laid softly behind the course name. It goes out with the student package and online updates.'));
    const preview=mk('div','hub-banner-preview'),row=mk('div','hub-banner-row'),file=document.createElement('input'),kind=document.createElement('select'),soft=document.createElement('input'),tint=mk('label','hub-check'),tcb=document.createElement('input'),pos=document.createElement('select'),note=mk('p','set-hint');
    file.type='file';file.accept='image/*';file.setAttribute('aria-label','Banner picture or logo');
    for(const [v,t] of [['banner','Picture across the banner'],['logo','Logo']]){const o=mk('option','',t);o.value=v;kind.append(o);}kind.className='f-input';kind.setAttribute('aria-label','How the picture is used');
    for(const [v,t] of [['right','Logo on the right'],['center','Logo in the middle, behind the text']]){const o=mk('option','',t);o.value=v;pos.append(o);}pos.className='f-input';pos.setAttribute('aria-label','Where the logo sits');
-   soft.type='range';soft.min='5';soft.max='70';soft.setAttribute('aria-label','How strongly the picture shows');tcb.type='checkbox';tint.append(tcb,document.createTextNode('Tint it with the course colour'));
-   const softLabel=mk('label','hub-banner-soft');softLabel.append(mk('span','','Softness'),soft);
+   soft.type='range';soft.setAttribute('aria-label','How strongly the picture shows');tcb.type='checkbox';tint.append(tcb,document.createTextNode('Tint it with the course colour'));
+   const softLabel=mk('label','hub-banner-soft');softLabel.append(mk('span','','Strength'),soft);
    const remove=button('Remove',()=>{const b=a();b.src='';save();},'lblReset');
    const save=()=>{snapshot();paint();if(hub&&hub.isConnected&&!current&&!module){const h=hub.querySelector('.hub-hero');if(h){h.querySelector('.hub-hero-art')?.remove();const art=heroArt();h.classList.toggle('has-art',!!art);if(art)h.prepend(art);}}};
-   const paint=()=>{const b=a();kind.value=b.kind==='logo'?'logo':'banner';pos.value=b.pos==='center'?'center':'right';pos.hidden=b.kind!=='logo';soft.value=String(Math.round((+b.soft||(b.kind==='logo'?.35:.3))*100));tcb.checked=b.tint!==false;remove.hidden=!b.src;
+   const paint=()=>{const b=a();kind.value=b.kind==='logo'?'logo':'banner';pos.value=b.pos==='center'?'center':'right';pos.hidden=b.kind!=='logo';const logo=b.kind==='logo';soft.min=logo?'5':'30';soft.max=logo?'70':'100';soft.value=String(Math.round((logo?+b.soft||.35:+b.show||1)*100));tcb.checked=logo?b.tint!==false:b.dye===true;remove.hidden=!b.src;
     preview.replaceChildren();const hero=mk('div','hub-hero hub-hero-mini');for(const [k,v] of Object.entries(palette()))if(/^--(ac|ac2|hub-primary|on-ac|sf|ink|hub-radius|lk-pt-font|hub-display)$/.test(k))hero.style.setProperty(k,v);
-    const art=heroArt(b);if(art){hero.prepend(art);hero.classList.add('has-art');}const w=mk('div','hub-hero-words');w.append(mk('div','hub-title',state.title||'Course'),mk('div','hub-lead',L('hubChoose')));hero.append(w);preview.append(hero);
-    note.textContent=b.src?'Picture size: '+Math.round(b.src.length*.75/1024)+' KB.':'No picture yet. A wide picture (about 3 : 1) suits the banner; a logo with a transparent background suits the logo setting.';};
+    const art=heroArt(b);if(art){hero.prepend(art);hero.classList.add('has-art');}hero.style.setProperty('--tl',String(state.title||'Course').length);const w=mk('div','hub-hero-words');w.append(mk('div','hub-title',state.title||'Course'),mk('div','hub-lead',L('hubChoose')));hero.append(w);preview.append(hero);
+    note.textContent=b.src?'Picture size: '+Math.round(b.src.length*.75/1024)+' KB.':'No picture yet. A picture of 4 : 1, such as 1600 × 400, shows whole, and a logo in its middle stays free; a logo with a transparent background suits the logo setting.';};
    file.onchange=async()=>{const f=file.files&&file.files[0];if(!f)return;try{const b=a();b.src=await readArt(f,b.kind==='logo'?'logo':'banner');if(b.src.length>1400000)alert('This picture is large and makes the course file heavier. A smaller picture would load faster.');save();}catch(e){alert(e.message);}file.value='';};
-   kind.onchange=()=>{const b=a();b.kind=kind.value;b.soft=b.kind==='logo'?.35:.3;save();};pos.onchange=()=>{a().pos=pos.value;save();};
-   soft.oninput=()=>{a().soft=+soft.value/100;paint();};soft.onchange=()=>save();tcb.onchange=()=>{a().tint=tcb.checked;save();};
+   kind.onchange=()=>{const b=a();b.kind=kind.value;save();};pos.onchange=()=>{a().pos=pos.value;save();};
+   soft.oninput=()=>{const b=a();b[b.kind==='logo'?'soft':'show']=+soft.value/100;paint();};soft.onchange=()=>save();tcb.onchange=()=>{const b=a();b[b.kind==='logo'?'tint':'dye']=tcb.checked;save();};
    file.hidden=true;const pick=button('Upload a picture',()=>file.click(),'lblReset');pick.classList.add('hub-banner-pick');pick.querySelector('[data-hub-icon]')?.remove();
    row.append(file,pick,kind,pos,softLabel,tint,remove);box.append(preview,row,note);pane.append(box);paint();
   /*LS298_AUTHOR_END*/}
@@ -95932,18 +95942,15 @@ html,body{max-width:100%;overflow-x:clip}
 .hub-hero,.hub-components .hub-component{animation:hubRise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
 .hub-screen[data-motion=calm] .hub-hero,.hub-screen[data-motion=calm] .hub-component,body.hub-reduce .hub-hero,body.hub-reduce .hub-component{animation:none!important}
 @media(prefers-reduced-motion:reduce){.hub-hero,.hub-components .hub-component{animation:none!important}.hub-component-mark,.hub-go-arrow,.hub-meter i{transition:none!important}}
-/* LS-276 — the teacher's banner picture or logo, softly in the hero */
+/* LS-276 — the teacher's logo, softly in the hero (a whole banner picture: v629) */
 .hub-hero.has-art .hub-hero-mark{display:none}
 .hub-hero-art{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--art);background-repeat:no-repeat;opacity:var(--soft,.3)}
-.hub-hero-art.is-banner{background-size:cover;background-position:center;
- -webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.55) 38%,#000 72%);mask-image:linear-gradient(100deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.55) 38%,#000 72%)}
 .hub-hero-art.is-logo{inset:12% clamp(18px,4vw,60px) 12% auto;width:min(40%,420px);background-size:contain;background-position:right center}
 .hub-hero-art.is-logo[data-pos=center]{inset:10% 0;width:auto;background-position:center}
 .hub-hero-art.is-tinted{mix-blend-mode:luminosity}
 .hub-hero:has(.hub-me) .hub-hero-art.is-logo[data-pos=right]{right:clamp(270px,26vw,320px)}
 @media(max-width:820px){.hub-hero:has(.hub-me) .hub-hero-art.is-logo[data-pos=right]{right:clamp(14px,4vw,40px);inset-block:8% 40%}}
-@media(max-width:640px){.hub-hero-art.is-logo{width:46%;inset:6% 12px auto auto;height:42%}.hub-hero-art.is-logo[data-pos=center]{inset:6% 0 auto;height:60%;width:auto}
- .hub-hero-art.is-banner{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.2) 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.2) 100%)}}
+@media(max-width:640px){.hub-hero-art.is-logo{width:46%;inset:6% 12px auto auto;height:42%}.hub-hero-art.is-logo[data-pos=center]{inset:6% 0 auto;height:60%;width:auto}}
 .hub-banner-settings{align-items:center}
 .hub-banner-preview{width:100%}
 .hub-hero-mini{min-height:130px;padding:22px 26px!important;grid-template-columns:1fr!important;animation:none!important;border-radius:18px!important}
@@ -160698,6 +160705,45 @@ html body .s42-big .s42-renew input:focus-visible:where(:not(.ls-tap :not(:read-
 @media(prefers-reduced-motion:reduce){html body .hub-hero .s42-note:not(#s4#s4#s4),html body .hub-hero .s42-add:not(#s4#s4#s4){transition:none}}
 @media print{.s42-board,.s42-back{display:none!important}}
 </style>
+<!-- v629 --><style id="lsBannerV629Css">
+/* v629 — a banner picture is shown as it was made: whole (4 : 1, as 1600 × 400), in its own colours, with its middle free for the logo.
+   The course name stands left of the logo, the pinned notes right of it, the links in a strip along the bottom edge.
+   --pic (a dark tone of the picture, or a light one with dark letters if the picture is pale) and --veil (how much of it the name needs to be read) are measured from the picture: heroArt(). */
+html body .hub-hero:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9){--hero-ink:var(--pic-ink,#fff)!important;--px:clamp(20px,2.6vw,34px);--side:minmax(0,1fr);
+ display:grid;box-sizing:border-box;width:100%;aspect-ratio:4/1;min-height:auto;overflow:clip;padding:0 var(--px)!important;gap:0;align-items:stretch;
+ grid-template:minmax(12px,1fr) auto auto minmax(12px,1fr) auto/var(--side) 18% var(--side)!important;background:var(--pic,#1b2038)!important}
+html body .hub-hero:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9)::before{content:none!important}
+html body .hub-hero:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9)::after{content:""!important;position:absolute;z-index:-1;inset:0 58% 0 0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;pointer-events:none;background:color-mix(in srgb,var(--pic,#1b2038) calc(var(--veil,.4)*100%),transparent)!important;
+ -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask:linear-gradient(90deg,#000 78%,transparent)!important;mask:linear-gradient(90deg,#000 78%,transparent)!important}
+.hub-hero-art.is-banner{background-size:cover;background-position:center}
+.hub-hero:has(>.is-banner)>.hub-hero-words{display:contents}
+.hub-hero:has(>.is-banner) .hub-who{grid-area:2/1;margin:0 0 6px}
+html body .hub-hero:has(>.is-banner) .hub-title:not(#p9#p9#p9#p9#p9#p9#p9){grid-area:3/1;align-self:center;margin:0!important;max-width:none;overflow-wrap:break-word;text-wrap:balance;line-height:1.1;color:var(--hero-ink)!important;-webkit-text-fill-color:var(--hero-ink)!important;
+ font-size:clamp(21px,min(calc(50px - var(--tl,24)*.42px),3.5vw),40px)!important;text-shadow:0 1px 14px color-mix(in srgb,var(--pic,#000) 70%,transparent)!important}
+.hub-hero:has(>.is-banner) .hub-lead{grid-area:5/1/6/-1;margin:0 0 14px}
+html body .hub-hero:has(>.is-banner) .hub-nav:not(#p9#p9){grid-area:5/1/6/-1;margin:0 calc(var(--px)*-1);padding:7px var(--px) 8px;gap:0;
+ background:color-mix(in srgb,var(--pic,#1b2038) 76%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hub-hero.has-art:has(>.is-banner) :is(.hub-who,.hub-nav-b:not(.is-hot)):not(#p9){text-shadow:none}
+html body .hub-hero:has(>.is-banner)>.s42-board:not(#p9#p9#p9#p9){grid-area:1/3/5/4;align-self:center;justify-self:end;max-width:100%;flex-wrap:nowrap;gap:10px;padding:8px 2px}
+html body .hub-hero:has(>.is-banner) .s42-note:not(#p9#p9#p9#p9){flex:0 1 136px;min-width:0}
+html body .hub-hero:has(>.is-banner) .s42-add:not(#p9#p9#p9#p9){flex:none;background:color-mix(in srgb,var(--pic,#1b2038) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(min-width:901px) and (max-width:1100px){
+ html body .hub-hero:has(>.is-banner) .s42-note .s42-paper:not(#p9#p9#p9#p9){min-height:0;gap:7px;padding:18px 11px 8px}
+ html body .hub-hero:has(>.is-banner) .s42-note.unseen .s42-paper:not(#p9#p9#p9#p9#p9){padding-top:28px}
+ html body .hub-hero:has(>.is-banner) .s42-note .s42-t:not(#p9#p9#p9#p9){font-size:13px;-webkit-line-clamp:2;line-clamp:2}}
+@media(max-width:900px){
+ /* no room beside the logo: the picture on top, everything else below it */
+ html body .hub-hero:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9){aspect-ratio:auto;grid-template:auto/minmax(0,1fr)!important}
+ html body .hub-hero:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9)::after{content:none!important}
+ html body .hub-hero:has(>.is-banner)>:is(.hub-hero-art,.s42-board):not(#p9#p9#p9#p9#p9),html body .hub-hero:has(>.is-banner) :is(.hub-who,.hub-title,.hub-lead,.hub-nav):not(#p9#p9#p9#p9#p9#p9#p9#p9){grid-area:auto}
+ html body .hub-hero:has(>.is-banner)>.hub-hero-art:not(#p9){position:relative;inset:auto;height:max(138px,24vw);margin:0 calc(var(--px)*-1) 18px}
+ html body .hub-hero:has(>.is-banner) .hub-title:not(#p9#p9#p9#p9#p9#p9#p9){font-size:clamp(24px,6.4vw,34px)!important}
+ html body .hub-hero:has(>.is-banner) .hub-nav:not(#p9#p9){margin-top:10px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ html body .hub-hero:has(>.is-banner)>.s42-board:not(#p9#p9#p9#p9){justify-self:start;flex-wrap:wrap;padding:8px 2px 18px}}
+html body .hub-hero.hub-hero-mini:has(>.hub-hero-art.is-banner):not(#p9#p9#p9#p9#p9#p9#p9#p9){min-height:0}
+html body .hub-hero-mini:has(>.is-banner) .hub-title:not(#p9#p9#p9#p9#p9#p9#p9#p9){font-size:clamp(15px,calc(30px - var(--tl,24)*.22px),24px)!important}
+</style><!-- /v629 -->
 <script id="lsV542Sticky">
 (function(){'use strict';
 /* v542 — sticky notes on the Course Hub banner, for urgent messages. A note shows only its title, pinned to the banner;

@@ -5553,7 +5553,6 @@ ol.deco-list>li:last-child, ul.deco-list>li:last-child{border-bottom:none}
 ol.deco-list>li::before, ul.deco-list>li::before{content:"\25C6";position:absolute;left:.15em;top:.1em;
   color:oklch(from var(--v1) clamp(var(--rl0,0),l,var(--rl1,.515)) c h);font-size:.8em;text-shadow:0 0 1px color-mix(in srgb, var(--v1) 55%, transparent)}
 ol.deco-list>li::marker, ul.deco-list>li::marker{content:""}
-.preview-pop .tb-item{white-space:nowrap}
 
 /* ---- four more art-deco list styles ---- */
 ol.deco-num, ul.deco-num{list-style:none !important;counter-reset:dnum;padding-left:0;margin:1.1em 0}
@@ -7059,6 +7058,7 @@ html.ls-studio-shut #topbar,html.ls-studio-shut #editorMain,html.ls-studio-shut 
     <div data-ls-author-ui="true" class="tb-undo">
       <button data-ls-author-ui="true" class="tb-ico" id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
       <button data-ls-author-ui="true" class="tb-ico" id="redoBtn" title="Redo (Ctrl+Y)">↷</button>
+      <button data-ls-author-ui="true" type="button" class="tb-ico" id="frBtn" title="Find and replace in the whole course" aria-label="Find and replace" data-tbi="replace"></button>
     </div>
 
     <div data-ls-author-ui="true" class="tb-menu" data-menu="pagetools">
@@ -7095,11 +7095,10 @@ html.ls-studio-shut #topbar,html.ls-studio-shut #editorMain,html.ls-studio-shut 
       <button data-ls-author-ui="true" class="tb-btn" id="mFile">⤓ File <span data-ls-author-ui="true" class="tb-car">▾</span></button>
       <div data-ls-author-ui="true" class="tb-pop">
         <button data-ls-author-ui="true" class="tb-item" id="openBtn"><span data-ls-author-ui="true" class="tb-i">⤒</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Open…</b><i data-ls-author-ui="true">Opens a project, replacing what's here</i></span></button>
-        <button data-ls-author-ui="true" class="tb-item" id="scormBtn"><span data-ls-author-ui="true" class="tb-i">🎓</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">SCORM for Moodle…</b><i data-ls-author-ui="true">Build a complete Moodle-ready ZIP package</i></span></button>
-        <button data-ls-author-ui="true" class="tb-item" id="printBtn"><span data-ls-author-ui="true" class="tb-i">🖨</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Print / handout…</b><i data-ls-author-ui="true">This lecture as a clean printable page</i></span></button>
         <button data-ls-author-ui="true" class="tb-item" id="mergeBtn" data-ls-author-ui="true"><span data-ls-author-ui="true" class="tb-i">⇄</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Merge with a copy…</b><i data-ls-author-ui="true">Combine yours with a colleague's version</i></span></button>
         <button data-ls-author-ui="true" class="tb-item" id="importBlockBtn"><span data-ls-author-ui="true" class="tb-i">⇩</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Import student work</b><i data-ls-author-ui="true">Add a piece a student made into this page</i></span></button>
-        <button data-ls-author-ui="true" class="tb-item" id="saveProjectBtn"><span data-ls-author-ui="true" class="tb-i">⤓</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Save project</b><i data-ls-author-ui="true">Editable master copy</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="saveNowBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="save"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Save now</b><i data-ls-author-ui="true">Into your file or GitHub · Ctrl+S</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="libBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="folderOpen"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Your courses…</b><i data-ls-author-ui="true">The master files in your folder</i></span></button>
         <button data-ls-author-ui="true" class="tb-item" id="dupCourseBtn"><span data-ls-author-ui="true" class="tb-i">⧉</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Duplicate course</b><i data-ls-author-ui="true">Download a copy to branch from</i></span></button>
         <button data-ls-author-ui="true" class="tb-item" id="newClassBtn"><span data-ls-author-ui="true" class="tb-i">👥</span><span data-ls-author-ui="true"><b data-ls-author-ui="true">New class…</b><i data-ls-author-ui="true">The same course for your next students</i></span></button>
         
@@ -7108,11 +7107,31 @@ html.ls-studio-shut #topbar,html.ls-studio-shut #editorMain,html.ls-studio-shut 
     <input data-ls-author-ui="true" type="file" id="openFileInput" accept=".html,.htm,.json" class="hidden">
     <input data-ls-author-ui="true" type="file" id="importBlockInput" accept=".json,.lsblock.json" class="hidden">
 
-    <button data-ls-author-ui="true" class="btn btn-sm btn-ghost" id="frBtn" title="Find and replace a term throughout the course">🔍 Find</button>
     <button data-ls-author-ui="true" class="btn btn-sm btn-ghost" id="autosaveTop" title="Auto-save back to your master file">◌ Auto-save</button>
-    <button data-ls-author-ui="true" class="btn btn-sm tb-preview" id="previewBtn">▶ Preview</button>
+    <!-- v634: what can be looked at, and every form in which the course or a lecture can leave the studio -->
+    <div data-ls-author-ui="true" class="tb-menu tb-act" data-menu="preview">
+      <button data-ls-author-ui="true" type="button" class="tb-btn" id="previewBtn" title="See it as students do"><span data-ls-author-ui="true" class="tb-lead" data-tbi="preview"></span><span data-ls-author-ui="true" class="tb-word">Preview</span> <span data-ls-author-ui="true" class="tb-car">▾</span></button>
+      <div data-ls-author-ui="true" class="tb-pop">
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="prevHereBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="page"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">This page</b><i data-ls-author-ui="true">As students see it, in this window</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="prevAllBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="preview"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">From the beginning</b><i data-ls-author-ui="true">The whole course, in this window</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="prevTabBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="tab"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Student version in a new tab</b><i data-ls-author-ui="true">The finished file, nothing downloaded</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="prevLiveBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="pen"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Edit live</b><i data-ls-author-ui="true">Type straight into the page</i></span></button>
+      </div>
+    </div>
 
-    <button data-ls-author-ui="true" class="btn btn-primary btn-sm" id="exportBtn" title="Download the locked file you give to students">Export for students</button>
+    <div data-ls-author-ui="true" class="tb-menu tb-act tb-main" data-menu="export">
+      <button data-ls-author-ui="true" type="button" class="tb-btn" id="mExport" title="Student file, Moodle package, handouts, copies"><span data-ls-author-ui="true" class="tb-lead" data-tbi="download"></span><span data-ls-author-ui="true" class="tb-word">Export</span> <span data-ls-author-ui="true" class="tb-car">▾</span></button>
+      <div data-ls-author-ui="true" class="tb-pop">
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="expPubBtn" style="display:none"><span data-ls-author-ui="true" class="tb-i" data-tbi="upload"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Publish update</b><i data-ls-author-ui="true">To the package already in Moodle</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="exportBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="download"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Student file…</b><i data-ls-author-ui="true">One locked file for the class</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="scormBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="package"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">SCORM for Moodle…</b><i data-ls-author-ui="true">The package to upload, as a ZIP</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="printBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="print"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Print…</b><i data-ls-author-ui="true">This lecture as a clean handout</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="expPdfBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="pdf"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Save as PDF…</b><i data-ls-author-ui="true">The same handout as a file</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="expWordBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="word"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Word document</b><i data-ls-author-ui="true">The handout, to edit in Word</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="saveProjectBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="duplicate"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Editable master copy</b><i data-ls-author-ui="true">The whole course, to keep or share</i></span></button>
+        <button data-ls-author-ui="true" type="button" class="tb-item" id="expCheckBtn"><span data-ls-author-ui="true" class="tb-i" data-tbi="check"></span><span data-ls-author-ui="true"><b data-ls-author-ui="true">Check the course</b><i data-ls-author-ui="true">What is still missing</i></span></button>
+      </div>
+    </div>
   </div>
   <div data-ls-author-ui="true" id="glossModal" class="modal hidden">
     <div data-ls-author-ui="true" class="modal-card gloss-card">
@@ -10717,30 +10736,17 @@ function bindEditor() {/*LS298_AUTHOR_BEGIN*/
   });
   syncUndoButtons();
 
-  $("previewBtn").addEventListener("click", (e) => {
-    // two modes: the full student run from the very beginning, or straight to this page
-    const pop = el("div", "tb-pop preview-pop");
-    [["\u25b6 From the beginning", false], ["\u25b7 Just this page", true]].forEach(([label, here]) => {
-      const bb = el("button", "tb-item", label);
-      bb.addEventListener("click", () => {
-        pop.remove();
-        respDev = "fit"; respLandscape = false;
-        window.__respBare = true;
-        window.__previewHere = here;
-        openResponsivePreview();
-      });
-      pop.appendChild(bb);
-    });
-    // fixed on the body — the toolbar clips absolutely-positioned children
-    const r = e.currentTarget.getBoundingClientRect();
-    pop.style.cssText = "display:block;visibility:visible;opacity:1;transform:none;pointer-events:auto;" +
-      "position:fixed;top:" + (r.bottom + 6) + "px;right:" +
-      Math.max(8, window.innerWidth - r.right) + "px;z-index:99997";
-    document.querySelectorAll(".preview-pop").forEach(x => x.remove());
-    document.body.appendChild(pop);
-    const away = (ev) => { if (!pop.contains(ev.target)) { pop.remove(); document.removeEventListener("mousedown", away); } };
-    setTimeout(() => document.addEventListener("mousedown", away), 0);
-  });
+  /* v634: Preview and Export are menus of the bar like the others */
+  const preview634 = here => () => { respDev = "fit"; respLandscape = false; window.__respBare = true; window.__previewHere = here; openResponsivePreview(); };
+  $("prevHereBtn").addEventListener("click", preview634(true));
+  $("prevAllBtn").addEventListener("click", preview634(false));
+  $("prevTabBtn").addEventListener("click", () => lsTryStudent.open());
+  $("expPubBtn").addEventListener("click", () => { const b = $("lsPublishBtn"); if (b) b.click(); });
+  $("expPdfBtn").addEventListener("click", () => printHandout(curUnit, true));
+  $("expWordBtn").addEventListener("click", () => downloadWordHandout(curUnit));
+  $("expCheckBtn").addEventListener("click", () => lsCheck.open());
+  $("libBtn").addEventListener("click", () => lsLibrary());
+  $("saveNowBtn").addEventListener("click", () => lsSave502.quick());
   $("saveProjectBtn").addEventListener("click", () => exportFile(false));
   { const t = $("autosaveTop"); if (t) t.addEventListener("click", toggleAutosave); }
   /* if this project already has a master file, take it up again */
@@ -19582,14 +19588,14 @@ function importProject(text, fname, mode) {/*LS298_AUTHOR_BEGIN*/
     }
   } catch (err) { obj = null; }
   if (!obj || typeof obj !== "object" || (!obj.units && !obj.pages)) {
-    alert("“" + fname + "” doesn't look like a Lecture Studio file — open a project saved with “Save project”, an exported student lecture, or a project .json.");
+    alert("“" + fname + "” doesn't look like a Lecture Studio file — open an editable master copy, an exported student lecture, or a project .json.");
     return;
   }
   if (obj._student && !confirm("This is a student export. Import it as an editable project?")) return;
   const mineHasWork = state.units && state.units.some(u => !u._revision && u.pages && u.pages.some(p => (p.blocks || []).length));
   if (mode === "merge" && obj.units && obj.units.length) { openMergeDialog(obj, fname); return; }
   if (!mode && mineHasWork && obj.units && obj.units.length) { openMergeDialog(obj, fname); return; }
-  if (mode !== "replace" && !confirm("Replace your current work with “" + (obj.title || fname) + "”?\n\nAnything unsaved in the editor will be lost — cancel and use “Save project” first if needed.")) return;
+  if (mode !== "replace" && !confirm("Replace your current work with “" + (obj.title || fname) + "”?\n\nAnything unsaved in the editor will be lost — cancel and use Export → “Editable master copy” first if needed.")) return;
   delete obj._student; window.__lsGitMark = obj._gh || null; delete obj._gh;
   if (obj.pages && !obj.units) { obj.units = [{ id: uid(), title: "Lecture 1", pages: obj.pages }]; delete obj.pages; }
   obj.settings = obj.settings || {};
@@ -49989,21 +49995,8 @@ body.darkmode .tgrp-pop button:hover:where(:not(.ls-tap *)){background:rgba(255,
     if (!lg || lg.querySelector(".ls-seal")) return;
     lg.insertBefore(lsSeal(22), lg.firstChild);
   }
-  function mountBtn() {
-    mountLogo();
-    if (document.getElementById("libBtn")) return;
-    const anchor = document.getElementById("autosaveTop");
-    if (!anchor || !anchor.parentNode) return;
-    const b2 = el("button", "btn btn-sm", "");
-    b2.id = "libBtn";
-    b2.title = "Your courses \u2014 every master file in one folder";
-    b2.appendChild(lsSeal(15));
-    b2.appendChild(document.createTextNode(" Courses"));
-    b2.addEventListener("click", open);
-    anchor.parentNode.insertBefore(b2, anchor);
-  }
-  document.addEventListener("DOMContentLoaded", () => setTimeout(mountBtn, 600));
-  setTimeout(mountBtn, 1400);
+  document.addEventListener("DOMContentLoaded", () => setTimeout(mountLogo, 600));
+  setTimeout(mountLogo, 1400);
   window.lsLibrary = open;
   /* the start menu lists the folder too (v243) */
   window.lsLibraryApi = { haveFolder, askFolder, scan, openCourse, newCourse, FSA, connect, scanNote, why: () => lastWhy,
@@ -50033,7 +50026,6 @@ body.darkmode .tgrp-pop button:hover:where(:not(.ls-tap *)){background:rgba(255,
 .ls-seal[width="18"] .sl-hex{stroke-width:4.4}
 .ls-seal[width="15"] .sl-play,.ls-seal[width="16"] .sl-play,
 .ls-seal[width="18"] .sl-play{stroke-width:5}
-#libBtn{display:inline-flex;align-items:center;gap:7px;color:oklch(from var(--v1) clamp(var(--rl0,0),l,var(--rl1,.515)) c h)}
 /* the mark beside the studio's name in the editor */
 #topbar .logo{display:inline-flex;align-items:center;gap:9px}
 #topbar .logo .ls-seal{color:oklch(from var(--v1) clamp(var(--rl0,0),l,var(--rl1,.515)) c h);flex:0 0 auto}
@@ -50107,11 +50099,9 @@ body.darkmode .lib-bar{background:rgba(255,255,255,.04)}
 @media (max-width:1180px){
   #topbar .tb-titles{order:10;flex-basis:100%;max-width:none;margin-top:2px}
 }
-#topbar #autosaveTop,#topbar .darkToggle,#topbar #libBtn{flex:0 0 auto}
+#topbar #autosaveTop,#topbar .darkToggle{flex:0 0 auto}
 /* on a narrower bar the Courses button keeps its mark and drops its word */
 @media (max-width:1520px){
-  #topbar #libBtn{font-size:0;padding-left:9px;padding-right:9px;gap:0}
-  #topbar #libBtn .ls-seal{font-size:initial}
 }
 
 /* ---- typing a colour code into any swatch ---- */
@@ -74019,11 +74009,6 @@ body.ls-live-drawer #playerFoot{right:min(470px,94vw);transition:right .24s cubi
 
 /* the preview fills the window: the editor's toolbar steps aside */
 body.ls-live-player #topbar{visibility:hidden}
-/* the Preview menu's live entry */
-.preview-pop .ls-live-item{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:750}
-.preview-pop .ls-live-item small{font-weight:500;font-size:12px;color:var(--ink-soft)}
-.preview-pop .ls-live-sep{margin:6px 10px 2px;padding-top:6px;border-top:1px solid var(--line,#e5e5e5);font-size:12px;font-weight:700;
-  letter-spacing:.036em;text-transform:uppercase;color:var(--ink-soft)}
 /* the first-time hint */
 #lsLiveHint{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:410;max-width:min(560px,92vw);
   display:flex;gap:12px;align-items:center;padding:11px 12px 11px 16px;border-radius:14px;background:#1F1B2E;color:#fff;
@@ -74582,23 +74567,11 @@ body.ls-live-player #topbar{visibility:hidden}
     try { state.units[u].pages[p]; } catch (e) { u = 0; p = 0; }
     enterPlayer(u, p);
   }
-  function previewMenu() {
-    const pop = document.querySelector(".preview-pop");
-    if (!pop || pop.querySelector(".ls-live-item")) return;
-    const it = document.createElement("button");
-    it.type = "button"; it.className = "tb-item ls-live-item";
-    it.innerHTML = '<span>\u270e Edit live \u2014 this page</span><small>Type into the page, change any block</small>';
-    it.addEventListener("click", () => { pop.remove(); startLive(curUnit, curPage); });
-    pop.insertBefore(it, pop.firstChild);
-    const sep = document.createElement("div"); sep.className = "ls-live-sep";
-    sep.textContent = "As students see it";
-    pop.insertBefore(sep, it.nextSibling);
-  }
   function hookPreview() {
-    const pb = $id("previewBtn");
+    const pb = $id("prevLiveBtn");
     if (!pb || pb.__lsLive || STUDENT) return;
     pb.__lsLive = true;
-    pb.addEventListener("click", () => setTimeout(previewMenu, 0));
+    pb.addEventListener("click", () => startLive(curUnit, curPage));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hookPreview); else hookPreview();
   /* inside the student preview, one button takes the same page into live editing */
@@ -78904,6 +78877,14 @@ html body .tb-pop .tb-item:hover:where(:not(.ls-tap *)) .tb-i .ls-ic{color:#fff}
     fullscreen: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     arrow: '<path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    gear: '<path d="M10.3 5.3L10.4 2.7L13.6 2.7L13.7 5.3L15.6 6.1L17.5 4.3L19.7 6.5L17.9 8.4L18.7 10.3L21.3 10.4L21.3 13.6L18.7 13.7L17.9 15.6L19.7 17.5L17.5 19.7L15.6 17.9L13.7 18.7L13.6 21.3L10.4 21.3L10.3 18.7L8.4 17.9L6.5 19.7L4.3 17.5L6.1 15.6L5.3 13.7L2.7 13.6L2.7 10.4L5.3 10.3L6.1 8.4L4.3 6.5L6.5 4.3L8.4 6.1z"/><circle cx="12" cy="12" r="3"/>',
+    save: '<path d="M4.5 3.5h11l5 5v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M8 3.5V8h6.5V3.5M7.5 20.5v-6.5h9v6.5"/>',
+    replace: '<path d="M4 5.5h16M4 11h5.5M4 16.5h4.5"/><circle cx="15" cy="14" r="4"/><path d="m18 17 3 3"/>',
+    tab: '<path d="M10.5 5.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2v-4.5"/><path d="M14.5 4H20v5.5M20 4l-8.5 8.5"/>',
+    pdf: '<path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M12 11v6M9.5 14.7 12 17l2.5-2.3"/>',
+    word: '<path d="M14 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M8.8 12l1.5 5 1.7-4.5 1.7 4.5 1.5-5"/>',
+    check: '<path d="M4 6.5l1.6 1.6L8.5 5M4 13l1.6 1.6 2.9-3.1M12 7h8M12 13.5h8M12 19.5h8M4.8 19.5h2"/>',
+    audio: '<path d="M4 10v4M8 6.5v11M12 9v6M16 4.5v15M20 10v4"/>',
     live: '<circle cx="12" cy="12" r="2.4" class="f"/><path d="M8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/>'
   };
   function lsIcon(name, size) {
@@ -78918,7 +78899,7 @@ html body .tb-pop .tb-item:hover:where(:not(.ls-tap *)) .tb-i .ls-ic{color:#fff}
   /* the icon keys the studio already names, and the drawing each one takes */
   const KEY = { spotAnswerkey: "key", uiUndo: "undo", uiRedo: "redo", uiPageMenu: "page", uiLayoutTool: "layout", uiGlossaryDb: "glossary", uiBanks: "banks",
     uiStudents: "students", lblRevise: "revise", uiClass: "class", uiWorkshopTool: "workshop", achv: "medal", uiDates: "hourglass",
-    uiAppearance: "palette", uiSettings: "sliders", uiIcons: "smile", uiWording: "type", uiPatch: "patch", uiDoor: "door",
+    uiAppearance: "palette", uiSettings: "gear", uiIcons: "smile", uiWording: "type", uiPatch: "patch", uiDoor: "door",
     lblDownload: "download", lblUpload: "upload", lblPrint: "print", uiMerge: "merge", uiImport: "import", uiDuplicate: "duplicate",
     uiFind: "find", play: "preview", lblMoon: "moon", uiSun: "sun", uiRelay: "relay", uiPin: "pin", lblNotes: "notes", uiBell: "bell",
     uiNote: "notebook", uiBug: "bug", uiHelp: "help", uiReading: "reading", uiSpeech: "speech", uiFullscreen: "fullscreen", uiEye: "eye", uiFolder: "folder", uiCloud: "cloud", uiPlus: "plus" };
@@ -78927,7 +78908,7 @@ html body .tb-pop .tb-item:hover:where(:not(.ls-tap *)) .tb-i .ls-ic{color:#fff}
     "🐞": "bug", "💬": "speech", "📌": "pin", "📡": "relay", "👥": "class", "⇩": "download", "⭳": "download" };
   const strip = t => t.replace(/[\ufe0e\ufe0f]/g, "").trim();
   /* only the teacher's own chrome: the bar, its menus and the class dashboard */
-  const ROOTS = "#topbar,.tb-pop,.preview-pop,#classModal,.lsw-head";
+  const ROOTS = "#topbar,.tb-pop,#classModal,.lsw-head";
   const custom = k => { try { const c = iconCfg()[k]; return c != null && c !== ""; } catch (e) { return false; } };
 
   function paintSlot(n) {
@@ -78959,6 +78940,8 @@ html body .tb-pop .tb-item:hover:where(:not(.ls-tap *)) .tb-i .ls-ic{color:#fff}
     try {
       document.querySelectorAll(ROOTS).forEach(r => {
         r.querySelectorAll(".ui-icon-slot[data-icon],.tb-i[data-icon]").forEach(paintSlot);
+        /* v634: the bar's own icons, by the name of their drawing */
+        r.querySelectorAll("[data-tbi]").forEach(n => { if (!n.querySelector(":scope>.ls-ic")) n.prepend(lsIcon(n.dataset.tbi)); });
       });
       paintChars(document);
     } catch(e){self.lsQuiet&&lsQuiet(e,"IconsV244~1")} finally { busy = false; }
@@ -81040,7 +81023,8 @@ body.darkmode #lsAdj .aj-sec,body.darkmode #lsAdj .aj-head{background:#241E3A}
     const b = mk("button", "btn btn-sm"); b.id = "lsPublishBtn"; b.type = "button";
     b.append(ico("upload"), document.createTextNode("Publish update"));
     b.addEventListener("click", publish);
-    ex.parentNode.insertBefore(b, ex);
+    const em = ex.closest(".tb-menu") || ex; em.parentNode.insertBefore(b, em);
+    const ei = document.getElementById("expPubBtn"); if (ei) ei.style.display = "";
     paintBtn();
   }
   function homeTile() {
@@ -81545,13 +81529,15 @@ function dangerLast(pop){
   [].forEach.call(pop.querySelectorAll(":scope>.tools-item"),function(it,i){it.style.setProperty("--i",i);});
 }
 
-/* ---------- the teacher's four menus: related items together, the most used first ---------- */
+/* ---------- the teacher's menus: related items together, the most used first ---------- */
 function arrange(menu){/*LS298_AUTHOR_BEGIN*/
   var PLAN={
     pagetools:[["This page",["lsmPageSetupItem","layoutBtnEd"]],["Used across the course",["glossDbBtn","bankBtn"]]],
     students:[["What students get",["revBtn","achvBtn","wsBtn"]],["Follow the class",["classBtn"]],["Access and dates",["calBtn","accessDatesBtn","datesBtn"]]],
     look:[["Look and wording",["setBtn","iconBtn","wordBtn"]],["Releases",["patchNotesBtn"]],["Elsewhere in the course",["doorManageBtn"]]],
-    file:[["This course",["saveProjectBtn","openBtn","newClassBtn","dupCourseBtn"]],["For students",["scormBtn","printBtn","audioCompressionBtn"]],["Bring in",["mergeBtn","importBlockBtn"]]]
+    file:[["This course",["saveNowBtn","openBtn","libBtn","newClassBtn","dupCourseBtn"]],["Bring in",["mergeBtn","importBlockBtn"]]],
+    preview:[["As students see it",["prevHereBtn","prevAllBtn","prevTabBtn"]],["Change it there",["prevLiveBtn"]]],
+    "export":[["For your students",["expPubBtn","exportBtn","scormBtn"]],["This lecture as a handout",["printBtn","expPdfBtn","expWordBtn"]],["For you and colleagues",["saveProjectBtn"]],["Before you export",["expCheckBtn","audioCompressionBtn"]]]
   };
   var plan=PLAN[menu.dataset.menu],pop=menu.querySelector(":scope>.tb-pop");if(!plan||!pop)return;
   var mk=function(tag,cls,txt){var n=D.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;n.setAttribute("data-ls-author-ui","true");return n;};
@@ -87514,7 +87500,7 @@ button.dk-opt{cursor:pointer}button.dk-opt:hover:where(:not(.ls-tap *)){border-c
   score:'M4 3h16v18H4zM8 7h8M8 11h3M8 16l2 2 5-5',
   box:'M3 4h18v16H3zM7 8h10M7 12h7M7 16h9'
  };paths('tools',TOOL_ICONS);
- paths("hub",{"uiBack": "M15 5l-7 7 7 7M8 12h12", "lblSend": "M3 5h18v14H3zM3 6l9 7 9-7", "uiSettings": "M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0", "uiAppearance": "M12 3a9 9 0 1 0 9 9c-6 3-12-3-9-9", "lblReset": "M4 10a8 8 0 1 1 1 8M4 4v6h6", "uiClass": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3M19 4a3 3 0 0 1 0 6", "uiStudents": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3", "lblNotebook": "M4 3h15v18H4zM8 3v18M11 8h5M11 12h5", "lblNotes": "M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h6", "lblContents": "M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1", "lblRevise": "M5 4h14v17H5zM8 2v4M16 2v4M5 9h14M9 13h2M14 13h2M9 17h2", "uiTick": "M4 12l5 5L20 6", "uiDates": "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3", "uiGrades": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2 2 4.5-4.5M8.5 17.5h7", "uiTalk": "M4 4.500h11.500v8H9.500l-3 2.700v-2.700H4zM18.500 8.500H20.500v8.500h-2.500v2.800l-3.200-2.800H10v-1.500", "uiAssign": "M6 3h8l4 4v14H6zM13.5 3v4.500H18M9 11.500h6M9 15h3.500M13 18.500l4.500-4.500 1.500 1.500-4.500 4.500H13z", "uiReading": "M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20M6.500 8.500c1.200 0 2.200.2 3 .6M6.500 12c1.200 0 2.200.2 3 .6M14.500 10h3", "uiStart": "M12 3v18M9 21h6M12 5h6l2.500 2.500-2.500 2.500h-6M12 11.500H6.500L4 14l2.500 2.500H12", "uiJournal": "M6 3.5h11.5v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM4 16.5a2 2 0 0 1 2-2h11.5M8.5 7.5h6M8.5 10.5h4", "uiDoor": "M6.5 21V4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21M4 21h16M14 12.5h.01M9.5 7h5", "uiWorksheet": "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5M9 8h3", "uiSpeech": "M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5zM10 8.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1M12 13.2h.01", "uiRevision": "M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5", "uiWorkshop": "M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3M12.5 20H20", "uiClock": "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2.5h5"});
+ paths("hub",{"uiBack": "M15 5l-7 7 7 7M8 12h12", "lblSend": "M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM3.7 6.8l8.3 6.2 8.3-6.2", "uiSettings": "M10.3 5.3L10.4 2.7L13.6 2.7L13.7 5.3L15.6 6.1L17.5 4.3L19.7 6.5L17.9 8.4L18.7 10.3L21.3 10.4L21.3 13.6L18.7 13.7L17.9 15.6L19.7 17.5L17.5 19.7L15.6 17.9L13.7 18.7L13.6 21.3L10.4 21.3L10.3 18.7L8.4 17.9L6.5 19.7L4.3 17.5L6.1 15.6L5.3 13.7L2.7 13.6L2.7 10.4L5.3 10.3L6.1 8.4L4.3 6.5L6.5 4.3L8.4 6.1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0", "uiAppearance": "M12 3a9 9 0 1 0 9 9c-6 3-12-3-9-9", "lblReset": "M4 10a8 8 0 1 1 1 8M4 4v6h6", "uiClass": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3M19 4a3 3 0 0 1 0 6", "uiStudents": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3", "lblNotebook": "M4 3h15v18H4zM8 3v18M11 8h5M11 12h5", "lblNotes": "M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h6", "lblContents": "M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1", "lblRevise": "M5 4h14v17H5zM8 2v4M16 2v4M5 9h14M9 13h2M14 13h2M9 17h2", "uiTick": "M4 12l5 5L20 6", "uiDates": "M6 5.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2zM4 10h16M8 3.2v4.3M16 3.2v4.3M8 14h3", "uiGrades": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2 2 4.5-4.5M8.5 17.5h7", "uiTalk": "M4 4.500h11.500v8H9.500l-3 2.700v-2.700H4zM18.500 8.500H20.500v8.500h-2.500v2.800l-3.200-2.800H10v-1.500", "uiAssign": "M6 3h8l4 4v14H6zM13.5 3v4.500H18M9 11.500h6M9 15h3.500M13 18.500l4.500-4.500 1.500 1.500-4.500 4.500H13z", "uiReading": "M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20M6.500 8.500c1.200 0 2.200.2 3 .6M6.500 12c1.200 0 2.200.2 3 .6M14.500 10h3", "uiStart": "M12 3v18M9 21h6M12 5h6l2.500 2.500-2.500 2.500h-6M12 11.500H6.500L4 14l2.500 2.500H12", "uiJournal": "M6 3.5h11.5v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM4 16.5a2 2 0 0 1 2-2h11.5M8.5 7.5h6M8.5 10.5h4", "uiDoor": "M6.5 21V4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21M4 21h16M14 12.5h.01M9.5 7h5", "uiWorksheet": "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5M9 8h3", "uiSpeech": "M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5zM10 8.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1M12 13.2h.01", "uiRevision": "M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5", "uiWorkshop": "M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3M12.5 20H20", "uiClock": "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2.5h5"});
 paths("gradebook",{"roster": "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3M19 4a3 3 0 0 1 0 6", "faces": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "grades": "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2 2 4.5-4.5M8.5 17.5h7", "setup": "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4", "activity": "M3 12h4l3-8 4 16 3-8h4", "reading": "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14", "attend": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4", "more": "M5 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2M12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2M19 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2"});
 paths("journal",{"flag": "M5 21V4M5 4h11l-2 4 2 4H5", "plus": "M12 5v14M5 12h14", "shelf": "M4 5h4v15H4zM10 5h4v15h-4zM15.6 6.1l3.5-.9 3.4 14.5-3.5.9z", "dash": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z", "more": "M5 11.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6M12 11.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6M19 11.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6", "style": "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1-.8-1.4-.8-2.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01", "groups": "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1c0-3.5 3-6 7-6s7 2.5 7 6v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1c0-2.6-1.6-4.6-4-5.5", "settings": "M4 6h11M19 6h1M4 12h3M11 12h9M4 18h13M21 18h-1M15 4v4M7 10v4M17 16v4", "import": "M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4", "refresh": "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7", "back": "M15 18l-6-6 6-6", "next": "M9 18l6-6-6-6", "send": "M22 2 11 13M22 2l-7 20-4-9-9-4z", "eye": "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "copy": "M9 9h11v11H9zM5 15H4V4h11v1", "edit": "M4 20h4L19 9l-4-4L4 16zM14 6l4 4", "aside": "M3 7h13M3 12h9M3 17h7M16 13l3 3 3-3M19 9v7", "undo": "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", "check": "M5 12l5 5L20 7", "note": "M4 4h16v12H9l-5 4z"});
 paths("project",{"close": "<path d=\"m6 6 12 12M18 6 6 18\"/>", "star": "<path d=\"m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6L12 16.6l-5 2.6.9-5.6-4-3.9 5.6-.8z\"/>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\"/>", "attach": "<path d=\"m20 11.5-7.8 7.8a5 5 0 0 1-7-7l8.3-8.4a3.4 3.4 0 0 1 4.8 4.8l-8.3 8.3a1.7 1.7 0 0 1-2.4-2.4L15.2 7\"/>", "pen": "<path d=\"m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z\"/><path d=\"m13.5 7 3 3\"/>", "back": "<path d=\"M19 12H5M10.5 6.5 5 12l5.5 5.5\"/>", "arrow": "<path d=\"M5 12h14M13.5 6.5 19 12l-5.5 5.5\"/>", "up": "<path d=\"m6.5 14.5 5.5-5.5 5.5 5.5\"/>", "down": "<path d=\"m6.5 9.5 5.5 5.5 5.5-5.5\"/>", "shuffle": "<path d=\"M3.5 7h3c4.5 0 6 10 10.5 10h3.5M3.5 17h3c1.6 0 2.8-1.3 3.7-3M13.3 10c.9-1.7 2.1-3 3.7-3h3.5M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" class=\"f\"/>", "clipboard": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M9 4.5v-1h6v1\"/><path d=\"M8.5 10.5h7M8.5 14h7M8.5 17.5h4\"/>", "image": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2.2\"/><circle cx=\"9\" cy=\"9.5\" r=\"1.7\"/><path d=\"m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.2\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2\"/>", "quote": "<path d=\"M10 6.5c-3 .8-4.5 3.3-4.5 6.5v4h4.5v-4.5H7\"/><path d=\"M18.5 6.5c-3 .8-4.5 3.3-4.5 6.5v4h4.5v-4.5h-3\"/>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "divider": "<path d=\"M3.5 12h17\"/><path d=\"M8 7h8M8 17h8\" class=\"t\"/>", "line": "<path d=\"M4 17h16\"/><path d=\"M4 11.5h9\"/>", "steps": "<path d=\"M10 6.5h10M10 12h10M10 17.5h10\"/><path d=\"M4.5 5.5 6 4.8v3.4M4.2 11c.6-.7 2.1-.5 2.1.5 0 .9-2.1 1.5-2.1 2.4h2.3M4.3 16.2h2l-1.1 1.2c.8 0 1.3.4 1.3 1s-.7 1.1-2.2.8\"/>", "table": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M3.5 14.5h17M10 4.5v15\"/>", "rating": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M3.5 14.5h17\"/><circle cx=\"15\" cy=\"7\" r=\"1\" class=\"f\"/><circle cx=\"17.5\" cy=\"12\" r=\"1\" class=\"f\"/><circle cx=\"12\" cy=\"17\" r=\"1\" class=\"f\"/>", "meter": "<path d=\"M4 16.5a8 8 0 0 1 16 0\"/><path d=\"m12 16.5 4-5\"/><circle cx=\"12\" cy=\"16.5\" r=\"1.3\" class=\"f\"/>", "choice": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.4\" class=\"f\"/>", "timer": "<circle cx=\"12\" cy=\"13.5\" r=\"7\"/><path d=\"M12 13.5V10M10 3.5h4M18 7l1.3-1.3\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "book": "<path d=\"M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13\"/>", "history": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>", "mic": "<rect x=\"9\" y=\"3.5\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3\"/>", "grip": "<circle cx=\"9\" cy=\"6\" r=\"1.2\" class=\"f\"/><circle cx=\"15\" cy=\"6\" r=\"1.2\" class=\"f\"/><circle cx=\"9\" cy=\"12\" r=\"1.2\" class=\"f\"/><circle cx=\"15\" cy=\"12\" r=\"1.2\" class=\"f\"/><circle cx=\"9\" cy=\"18\" r=\"1.2\" class=\"f\"/><circle cx=\"15\" cy=\"18\" r=\"1.2\" class=\"f\"/>", "heading": "<path d=\"M5 5.5v13M13 5.5v13M5 12h8M16.5 9.5l2.5-1.5v10.5\"/>"});
@@ -94975,7 +94961,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
  let courseIconRevision=0;
  function courseIcon(key,size=18){
   const custom=state.settings.icons&&state.settings.icons[key];if(custom)return iconNode(key,size);
-  const paths={uiBack:'M15 5l-7 7 7 7M8 12h12',lblSend:'M3 5h18v14H3zM3 6l9 7 9-7',uiSettings:'M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',uiAppearance:'M12 3a9 9 0 1 0 9 9c-6 3-12-3-9-9',lblReset:'M4 10a8 8 0 1 1 1 8M4 4v6h6',uiClass:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3M19 4a3 3 0 0 1 0 6',uiStudents:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3',lblNotebook:'M4 3h15v18H4zM8 3v18M11 8h5M11 12h5',lblNotes:'M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h6',lblContents:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',lblRevise:'M5 4h14v17H5zM8 2v4M16 2v4M5 9h14M9 13h2M14 13h2M9 17h2',uiTick:'M4 12l5 5L20 6',uiDates:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3',uiGrades:'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2 2 4.5-4.5M8.5 17.5h7',uiTalk:'M4 4.500h11.500v8H9.500l-3 2.700v-2.700H4zM18.500 8.500H20.500v8.500h-2.500v2.800l-3.200-2.800H10v-1.500',uiAssign:'M6 3h8l4 4v14H6zM13.5 3v4.500H18M9 11.500h6M9 15h3.500M13 18.500l4.500-4.500 1.500 1.500-4.500 4.500H13z',uiReading:'M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20M6.500 8.500c1.200 0 2.200.2 3 .6M6.500 12c1.200 0 2.200.2 3 .6M14.500 10h3',uiStart:'M12 3v18M9 21h6M12 5h6l2.500 2.500-2.500 2.500h-6M12 11.500H6.500L4 14l2.500 2.500H12',uiJournal:'M6 3.5h11.5v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM4 16.5a2 2 0 0 1 2-2h11.5M8.5 7.5h6M8.5 10.5h4',uiDoor:'M6.5 21V4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21M4 21h16M14 12.5h.01M9.5 7h5',uiWorksheet:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5M9 8h3',uiSpeech:'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5zM10 8.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1M12 13.2h.01',uiRevision:'M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5',uiWorkshop:'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3M12.5 20H20',uiClock:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2.5h5'};
+  const paths={uiBack:'M15 5l-7 7 7 7M8 12h12',lblSend:'M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM3.7 6.8l8.3 6.2 8.3-6.2',uiSettings:'M10.3 5.3L10.4 2.7L13.6 2.7L13.7 5.3L15.6 6.1L17.5 4.3L19.7 6.5L17.9 8.4L18.7 10.3L21.3 10.4L21.3 13.6L18.7 13.7L17.9 15.6L19.7 17.5L17.5 19.7L15.6 17.9L13.7 18.7L13.6 21.3L10.4 21.3L10.3 18.7L8.4 17.9L6.5 19.7L4.3 17.5L6.1 15.6L5.3 13.7L2.7 13.6L2.7 10.4L5.3 10.3L6.1 8.4L4.3 6.5L6.5 4.3L8.4 6.1zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',uiAppearance:'M12 3a9 9 0 1 0 9 9c-6 3-12-3-9-9',lblReset:'M4 10a8 8 0 1 1 1 8M4 4v6h6',uiClass:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3M19 4a3 3 0 0 1 0 6',uiStudents:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-3c0-5 16-5 16 0v3',lblNotebook:'M4 3h15v18H4zM8 3v18M11 8h5M11 12h5',lblNotes:'M5 3h11l4 4v14H5zM15 3v5h5M8 12h8M8 16h6',lblContents:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',lblRevise:'M5 4h14v17H5zM8 2v4M16 2v4M5 9h14M9 13h2M14 13h2M9 17h2',uiTick:'M4 12l5 5L20 6',uiDates:'M6 5.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2zM4 10h16M8 3.2v4.3M16 3.2v4.3M8 14h3',uiGrades:'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8.5 12.5l2 2 4.5-4.5M8.5 17.5h7',uiTalk:'M4 4.500h11.500v8H9.500l-3 2.700v-2.700H4zM18.500 8.500H20.500v8.500h-2.500v2.800l-3.200-2.800H10v-1.500',uiAssign:'M6 3h8l4 4v14H6zM13.5 3v4.500H18M9 11.500h6M9 15h3.500M13 18.500l4.500-4.500 1.500 1.500-4.500 4.500H13z',uiReading:'M12 6.500C10 4.800 7 4.300 3.500 4.500v13.500c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2V4.500C17 4.300 14 4.800 12 6.500zM12 6.500V20M6.500 8.500c1.200 0 2.200.2 3 .6M6.500 12c1.200 0 2.200.2 3 .6M14.500 10h3',uiStart:'M12 3v18M9 21h6M12 5h6l2.500 2.500-2.500 2.500h-6M12 11.500H6.500L4 14l2.500 2.500H12',uiJournal:'M6 3.5h11.5v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM4 16.5a2 2 0 0 1 2-2h11.5M8.5 7.5h6M8.5 10.5h4',uiDoor:'M6.5 21V4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21M4 21h16M14 12.5h.01M9.5 7h5',uiWorksheet:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5M9 8h3',uiSpeech:'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5zM10 8.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.1M12 13.2h.01',uiRevision:'M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5',uiWorkshop:'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3M12.5 20H20',uiClock:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 2M9.5 2.5h5'};
   if(!paths[key])return iconNode(key,size);
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width',String(size));svg.setAttribute('height',String(size));svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.style.flexShrink='0';const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[key]);svg.append(path);return svg;
  }
@@ -106898,7 +106884,7 @@ window.lsTryStudent={open,build};
       ["icons","smile","Icons","Swap them or add your own",press("iconBtn")]]],
      ["Give to students",[
       ["check","uiTick","Check before export","What is still missing",has("lsCheck")],
-      ["export","download","Export for students","The locked file for the class",press("exportBtn")],
+      ["export","download","Student file","The locked file for the class",press("exportBtn")],
       ["scorm","package","SCORM for Moodle","The package to upload",A.scorm],
       ["patch","patch","Patch notes","What is new, for students",A.notes],
       ["print","print","Print / handout","The open lecture on paper",A.print,away]]],
@@ -123446,8 +123432,6 @@ html body #topbar .ls-u-pill.is-open:not(#u#u#u#u),html body #topbar .tb-menu.op
 html body #topbar .ls-u-pill:not(#u#u#u#u) :where(svg):is(svg,.ls-ic), html body #topbar .ls-u-pill:not(#u#u#u#u) :where(.ls-ic):is(svg,.ls-ic){width:15px!important;height:15px!important;color:currentColor!important;flex:0 0 auto}
 html body #topbar .ls-u-pill .ui-icon-slot{margin:0!important}
 html body #topbar .ls-u-icononly:not(#u#u#u#u){width:var(--u-btn-h)!important;padding:0!important;font-size:0!important}
-html body #topbar #exportBtn:not(#u#u#u#u){height:var(--u-btn-h)!important;min-height:0!important;padding:5px 13px!important;border-radius:var(--u-btn-r)!important;font:var(--u-btn-font,760 12.5px/1.4 var(--sans))!important;
- background:var(--u-primary-bg,var(--v1,#3D4A80))!important;color:var(--u-primary-ink,#fff)!important;border:0!important;box-shadow:none!important}
 /* the little triangles become the hub's quiet chevron */
 html body :is(#topbar,.page-head) .tb-car:not(#u#u#u#u){font-size:0!important;display:inline-flex;margin-left:1px}
 html body :is(#topbar,.page-head) .tb-car::after{content:"";width:5px;height:5px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.55}
@@ -123471,16 +123455,15 @@ html.ls-tui body #topbar #courseHubEditorBtn.ls-u-home:not(#u#u#u#u#u),html body
 html.ls-tui body #topbar #courseHubEditorBtn.ls-u-home:not(#u#u#u#u#u)>.lbl,html body #topbar #courseHubEditorBtn.ls-u-home:not(#u#u#u#u#u)>.lbl{display:inline!important;font:inherit!important}
 html body #topbar:not(#u#u#u#u){flex-wrap:nowrap!important}
 html body #topbar .ls-u-pill:not(#u#u#u#u){padding:5px 10px!important;flex:0 0 auto}
-html body #topbar #libBtn:not(#u#u#u#u){width:var(--u-btn-h)!important;padding:0!important;font-size:0!important}
 html body #topbar .tb-spacer{flex:1 1 4px!important;min-width:0!important}
 /* narrower screens give up words before anything wraps: the author, then "Course home", then the action labels */
 @media(max-width:1700px){html body #topbar .ls-u-words .tb-titles #lecAuthor{display:none!important}}
 @media(max-width:1500px){html body #topbar #autosaveTop:not(#u#u#u#u){font-size:0!important;padding:0 4px!important;min-width:0}html body #topbar #autosaveTop:not(#u#u#u#u)::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}}
 @media(max-width:1360px){html body #topbar #courseHubEditorBtn.ls-u-home:not(#u#u#u#u#u#u)>.lbl{display:none!important}html body #topbar #courseHubEditorBtn.ls-u-home:not(#u#u#u#u#u#u){width:var(--u-btn-h)!important;padding:0!important}
  html body #topbar .ls-u-words .tb-titles input:not(#u#u#u#u){max-width:20ch}}
-@media(max-width:1240px){html body #topbar #previewBtn:not(#u#u#u#u), html body #topbar #lsPublishBtn:not(#u#u#u#u){font-size:0!important;width:var(--u-btn-h)!important;padding:0!important}
+@media(max-width:1240px){html body #topbar #lsPublishBtn:not(#u#u#u#u){font-size:0!important;width:var(--u-btn-h)!important;padding:0!important}
  html body #topbar>.tb-menu>.tb-btn:not(#u#u#u#u){padding:5px 8px!important;gap:5px}}
-@media(max-width:1060px){html body #topbar>.tb-menu>.tb-btn:not(#u#u#u#u){font-size:0!important;gap:3px}html body #topbar #exportBtn:not(#u#u#u#u){padding:5px 9px!important}html body #topbar .ls-u-words{display:none}}
+@media(max-width:1060px){html body #topbar>.tb-menu>.tb-btn:not(#u#u#u#u){font-size:0!important;gap:3px}html body #topbar .ls-u-words{display:none}}
 @media(max-width:860px){html body #topbar:not(#u#u#u#u){flex-wrap:wrap!important}}
 
 /* ---------- headings: the hub's face on the app's own windows, and on the page title as students will see it ---------- */
@@ -123488,11 +123471,11 @@ html body :where(.ls-fs-head):is(.ls-fs-head,.pgm-title,.hub-modal h2,.modal>h2,
 html body #pageTitleInput:not(#u#u#u#u){font-family:var(--u-head)!important;font-weight:700;letter-spacing:0}
 
 /* ---------- drop-down menus: one card ---------- */
-html body .tb-pop:not(#u#u#u#u), html body .tools-pop:not(#u#u#u#u), html body .my-tools-menu:not(#u#u#u#u), html body .preview-pop:not(#u#u#u#u), html body .tgrp-pop:not(#u#u#u#u), html body .sxl-menu:not(#u#u#u#u){border:1px solid var(--u-btn-line,color-mix(in srgb,var(--v2,#8A93C2) 60%,transparent))!important;border-radius:var(--u-pop-r)!important;
+html body .tb-pop:not(#u#u#u#u), html body .tools-pop:not(#u#u#u#u), html body .my-tools-menu:not(#u#u#u#u), html body .tgrp-pop:not(#u#u#u#u), html body .sxl-menu:not(#u#u#u#u){border:1px solid var(--u-btn-line,color-mix(in srgb,var(--v2,#8A93C2) 60%,transparent))!important;border-radius:var(--u-pop-r)!important;
  background:var(--card-solid,#fff)!important;box-shadow:0 18px 44px -18px color-mix(in srgb,var(--v1,#3D4A80) 45%,transparent),0 2px 8px -4px color-mix(in srgb,var(--ink,#141A33) 18%,transparent)!important}
-html body .tools-pop:not(#u#u#u#u), html body .my-tools-menu:not(#u#u#u#u), html body .preview-pop:not(#u#u#u#u){padding:6px!important}
-html body :where(.tools-item):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item,.preview-pop>button):not(#u#u#u#u), html body :where(.my-tools-menu>button):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item,.preview-pop>button):not(#u#u#u#u), html body :where(.my-tools-menu .mt-item):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item,.preview-pop>button):not(#u#u#u#u), html body :where(.preview-pop>button):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item,.preview-pop>button):not(#u#u#u#u){border-radius:9px!important;font-family:var(--sans,'Raleway',system-ui,sans-serif)!important}
-html body :where(.tools-item):is(.tools-item,.my-tools-menu button,.preview-pop>button):not(#u#u#u#u):hover:where(:not(.ls-tap *)), html body :where(.my-tools-menu button):is(.tools-item,.my-tools-menu button,.preview-pop>button):not(#u#u#u#u):hover:where(:not(.ls-tap *)), html body :where(.preview-pop>button):is(.tools-item,.my-tools-menu button,.preview-pop>button):not(#u#u#u#u):hover:where(:not(.ls-tap *)){background:color-mix(in srgb,var(--v1,#3D4A80) 8%,transparent)!important}
+html body .tools-pop:not(#u#u#u#u), html body .my-tools-menu:not(#u#u#u#u){padding:6px!important}
+html body :where(.tools-item):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item):not(#u#u#u#u), html body :where(.my-tools-menu>button):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item):not(#u#u#u#u), html body :where(.my-tools-menu .mt-item):is(.tools-item,.my-tools-menu>button,.my-tools-menu .mt-item):not(#u#u#u#u){border-radius:9px!important;font-family:var(--sans,'Raleway',system-ui,sans-serif)!important}
+html body :where(.tools-item):is(.tools-item,.my-tools-menu button):not(#u#u#u#u):hover:where(:not(.ls-tap *)), html body :where(.my-tools-menu button):is(.tools-item,.my-tools-menu button):not(#u#u#u#u):hover:where(:not(.ls-tap *)){background:color-mix(in srgb,var(--v1,#3D4A80) 8%,transparent)!important}
 /* an icon in a menu sits in the same soft tile as in the studio's menus */
 html body :where(.tools-item .ti-i):is(.tools-item .ti-i,.my-tools-menu .ls-u-ic):not(#u#u#u#u), html body :where(.my-tools-menu .ls-u-ic):is(.tools-item .ti-i,.my-tools-menu .ls-u-ic):not(#u#u#u#u){flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:inline-grid!important;place-items:center;background:color-mix(in srgb,var(--v1,#3D4A80) 9%,transparent);color:oklch(from var(--v1,#3D4A80) clamp(var(--rl0,0),l,var(--rl1,.515)) c h);font-size:15px;line-height:1}
 html body .tools-item.danger .ti-i:not(#u#u#u#u){background:color-mix(in srgb,#c0392b 10%,transparent);color:#c0392b}
@@ -123591,7 +123574,7 @@ function bar(){const tb=document.getElementById('topbar');if(!tb)return;
    const s=svg('list',16);if(s){s.classList.add('ls-u-tileic');logo.append(s);}logo.setAttribute('aria-label','Course Hub');id.append(logo,words);words.append(mk('b',null,'Lecture Studio'),titles);
    const fit=i=>{try{if(!CSS.supports('field-sizing','content'))i.style.width=Math.max(4,Math.min(30,(i.value||i.placeholder||'').length+1))*1.02+'ch';}catch(e){self.lsQuiet&&lsQuiet(e,"UnifyV383~3")}};
    titles.querySelectorAll('input').forEach(i=>{fit(i);i.addEventListener('input',()=>fit(i));});}}
- tb.querySelectorAll(':scope>.tb-menu>.tb-btn,:scope>#previewBtn,:scope>#lsPublishBtn,:scope>.darkToggle,:scope>#libBtn').forEach(b=>b.classList.add('ls-u-pill'));
+ tb.querySelectorAll(':scope>.tb-menu>.tb-btn,:scope>#lsPublishBtn,:scope>.darkToggle').forEach(b=>b.classList.add('ls-u-pill'));
  tb.querySelectorAll(':scope>.darkToggle').forEach(b=>b.classList.add('ls-u-icononly'));
 }
 let q=0;const soon=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run();});};
@@ -131858,7 +131841,7 @@ function welcome(){
   const {box,card}=shell("A new class","nc-wel");
   card.append(mk("p",null,"This file is for your next class. It has its own course key, so nothing in it reaches the old class. To set up:"));
   const l=mk("ol","nc-steps"),li=(t,x)=>{const e=mk("li"),b=mk("b",null,t);e.append(b,document.createTextNode(" "+x));l.appendChild(e);return e;};
-  li("Save it",'as your master file: File → Save project.');
+  li("Save it",'as your master file: Export → Editable master copy.');
   li("Dates.",n.moved?"They were moved. Check them under Students → Lecture access & dates.":(n.opens?"There are none now, so "+(n.opens===1?"the lecture that had an opening date is":n.opens+" lectures that had an opening date are")+" open. ":"There are none now. ")+"Set them under Students → Lecture access & dates."+(n.gates?" "+plural(n.gates,"lecture")+" kept for one group "+(n.gates===1?"is":"are")+" now for everyone.":""));
   if(arr(n.exams).length||arr(n.keys).length){const e=li("New codes.","No exam opens without one. Change or remove them in the exam’s settings.");e.appendChild(table(arr(n.exams).concat(arr(n.keys))));}
   if(arr(n.exams).length)li("Protect the exams","again: Exams → Protect questions. The old papers belong to the old class.");
@@ -132029,7 +132012,7 @@ html body .hub-toolbar.b473:not(#b4#b4#b4#b4#b4#b4) .b473-menu .hub-count{positi
 @media (prefers-reduced-motion:reduce){html body .hub-toolbar.b473:not(#b4#b4#b4#b4#b4#b4) .hub-button{transition:none!important}}
 
 /* ---------- Lecture Studio: the same band, its own buttons first ---------- */
-@media (min-width:900px){
+@media all{
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4){min-height:52px!important;padding:8px max(14px,env(safe-area-inset-right))!important;gap:4px!important;flex-wrap:nowrap!important;align-items:center!important;
  --b-ink:var(--ink,#1d1f2b);--b-ac:var(--ac,var(--v1,#4b4fa6));--b-rad:clamp(6px,var(--hub-button-radius,9px),10px);--b-hover:color-mix(in srgb,var(--b-ink) 7%,transparent);--b-press:color-mix(in srgb,var(--b-ink) 11%,transparent);--b-line:color-mix(in srgb,var(--b-ink) 13%,transparent)}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>*{order:9}
@@ -132045,23 +132028,19 @@ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn>svg:first-chi
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn{padding:0 8px 0 10px!important;gap:3px!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-spacer{order:4;flex:1 1 auto!important;min-width:8px}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#autosaveTop{order:5}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn{order:6}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn{order:7}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn{order:8;margin-left:4px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{order:9}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#exportBtn{order:10;margin-left:4px!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded{order:11}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{order:9}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded{order:11}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle{order:12}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle{height:32px!important;min-height:32px!important;padding:0 10px!important;margin-top:0!important;margin-bottom:0!important;border:0!important;
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle{height:32px!important;min-height:32px!important;padding:0 10px!important;margin-top:0!important;margin-bottom:0!important;border:0!important;
  background:transparent!important;background-image:none!important;box-shadow:none!important;border-radius:var(--b-rad)!important;color:color-mix(in srgb,var(--b-ink) 84%,transparent)!important;
  font:600 13px/1 var(--hub-buttons,var(--hub-font,var(--sans,system-ui,sans-serif)))!important;letter-spacing:0!important;gap:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center;white-space:nowrap;transform:none!important;transition:background-color .14s,color .14s!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button:hover:where(:not(.ls-tap *)):not(:disabled),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle:hover:where(:not(.ls-tap *)){background:var(--b-hover)!important;color:var(--b-ink)!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button:hover:where(:not(.ls-tap *)):not(:disabled),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle:hover:where(:not(.ls-tap *)){background:var(--b-hover)!important;color:var(--b-ink)!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn[aria-expanded=true],html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu.open>.tb-btn{background:var(--b-press)!important;color:var(--b-ink)!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#exportBtn:focus-visible:where(:not(.ls-tap :not(:read-write))){outline:2px solid var(--b-ac)!important;outline-offset:1px!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle{width:32px!important;min-width:32px!important;padding:0!important;font-size:0!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn:focus-visible:where(:not(.ls-tap :not(:read-write))),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle:focus-visible:where(:not(.ls-tap :not(:read-write))){outline:2px solid var(--b-ac)!important;outline-offset:1px!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle{width:32px!important;min-width:32px!important;padding:0!important;font-size:0!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn .lbl{display:none!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo>button:disabled{opacity:.35}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4) svg{flex:0 0 auto}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#frBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#libBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo svg{width:16px!important;height:16px!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#exportBtn{height:32px!important;min-height:32px!important;padding:0 13px!important;border:0!important;border-radius:var(--b-rad)!important;background:oklch(from var(--b-ac) min(l,.515) c h)!important;background-image:none!important;color:#fff!important;
- font:650 13px/1 var(--hub-buttons,var(--hub-font,var(--sans,system-ui,sans-serif)))!important;letter-spacing:0!important;box-shadow:0 1px 2px rgba(10,14,30,.14)!important;display:inline-flex!important;align-items:center;white-space:nowrap;top:0!important}
-html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#exportBtn:hover:where(:not(.ls-tap *)){filter:brightness(1.08)}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.darkToggle svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-undo svg{width:16px!important;height:16px!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#autosaveTop{height:28px!important;min-height:28px!important;border-radius:999px!important}
 html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded{position:relative!important;display:flex!important;align-items:center!important;gap:4px!important;padding:0 0 0 10px!important;margin:0 0 0 6px!important;min-height:0!important;height:auto!important;
  background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;flex:0 0 auto!important;width:auto!important;top:auto!important;z-index:auto!important;}
@@ -132072,13 +132051,12 @@ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-menu{righ
 }
 @media (min-width:900px) and (max-width:1599px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-goto .lbl,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-due .lbl{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-goto,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-due{width:32px!important;padding:0!important}
  html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-due .hub-count{position:absolute!important;margin:0!important;box-shadow:0 0 0 2px var(--sf,var(--card-solid,#fff))!important}}
-@media (min-width:900px) and (max-width:1365px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#previewBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{font-size:0!important;width:32px!important;padding:0!important}}
+@media (min-width:900px) and (max-width:1365px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{font-size:0!important;width:32px!important;padding:0!important}}
 @media (min-width:900px) and (max-width:1279px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-toolkit .lbl{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-toolkit{width:32px!important;padding:0!important}
  html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.ls-u-ident{max-width:170px}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.ls-u-ident .ls-u-words{max-width:120px}}
 @media (min-width:900px) and (max-width:1199px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4){gap:2px!important;padding-left:8px!important;padding-right:8px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.ls-u-ident .ls-u-words{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.ls-u-ident{padding-left:8px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn{padding:0 6px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded{padding-left:6px!important;margin-left:2px!important}}
 @media (max-width:899px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded{display:flex;align-items:center;gap:2px;position:static;background:none;border:0;padding:0;min-height:0;box-shadow:none}
  html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .lbl{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded>.hub-ident,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded>.hub-spacer,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded>.hub-status,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-dark,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>.b473-embedded>.b473-home{display:none!important}}
-body.darkmode html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4)>#exportBtn{color:var(--on-ac,#fff)!important}
 
 /* ---------- the Toolkit ---------- */
 .b473-tkpanel{position:fixed;z-index:9600;overflow:auto;overscroll-behavior:contain;border-radius:14px;background:var(--sf,var(--card-solid,#fff));color:var(--ink,#1d1f2b);
@@ -132288,11 +132266,11 @@ function lsBand(force){/*LS298_AUTHOR_BEGIN*/
  top.classList.add('b473-ls');
  const home=document.getElementById('courseHubEditorBtn');
  if(home){if(!home.classList.contains('b473-home'))home.classList.add('b473-home');if(home.getAttribute('aria-label')!=='Course home')home.setAttribute('aria-label','Course home');if(home.title!=='Course home')home.title='Course home';labelled(home);if(!home.querySelector(':scope>.b473-ic'))home.prepend(ic('home',17));}
- const fr=document.getElementById('frBtn');if(fr&&!fr.title)fr.title='Find and replace';
+ /* v634: the tab key goes through the bar in the order it is seen */
+ if(home&&top.firstElementChild!==home)top.prepend(home);
  /* the longest words on the bar get a shorter form; the full wording stays as the button's name */
- [['lsPublishBtn','Publish update','Publish'],['exportBtn','Export for students','Export']].forEach(([id,long,short])=>{const b=document.getElementById(id);if(!b)return;
+ [['lsPublishBtn','Publish update','Publish']].forEach(([id,long,short])=>{const b=document.getElementById(id);if(!b)return;
   [...b.childNodes].forEach(c=>{if(c.nodeType===3&&c.nodeValue.trim()===long){c.nodeValue=short;b.setAttribute('aria-label',long);if(!b.title)b.title=long;}});});
- const lib=document.getElementById('libBtn');if(lib&&!lib.title)lib.title='Your courses';
  const old=top.querySelector(':scope>.b473-embedded');
  if(old&&!force&&Date.now()-lsBuilt<1500)return;
  if(old&&!force&&old.querySelector('.hub-actions'))return;
@@ -144676,10 +144654,12 @@ html body #topbar #autosaveTop:not(#s5#s5#s5#s5#s5#s5#s5#s5):focus-visible:where
     if (!studioOpen() || e.defaultPrevented) return;
     e.preventDefault();                         // not the browser's own "save this web page"
     if (e.repeat) return;
-    const G = window.lsGit && lsGit.on();
-    if (!file() && !G) { open(); return; }
-    saveNow().then(ok => { if (ok && !pop) say(file() ? "Saved to " + (file().name || "the master file") : "Saved on GitHub"); });
+    quick();
   });
+  function quick() {
+    if (!file() && !(window.lsGit && lsGit.on())) { open(); return; }
+    saveNow().then(ok => { if (ok && !pop) say(file() ? "Saved to " + (file().name || "the master file") : "Saved on GitHub"); });
+  }
   let noteT = 0;
   function say(text) {
     let n = document.getElementById("sv5Note");
@@ -144702,7 +144682,7 @@ html body #topbar #autosaveTop:not(#s5#s5#s5#s5#s5#s5#s5#s5):focus-visible:where
   setInterval(() => { if (!document.hidden) tick(); }, 1200);
   setTimeout(tick, 900);
 
-  window.lsSave502 = { open, close, toggle, status, saveNow, setMode, setGuard, tick, pickPage };
+  window.lsSave502 = { open, close, toggle, status, saveNow, quick, setMode, setGuard, tick, pickPage };
 })();
 /*LS298_AUTHOR_END*/
 </script><!-- /v502 -->
@@ -163720,6 +163700,51 @@ const api=window.lsFindSetting={find:q=>{collect();return find(q);},all:()=>coll
 })();
 </script>
 <!-- /v597 -->
+<!-- v634 --><style id="lsBarV634" data-ls-author-only="true">
+/* v634 — the bar: one set of drawings in one size and weight, Preview and Export as menus, every state with a shape of its own */
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4) svg,html body .hub-toolbar.b473:not(#b4#b4#b4#b4#b4#b4#b4) .hub-button>svg,html body .hub-toolbar.b473:not(#b4#b4#b4#b4#b4#b4#b4) .hub-button>span>svg{stroke-width:1.7}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-undo svg,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4) .tb-lead svg{width:16px!important;height:16px!important;margin:0}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4) .tb-lead{display:inline-flex;line-height:0}
+/* whole pixels, so that words and drawings stand on one line */
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4){padding-top:10px!important;padding-bottom:9px!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-undo{align-items:center}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{order:6}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>[data-menu=preview]{order:5;margin-left:4px}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>[data-menu=export]{order:7;margin-left:4px}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>#autosaveTop{order:5}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded{order:11}
+@media (min-width:641px){html body .hub-toolbar.b473:not(.b473-embedded):not(#b4#b4#b4#b4#b4#b4#b4){padding-top:10px!important;padding-bottom:9px!important}html body .hub-toolbar.b473:not(.b473-embedded):not(#b4#b4#b4#b4#b4#b4#b4)>.hub-ident{height:32px;align-items:center}}
+/* the tab key goes from left to right, also where the order on screen is set here */
+#topbar .b473-embedded,.hub-toolbar.b473{reading-flow:flex-visual}
+/* the one thing that gives the course away stands out */
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main>.tb-btn{padding:0 9px 0 11px!important;background:oklch(from var(--b-ac) min(l,.515) c h)!important;color:#fff!important;font-weight:650!important;box-shadow:0 1px 2px rgba(10,14,30,.14)!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main>.tb-btn:hover:where(:not(.ls-tap *)),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main.open>.tb-btn{background:oklch(from var(--b-ac) calc(min(l,.515) - .06) c h)!important;color:#fff!important}
+html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main>.tb-btn .tb-car::after{opacity:.85!important}
+/* saving: the same drawing size as its neighbours, and a badge that can be told apart without its colour */
+html body #topbar #autosaveTop:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::before{position:absolute!important;inset:0!important;margin:auto!important;width:16px!important;height:16px!important;transform:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 3.5h11l5 5v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z'/%3E%3Cpath d='M8 3.5V8h6.5V3.5M7.5 20.5v-6.5h9v6.5'/%3E%3C/svg%3E") center/16px no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 3.5h11l5 5v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z'/%3E%3Cpath d='M8 3.5V8h6.5V3.5M7.5 20.5v-6.5h9v6.5'/%3E%3C/svg%3E") center/16px no-repeat!important}
+html body #topbar #autosaveTop:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{right:2px;top:auto;bottom:3px;width:11px;height:11px;box-shadow:0 0 0 1.5px var(--tb-under,var(--card-solid,#fff));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%236b7080'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.6 6h4.8'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat!important}
+html body #topbar #autosaveTop[data-s5=saved]:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%2323815a'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 6.2 5.3 8l3.4-3.9'/%3E%3C/g%3E%3C/svg%3E")!important}
+html body #topbar #autosaveTop[data-s5=pending]:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23a86400'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.3V6l1.8 1.2'/%3E%3C/g%3E%3C/svg%3E")!important}
+html body #topbar #autosaveTop[data-s5=saving]:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%234a5aa8'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8.8V3.4M3.8 5.5 6 3.3l2.2 2.2'/%3E%3C/g%3E%3C/svg%3E")!important}
+html body #topbar #autosaveTop[data-s5=error]:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23b93a2b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3v3.4M6 8.9v.01'/%3E%3C/g%3E%3C/svg%3E")!important}
+html body #topbar #autosaveTop[data-s5=paused]:not(#s5#s5#s5#s5#s5#s5#s5#s5#s5)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%238a5a2b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 4v4M7.4 4v4'/%3E%3C/g%3E%3C/svg%3E")!important}
+html body.darkmode #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.ls-u-ident .logo{background:color-mix(in srgb,var(--b-ink) 12%,transparent)!important;color:var(--b-ink)!important}
+/* the menus: a little wider, so that a line of help stays one line */
+#topbar .tb-menu:not(.pg-menu):not(#b4)>.tb-pop{width:min(322px,calc(100vw - 16px))}
+/* words give way to icons before anything leaves the window; the names stay for the pointer and for screen readers */
+@media (max-width:1439px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-toolkit .lbl{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded .b473-toolkit{width:32px!important;padding:0!important}}
+@media (max-width:1279px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>[data-menu=preview] .tb-word{display:none}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>[data-menu=preview]>.tb-btn{padding:0 6px!important}}
+@media (max-width:1365px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>#lsPublishBtn{font-size:0!important;width:32px!important;padding:0!important}}
+@media (max-width:959px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4){flex-wrap:wrap!important;row-gap:4px!important;padding-left:8px!important;padding-right:8px!important;height:auto!important}
+ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.ls-u-ident .ls-u-words{display:none!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.ls-u-ident{padding-left:8px!important}
+ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-menu:not(.tb-act),html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.darkToggle{order:20}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded{margin-left:auto!important}
+ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)::after{content:"";order:15;flex:0 0 100%;height:0}}
+@media (max-width:640px){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main .tb-word{display:none}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-main>.tb-btn{padding:0 7px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded{margin-left:0!important;padding-left:0!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.b473-embedded::before{display:none}
+ html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.ls-u-ident{display:none!important}}
+/* under a finger everything is a little larger */
+@media (pointer:coarse){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-menu>.tb-btn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.tb-undo>button,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>#lsPublishBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>#courseHubEditorBtn,html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4)>.darkToggle{height:36px!important;min-height:36px!important}html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4) .tb-pop .tb-item{min-height:46px}}
+@media (forced-colors:active){html body #topbar.b473-ls:not(#b4#b4#b4#b4#b4#b4#b4#b4) button{border:1px solid ButtonBorder!important}}
+</style><!-- /v634 -->
 <!-- v598 --><style id="lsSmallV598Css" data-ls-author-only="true">
 /* v598: the smallest text is 12 px now. In the studio's list and bar the letters stand closer, so the names keep their room */
 html body #unitList .unit-head .unum:not(#k#k),html body #unitList .unit-category-label:not(#k#k){letter-spacing:0;font-weight:700}
@@ -166570,12 +166595,12 @@ async function save(t,o){if(o.ask){const q=arr(t.qs).find(x=>x.id===o.ask);if(q)
 
 /* ---------- writing it: Lecture Studio, showing this text only ---------- */
 let scope=null;
-function setScope(t){scope=t;let bar=document.getElementById("lsRoomEdit");if(!t){if(bar)bar.remove();return;}
+function setScope(t){scope=t;const lv=document.getElementById("prevLiveBtn");if(lv)lv.style.display=t?"none":"";let bar=document.getElementById("lsRoomEdit");if(!t){if(bar)bar.remove();return;}
   if(!bar){bar=mk("div","tw rr-edit");bar.id="lsRoomEdit";const h=document.getElementById("pageHeader");h&&h.parentNode.insertBefore(bar,h);}
   const w=mk("div","tw-w");w.append(mk("b","","Reading: "+R.nameOf(t)),Object.assign(mk("small","rr-told",told),{role:"status",hidden:!told}),mk("small","","The pages are the parts of the text. Text blocks can be annotated; pictures, sound, questions and temperature maps stand between them. Students read it all as one page."));told="";bar.replaceChildren(w,btn("Read it, with the notes",()=>{R.forget();R.open(t.id);},"tw-main"),btn("Settings",()=>settings(t)));}
 async function edit(t){await H().open("lectures",true);safe(()=>{if(window.lsHome&&lsHome.isOpen)lsHome.close();});const ui=state.units.indexOf(t.u);if(ui<0)return;curUnit=ui;curPage=0;renderEditor();}
 H().on("open",({key})=>{if(key!=="lectures")return;/* the editor never opens on an assignment */safe(()=>{const u=state.units[curUnit];if(u&&u.journal&&u.journal.assign){const k=state.units.findIndex(x=>x&&!x.journal&&!x._revision);if(k>=0){curUnit=k;curPage=0;renderEditor();}}});});
-document.addEventListener("click",e=>{if(!scope||!e.target.closest||!e.target.closest("#previewBtn"))return;e.preventDefault();e.stopImmediatePropagation();const id=scope.id;R.forget();R.open(id);},true);
+document.addEventListener("click",e=>{if(!scope||!e.target.closest||!e.target.closest("#prevHereBtn,#prevAllBtn"))return;e.preventDefault();e.stopImmediatePropagation();safe(closeTopMenus);const id=scope.id;R.forget();R.open(id);},true);
 if(typeof window.renderUnitList==="function"){const old=window.renderUnitList;window.renderUnitList=renderUnitList=function(){safe(()=>R.all().forEach(t=>R.settle(t.u)));const r=old.apply(this,arguments);safe(()=>{const h=document.getElementById("unitList");[...h.children].forEach((n,i)=>{if(!n.classList.contains("unit"))return;const u=state.units[i],j=u&&u.journal;n.classList.toggle("ls-unit-aside",!!(j&&j.assign));});const u=state.units[curUnit];setScope(u&&R.isReading(u)?R.view(u):null);});return r;};}
 
 /* ---------- a check in the text: how the class answered it ---------- */

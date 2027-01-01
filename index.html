@@ -165862,8 +165862,8 @@ html body .rr-page .rr-strip .rr-menu button:not(#k#k#k#k#k#k#k#k){display:block
 body.ls-fp-reading .rr-text{font-family:var(--fp-reading)}
 .rr.is-wide{background:linear-gradient(var(--rr-tint),var(--rr-tint)) 100% 0/calc(var(--rr-nw) + 46px) 100% no-repeat var(--k-card)}
 .rr.is-wide .rr-text{--rr-w:min(640px,100% - var(--rr-nw) - 58px);max-width:none;margin:0 calc(23px - var(--rr-pad)) 0 0}
-.rr.is-fold .rr-text{--rr-w:640px;max-width:940px}.rr.is-fold .rr-text>*{margin-left:auto;margin-right:auto}
-html body .rr-text .rr-p:not(#k#k#k#k){position:relative;max-width:var(--rr-w);margin-top:0;margin-bottom:20px;padding:0;border:0;background:none;color:var(--k-ink);text-align:left;font-family:inherit;letter-spacing:normal;text-transform:none;-webkit-text-fill-color:currentColor}
+.rr-text .rr-p{margin-left:0;margin-right:0}.rr.is-fold .rr-text{--rr-w:640px;max-width:940px}.rr.is-fold .rr-text>*{margin-left:auto;margin-right:auto}
+html body .rr-text .rr-p:not(#k#k#k#k){position:relative;box-sizing:border-box;max-width:var(--rr-w);margin-top:0;margin-bottom:20px;padding:0;border:0;background:none;color:var(--k-ink);text-align:left;font-family:inherit;letter-spacing:normal;text-transform:none;-webkit-text-fill-color:currentColor}
 html body .rr-text :is(ul,ol).rr-p:not(#k#k#k#k#k){padding-left:26px}.rr-text .rr-p li{margin:0 0 8px}
 html body .rr-text :is(h1,h2,h3,h4,h5,h6).rr-p:not(#k#k#k#k#k){margin-top:38px;margin-bottom:12px;font-family:var(--hub-display,var(--u546-display,Georgia,serif));font-weight:700;font-size:23px;line-height:31px}html body .rr-text :is(h3,h4,h5,h6).rr-p:not(#k#k#k#k#k){font-size:19px;line-height:28px}
 html body .rr-text blockquote.rr-p:not(#k#k#k#k#k){padding:2px 0 2px 24px;border-left:3px solid color-mix(in srgb,var(--tw-ac) 45%,transparent);font-style:italic}
@@ -166418,7 +166418,7 @@ function drawn(t){if(ART&&ART.t===t)return ART;const w=mk("div","rr"),art=mk("ar
     if(b.type==="text"){const tx=n.matches(".pv-text")?n:n.querySelector(".pv-text")||n,nl=tx.querySelector(":scope>.notes-list");if(nl)nl.remove();const L=split(tx);
       /* a text with a frame, a colour, a voice or a cover keeps it, and its paragraphs take notes inside it */
       if(b.spotlight||b.credit||b.color||b.spoiler||b.voice){const c=dressed(b,n,"rr-b is-box");if(tx.querySelector(":scope>.aside-row"))c.classList.add("has-row");tx.replaceChildren(...L,...tx.querySelectorAll(":scope>.aside-row"));if(nl)tx.append(nl);if(!b.spoiler||page_.teach)L.forEach(para);put(c);return;}
-      L.forEach(x=>{para(x);put(x);});if(nl){const c=mk("div","rr-b is-notes");c.append(nl);put(c);}return;}
+      L.forEach(x=>{para(x);inset(x);put(x);});if(nl){const c=mk("div","rr-b is-notes");c.append(nl);put(c);}return;}
     const c=dressed(b,n,"rr-b is-"+b.type+(BIG.has(b.type)||b.type==="image"&&b.stretch?" is-big":""));put(c);
       if(b.type==="revealgate"&&!b.live&&!page_.teach){const L=[],g=c.querySelector(".gate-btn"),open=()=>{c.classList.add("gate-open");c.hidden=true;let f=null;for(const n of L){n.hidden=false;f=f||n;if(n.classList.contains("is-revealgate")&&!n.classList.contains("gate-open"))break;}return f;};hold=L;c.__later=()=>{if((progress.gates||{})[b.id])open();};
         if(g)g.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();if(safe(()=>gateLockedCount(b,p),0)>0){say1("Answer the questions above first.");return;}progress.gates=progress.gates||{};progress.gates[b.id]=true;keep();const f=open();paint("");if(f){f.tabIndex=-1;f.focus({preventScroll:true});}safe(()=>dispatchEvent(new Event("resize")));};}});
@@ -166428,6 +166428,10 @@ function drawn(t){if(ART&&ART.t===t)return ART;const w=mk("div","rr"),art=mk("ar
   /* a note shows its words */
   art.addEventListener("mouseover",e=>{const n=e.target.closest&&e.target.closest(".rr-side .rr-n"),id=n?n.dataset.id:"";if(art.__hov===id)return;art.__hov=id;art.querySelectorAll(".rr-m").forEach(m=>m.classList.toggle("is-hov",!!id&&m.dataset.n.split(" ").includes(id)));});
   safe(()=>window.lsRestoreDraftsIn&&student()&&lsRestoreDraftsIn(art));if(mineToo)keep();return ART={t,w,art,paras};}
+/* v635: an indent made in the editor or brought from Word is a side margin, and side margins are what places the column here.
+   It is kept inside the paragraph instead, so that the text stands in the column with the notes shown or put away */
+function inset(x){const s=x.style,own={Left:/^(UL|OL)$/.test(x.tagName)?"26px":x.tagName==="BLOCKQUOTE"?"24px":"0px",Right:"0px"},solid1=/^(TABLE|IMG|FIGURE|VIDEO|AUDIO|IFRAME|HR)$/.test(x.tagName);
+  ["Left","Right"].forEach(d=>{const m=s["margin"+d];if(!m||m==="auto")return;s["margin"+d]="";if(!solid1&&parseFloat(m)>0)s["padding"+d]="calc("+(s["padding"+d]||own[d])+" + "+m+")";});}
 /* the block's own colour, voice and cover */
 function dressed(b,n,cl){const c=mk("div",cl);c.dataset.lsBlockId=b.id;if(b.allowPaste===true){c.setAttribute("data-ls-paste-ok","1");c.classList.add("ls-paste-allowed");}
   if(b.color)safe(()=>tintView(n,b.color));if(b.voice)safe(()=>attachBlockVoice(c,n,b));c.append(n);

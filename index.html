@@ -94841,8 +94841,8 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
   b.append(t);if(o.tip)b.title=o.tip;if(o.off){b.disabled=true;b.classList.add('is-off');}else b.onclick=run;return b;}
  function bannerNav(hero){
   if(!hero)return;const words=hero.querySelector('.hub-hero-words'),was=document.activeElement&&hero.contains(document.activeElement)&&document.activeElement.dataset.banner;hero.querySelectorAll('.hub-nav').forEach(n=>n.remove());
-  const T=!STUDENT,nav=mk('nav','hub-nav'),sig=k=>safe(()=>(window.lsHubSignals?lsHubSignals.of(k):[]).filter(x=>x.k!=='done'&&!(x.k==='new'&&x.t==='Now open')))||[],note=k=>{const st=statusOf(k);return T&&st!=='active'?(st==='paused'?'Paused for students':'Hidden from students'):'';};nav.setAttribute('aria-label','Your course');
-  const part=(key,f)=>{const spec=registry.get(key),st=statusOf(key);if(!spec||!T&&st==='hidden'||spec.available&&!spec.available({teacher:T}))return;
+  const T=!STUDENT,nav=mk('nav','hub-nav'),sig=k=>safe(()=>(window.lsHubSignals?lsHubSignals.of(k):[]).filter(x=>x.k!=='done'&&!(x.k==='new'&&x.t==='Now open')))||[],note=k=>T&&statusOf(k)==='paused'?'Paused for students':'';nav.setAttribute('aria-label','Your course');
+  const part=(key,f)=>{const spec=registry.get(key),st=statusOf(key);if(!spec||st==='hidden'||spec.available&&!spec.available({teacher:T}))return;
    if(!T&&st==='paused'){nav.append(bannerItem(key,spec.icon,key==='week'?weekName():title(key),config().components[key].message||L('hubPaused'),null,{off:true}));return;}
    nav.append(f(spec,safe(()=>spec.summary({teacher:T}))||{}));};
   part('start',(spec,m)=>{const n=safe(()=>lsStart.shown().length)||0,hot=!T&&!!safe(()=>lsStart.inviting());
@@ -94850,13 +94850,27 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
    return bannerItem('start',spec.icon,title('start'),T?note('start')||m.text:'',e=>T?open('start',true):lsStart.open({first:!lsStart.seen(),from:e.currentTarget}));});
   part('week',(spec,m)=>{const g=sig('week'),x=g[0];return bannerItem('week',spec.icon,weekName(),x?x.t:note('week')||m.short||m.text,()=>open('week',T),{value:!T&&m.total?m.done/m.total:null,news:!!x,tip:g.map(s=>s.t+(s.d?': '+s.d:'')).join('\n')||(m.text!==m.short?m.text:'')});});
   /* the syllabus is the Seminar Door's page; the Seminar Door keeps its own card */
-  const seat=statusOf('seminar'),ws=sylWorksheet(),there=T||seat==='active'&&doorHas()||!!ws;
+  const seat=statusOf('seminar'),ws=sylWorksheet(),there=T&&seat!=='hidden'||seat==='active'&&doorHas()||!!ws;
   if(there){const ch=sig('seminar').find(x=>x.k==='change'),n=ch?0:safe(()=>hubSyllabus.changes().length)||0,rd=doorHas()&&(T||seat==='active')?safe(()=>{const D=lsSeminarDoor,d=D.current(),c=D.readingMap(d)[d.currentReadingId]||(d.readings||[])[0];return c&&c.title?'Now reading: '+c.title:'';})||'':'';
-   const line=T&&!doorHas()&&!ws?'Not set up yet':T&&seat!=='active'&&!ws?'Hidden from students':ch?ch.t:n?n+(n===1?' change':' changes')+' to the schedule':rd||'Plan and readings';
+   const line=T&&!doorHas()&&!ws?'Not set up yet':T&&seat!=='active'&&!ws?'Paused for students':ch?ch.t:n?n+(n===1?' change':' changes')+' to the schedule':rd||'Plan and readings';
    nav.append(bannerItem('syllabus','lblContents',L('hubSyllabusName'),line,()=>openSyllabus(),{news:!!ch,tip:ch&&ch.d||''}));}
   if(nav.children.length)words.append(nav);const lead=words.querySelector('.hub-lead');if(lead)lead.hidden=!!nav.children.length;
   if(was){const f=hero.querySelector('[data-banner="'+was+'"]');if(f)f.focus({preventScroll:true});}
  }
+/*LS298_AUTHOR_BEGIN*/
+ /* v631: what is hidden from students is not on the teacher's page either. One line says how many parts are switched off and
+    leads to the settings; unfolded, it names them, so that a part can still be prepared before it is switched on */
+ function offLine(){
+  const off=components().filter(c=>statusOf(c.key)==='hidden'&&(!c.available||c.available({teacher:true})));if(!off.length)return null;
+  const box=mk('section','hub-off'),n=off.length,top=mk('div','hub-off-top'),more=mk('button','hub-off-more'),list=mk('div','hub-off-list');box.setAttribute('aria-label','Parts that are switched off');
+  more.type='button';more.append(mk('b','',n===1?'1 part is switched off':n+' parts are switched off'),mk('span','hub-off-c'));list.id='hubOffList';more.setAttribute('aria-controls',list.id);
+  const fold=v=>{list.hidden=!v;more.setAttribute('aria-expanded',String(v));};more.onclick=()=>fold(list.hidden);
+  const set=button('Switch parts on or off',()=>openSettings(),'uiSettings');set.dataset.arrange='1';
+  list.append(mk('p','','Students do not see these. Open one to prepare it, and switch it on when it is ready.'));
+  const row=mk('div','hub-off-row');off.forEach(c=>{const b=button(title(c.key),()=>open(c.key,true),c.icon);b.dataset.off=c.key;row.append(b);});list.append(row);
+  fold(false);top.append(more,set);box.append(top,list);return box;
+ }
+/*LS298_AUTHOR_END*/
  const paintBanner=()=>{const h=hub&&hub.isConnected&&hub.querySelector('.hub-hero');if(h)bannerNav(h);};
  async function home(force){
   if(!await closeProject())return;try{if(window.lsHome&&lsHome.isOpen)lsHome.close();}catch(e){self.lsQuiet&&lsQuiet(e,"courseHubV268~5")}hideScreens();if(hub)hub.remove();hub=mk('main','hub-screen');hub.id='courseHubScreen';hub.append(toolbar(false,'home'));const master=!STUDENT;
@@ -94873,11 +94887,11 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
    const head=mk('div','hub-section-label hub-due-label');head.append(mk('span','','Coming up'));const all=mk('button','hub-due-all',due.length>3?'All '+due.length:'Open list');all.type='button';all.onclick=openDeadlines;head.append(all);
    const row=mk('div','hub-due-row');due.slice(0,3).forEach(e=>row.append(dueCard(e,true)));sec.append(head,row);wrap.append(sec);}}
   const cards=mk('div','hub-components');let index=0;
-   for(const spec of components()){const key=spec.key;if(BANNER.has(key)||tucked(key,master))continue;if(!master&&statusOf(key)==='hidden')continue;if(spec.available&&!spec.available({teacher:master}))continue;
+   for(const spec of components()){const key=spec.key;if(BANNER.has(key)||tucked(key,master))continue;if(statusOf(key)==='hidden')continue;/* v631: nor on the teacher's page; offLine() leads to them */if(spec.available&&!spec.available({teacher:master}))continue;
     const st=statusOf(key),paused=st==='paused'&&!master,b=mk('button','hub-component'+(paused?' is-paused':''));b.type='button';b.dataset.component=key;b.disabled=paused;b.setAttribute('aria-disabled',String(paused));b.style.setProperty('--i',String(++index));
     const icon=mk('span','hub-component-icon');icon.append(iconSlot(spec.icon,28));
     const name=master&&spec.teacherTitle?word(spec.teacherTitle,key):cardName(key),hint=word(master&&spec.teacherHint?spec.teacherHint:spec.hint,'');
-    const head=mk('span','hub-card-head');head.append(icon,mk('h2','',name));b.append(head,mk('p','',hint));if(master&&st!=='active')b.append(mk('span','hub-component-state',st==='paused'?'Paused for students':'Hidden from students'));
+    const head=mk('span','hub-card-head');head.append(icon,mk('h2','',name));b.append(head,mk('p','',hint));if(master&&st==='paused')b.append(mk('span','hub-component-state','Paused for students'));
     if(spec.badge){const n=mk('span','hub-component-badge');n.hidden=true;b.append(n);Promise.resolve().then(()=>spec.badge({teacher:master})).then(v=>{if(v){n.textContent=String(v);n.hidden=false;}}).catch(()=>{});}
     const sum=spec.summary&&!paused?safe(()=>spec.summary({teacher:master})):null;
     if(sum&&sum.text){const meta=mk('span','hub-component-meta');meta.append(mk('span','hub-meta-text',sum.text));if(sum.value!=null){const bar=mk('span','hub-meter');bar.style.setProperty('--v',String(Math.max(0,Math.min(1,sum.value))));bar.append(mk('i'));meta.append(bar);}b.append(meta);}
@@ -94889,11 +94903,13 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
    else{const by={},groups=mk('div','hub-groups'),plan=cardGroups().filter(g=>g.keys.some(k=>cards.querySelector('[data-component="'+k+'"]')));[...cards.children].forEach(b=>{by[b.dataset.component]=b;});let i594=0;
     plan.forEach((g,n)=>{const sec=mk('section','hub-group'),name=g.name.trim()||(plan.length===1?(master?'Course components':'Your course'):'More'),h=mk('h2','hub-section-label',name),grid=mk('div','hub-components');sec.dataset.group=g.id;h.id='hubGroup'+n;sec.setAttribute('aria-labelledby',h.id);
      g.keys.forEach(k=>{if(by[k]){by[k].style.setProperty('--i',String(++i594));grid.append(by[k]);}});sec.append(h,grid);groups.append(sec);});wrap.append(groups);}
-   if(components().some(c=>c.restore)){const foot=mk('div','hub-foot');foot.append(mk('span','','Need an earlier save?'),button('Restore course work',restoreChooser,'lblReset'));wrap.append(foot);}
+   /*LS298_AUTHOR_BEGIN*/if(master){const off=safe(offLine);if(off)wrap.append(off);}/*LS298_AUTHOR_END*/
+   if(!master&&components().some(c=>c.restore)){const foot=mk('div','hub-foot');foot.append(mk('span','','Need an earlier save?'),button('Restore course work',restoreChooser,'lblReset'));wrap.append(foot);}
    const shown=[...panels.values()].filter(p=>audienceOk(p.audience)).sort((x,y)=>x.order-y.order);
    if(shown.length){const grid=mk('div','hub-panels');for(const p of shown){const sec=mk('section','hub-panel');sec.dataset.panel=p.id;if(p.title)sec.append(mk('h3','hub-panel-title',word(p.title,'')));const body=mk('div','hub-panel-body');sec.append(body);grid.append(sec);try{const r=p.render(body,{teacher:master,course:state.title});if(r&&r.catch)r.catch(e=>{body.textContent=e.message;});}catch(e){body.textContent='This panel could not open: '+e.message;console.error(e);}}wrap.append(grid);}
-   if(staff()){const row=mk('div','hub-teacher-links');components().forEach(c=>{if(c.dashboard)row.append(button(word(c.dashboard.label,c.key),()=>c.dashboard.open(),c.dashboard.icon||c.icon));});
-    /*LS298_AUTHOR_BEGIN*/if(!STUDENT){const ar=button('Arrange cards and groups',()=>openSettings(),'uiSettings');ar.dataset.arrange='1';row.append(ar);if(window.lsCalendar){const cb=button('Course calendar',()=>lsCalendar.open(),'uiDates');cb.dataset.calendar='1';row.prepend(cb);if(window.lsSignT){const sb=button('Sign-ups',()=>lsSignT.open(),'uiWorksheet');sb.dataset.signups='1';cb.after(sb);}}if(window.lsCheck){const kb=button('Check before export',()=>lsCheck.open(),'uiTick');kb.dataset.check='1';row.prepend(kb);}if(window.lsRubrics&&lsRubrics.open){const rb=button('Rubrics',()=>lsRubrics.open(),'uiWorksheet');rb.dataset.rubrics='1';const at=row.querySelector('[data-calendar]');if(at)at.after(rb);else row.prepend(rb);if(window.lsPeer&&lsPeer.open&&lsPeer.tasks().length){const pb=button('Peer review',()=>lsPeer.open(''),'uiSpeech');pb.dataset.peer='1';rb.after(pb);}}}/*LS298_AUTHOR_END*/const foot=wrap.querySelector('.hub-foot');if(foot){row.prepend(foot.querySelector('.hub-button'));foot.remove();}wrap.append(row);}
+   /* v631: in the editor every tool stands in the Teaching tools panel. Staff signed in to a student package have no panel: for them the row stays */
+   if(!master&&staff()){const row=mk('div','hub-teacher-links');components().forEach(c=>{if(c.dashboard)row.append(button(word(c.dashboard.label,c.key),()=>c.dashboard.open(),c.dashboard.icon||c.icon));});
+    const foot=wrap.querySelector('.hub-foot');if(foot){row.prepend(foot.querySelector('.hub-button'));foot.remove();}wrap.append(row);}
    hub.append(wrap);document.body.append(hub);syncDesign();hub.querySelector('.hub-title').tabIndex=-1;hub.querySelector('.hub-title').focus();paintStatus({text:'',relay:''});paintDeadlineButtons();refreshProjectDates(!(master&&window.lsPace&&!lsPace.due('projectDates')));/* v470: the teacher's hub reads them once an hour, not at every return; the Deadlines window still reads when opened */emit('home',{teacher:master});
  }
  async function restoreChooser(){
@@ -95038,7 +95054,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
     }catch(e){status.textContent='Cannot prepare repair: '+e.message;prepare.disabled=false;importButton.disabled=false;select.disabled=false;fileInput.disabled=false;}
    });const area=mk('div','hub-migration-review');box.append(heading,hint,prepare,area);host.append(box);
   };
-  const pane=document.getElementById('courseHubSettingsPane');if(!pane)return;pane.replaceChildren();pane.append(mk('h3','','Course components'),mk('p','set-hint','Each row is a card on the Course Hub. Cards stand under the headings of their groups: rename a group, add your own, and drag cards from one to another (by the handle, with the arrows, or with the menu under a card’s name). Slide to Active (open), Paused (students see the card but cannot open it; you may leave them a message) or Hidden (students do not see it).'));
+  const pane=document.getElementById('courseHubSettingsPane');if(!pane)return;pane.replaceChildren();pane.append(mk('h3','','Course components'),mk('p','set-hint','Each row is a card on the Course Hub. Cards stand under the headings of their groups: rename a group, add your own, and drag cards from one to another (by the handle, with the arrows, or with the menu under a card’s name). Slide to Active (open), Paused (students see the card but cannot open it; you may leave them a message) or Hidden (the card is not on the Course Hub; you can still open the part from the line under the cards).'));
    /* v472: one row per card, in the hub's own order. A handle to drag (or the arrows, or the arrow keys on the handle),
       the card's wording, and a slider with three stops in place of the old list. */
    const ban618=mk('div','hub-cs-list hub-cs-ban');ban618.setAttribute('role','list');pane.append(ban618);const inn624=mk('div','hub-cs-list hub-cs-ban');inn624.setAttribute('role','list');pane.append(inn624);
@@ -95236,7 +95252,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
    restore:async()=>{await open('projects',staff());if(module)module.history();},
    dashboard:{label:'Project dashboard',icon:'uiClass',open:()=>open('projects',true)}});
   window.courseHub={dress:el=>paintSurface(el,'home',palette()),/*LS298_AUTHOR_BEGIN*/touchProject(){const p=config().project;p.config=p.config||{};p.config.ver=(Number(p.config.ver)||0)+1;p.localDirty=true;remoteDates=null;paintDeadlineButtons();},/*LS298_AUTHOR_END*/config,enter,home,open,openSettings,preferences,restoreChooser,closeProject,installBack,syncDesign,queueDesign,flushProjectConfig:()=>{if(module&&module.flushConfig)module.flushConfig();},get projectUI(){return module;},
-   leave:async()=>{if(!await closeProject())return false;if(hub){hub.remove();hub=null;}hideScreens();return true;},register,leaveLecture,banner:paintBanner,syllabus:openSyllabus,components:()=>components().map(c=>({key:c.key,order:orderOf(c),title:title(c.key),status:statusOf(c.key),icon:c.icon,offered:!c.available||!!safe(()=>c.available({teacher:!STUDENT}))})),addTool,addPanel,cardGroups,summaryOf:k=>{const c=registry.get(k);return c&&c.summary?safe(()=>c.summary({teacher:false})):null;},deadlinesOf:k=>{const c=registry.get(k);return (c&&c.deadlines&&safe(()=>c.deadlines({teacher:false}))||[]).filter(e=>e&&Number(e.due)>Date.now()-14*DAY&&e.title);},addDeadlines,refreshDeadlines:refreshProjectDates,deadlines:t=>collectDeadlines(t),openDeadlines,screen,on,emit,palette,icon:(k,n)=>courseIcon(k,n),status:o=>paintStatus(o),/* v473: the course-wide buttons, for Lecture Studio's bar */bandFor:(k,back)=>toolbar(!!back,k||'lectures'),get current(){return current?current.key:module?'projects':hub?'home':null;},version:274};
+   leave:async()=>{if(!await closeProject())return false;if(hub){hub.remove();hub=null;}hideScreens();return true;},register,leaveLecture,banner:paintBanner,syllabus:openSyllabus,components:()=>components().map(c=>({key:c.key,order:orderOf(c),title:title(c.key),status:statusOf(c.key),icon:c.icon,dashboard:c.dashboard?{label:word(c.dashboard.label,c.key),icon:c.dashboard.icon||c.icon,open:()=>c.dashboard.open()}:null,offered:!c.available||!!safe(()=>c.available({teacher:!STUDENT}))})),addTool,addPanel,cardGroups,summaryOf:k=>{const c=registry.get(k);return c&&c.summary?safe(()=>c.summary({teacher:false})):null;},deadlinesOf:k=>{const c=registry.get(k);return (c&&c.deadlines&&safe(()=>c.deadlines({teacher:false}))||[]).filter(e=>e&&Number(e.due)>Date.now()-14*DAY&&e.title);},addDeadlines,refreshDeadlines:refreshProjectDates,deadlines:t=>collectDeadlines(t),openDeadlines,screen,on,emit,palette,icon:(k,n)=>courseIcon(k,n),status:o=>paintStatus(o),/* v473: the course-wide buttons, for Lecture Studio's bar */bandFor:(k,back)=>toolbar(!!back,k||'lectures'),get current(){return current?current.key:module?'projects':hub?'home':null;},version:274};
   emit('ready',{});document.dispatchEvent(new CustomEvent('coursehub:ready',{detail:window.courseHub}));
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
@@ -106769,22 +106785,60 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
     acts.children[2].title="Type straight into the pages as students see them";
     body.append(meta,save,acts);
   }
+  /* v631: every tool of the teacher in one place, in groups by what it is for. Before, some stood here and some in a loose
+     row under the panel (twice for the class dashboard), and others only in the editor's menus. Dashboards of a part show while
+     the part is on. All but printing open over the hub, so closing them leads back here. */
   function tools(body){
-    if(!only(body))return;const A=H().actions||{},f=fb();
-    const grid=mk("div","th-tiles");
-    [["class","Class dashboard","Every student’s answers, notes and scores",A.dash,here],
-     ["palette","Course settings","Theme, design, answers, delivery",A.settings,here],
-     ["class","Firebase student records","Review students by course and remove selected old records",()=>window.courseHubRecordManager&&courseHubRecordManager.open(),here],
-     ["flame","Firebase & saving",f.on?(f.old?"Publish the rules again":"Set up for this course"):"Where student work is saved",A.firebase,here,f.old],
-     ["download","Export for students","The locked file you give to students",()=>{const b=document.getElementById("exportBtn");if(b)b.click();},here],
-     ["package","SCORM for Moodle","Build the package to upload",A.scorm,away],
-     ["patch","Patch notes","Notices for the next release",A.notes,away],
-     ["workshop","Student workshop","Students build and hand in blocks",A.workshop,away],
-     ["hourglass","Key dates","Exam countdowns for students",A.dates,away],
-     ["print","Print / handout","This lecture on paper",A.print,away],
-     ["upload","Open a file…","Any Lecture Studio file",A.open,here]].forEach(([i,t,sub,fn,how,dot])=>{
-      const b=mk("button","th-tile");b.type="button";b.title=sub;b.dataset.tool=i;const ib=mk("span","th-ic");ib.append(svg(i));
-      b.append(ib,mk("b","",t),mk("small","",sub));if(dot)b.append(mk("span","th-dot"));b.addEventListener("click",how(fn||(()=>{})));grid.append(b);});
+    if(!only(body))return;const A=H().actions||{},f=fb(),W=window,has=k=>W[k]&&typeof W[k].open==="function"?()=>W[k].open():null;
+    const press=id=>document.getElementById(id)?()=>document.getElementById(id).click():null,call=n=>typeof W[n]==="function"?()=>W[n]():null;
+    let parts=[],gates=0;try{parts=courseHub.components().filter(c=>c.dashboard&&c.key!=="lectures"&&c.status!=="hidden");}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~20")}
+    try{gates=typeof lsLiveGatesList==="function"?lsLiveGatesList().length:0;}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~21")}
+    /* id, icon, name, what it is for, what it does, how (here: over the hub, away: in the editor), a dot when it needs attention */
+    const groups=[
+     ["Your students",[
+      ["class","class","Class dashboard","Answers, notes and scores",A.dash],
+      ["today","sun","Today","What waits for you now",has("lsToday")],
+      ["adjust","user","Adjustments","Extra time for one student",has("lsAdjust")],
+      ["access","key","Lecture access","Who may open which lecture",has("lsLectureAccessManager")],
+      ["tell","bell","E-mails to me","When students write or hand in",has("lsTellT")]]],
+     ["Dates",[
+      ["calendar","uiDates","Course calendar","Every date of the course",has("lsCalendar")],
+      ["dates","hourglass","Key dates","Countdowns students see",A.dates],
+      ["signups","notebook","Sign-ups","Office hours, topics, slots",has("lsSignT")]]],
+     ["Marking",parts.map(c=>["part-"+c.key,c.dashboard.icon,c.dashboard.label,c.key==="projects"?"Groups, documents and marks":c.key==="gradebook"?"Categories and final grades":"",c.dashboard.open]).concat([
+      ["rubrics","notes","Rubrics","Criteria and points",has("lsRubrics")],
+      ["comments","speech","Saved comments","The ones you write often",has("lsCbank")],
+      ["peer","students","Peer review","Students comment on each other",W.lsPeer&&lsPeer.open?()=>lsPeer.open(""):null],
+      ["questions","bars","Question analysis","Where the class got stuck",has("lsQuestions")]])],
+     ["Course material",[
+      ["workshop","workshop","Student workshop","Students build their own blocks",A.workshop],
+      ["banks","banks","Question banks","Pools that tasks draw from",press("bankBtn")],
+      ["glossary","glossary","Glossary","Tooltips for marked words",call("openGlossDb")||press("glossDbBtn")],
+      ["badges","medal","Achievements","Badges students earn",call("openAchvEditor")||press("achvBtn")],
+      ["gates","eye","Live gates","Reveal parts during class",gates?call("lsOpenLiveGates"):null]]],
+     ["Look and wording",[
+      ["settings","palette","Course settings","Theme, answers, delivery",A.settings],
+      ["arrange","layout","Course Hub cards","Switch on, group and order",()=>courseHub.openSettings()],
+      ["wording","type","Wording","Rename what students read",press("wordBtn")],
+      ["icons","smile","Icons","Swap them or add your own",press("iconBtn")]]],
+     ["Give to students",[
+      ["check","uiTick","Check before export","What is still missing",has("lsCheck")],
+      ["export","download","Export for students","The locked file for the class",press("exportBtn")],
+      ["scorm","package","SCORM for Moodle","The package to upload",A.scorm],
+      ["patch","patch","Patch notes","What is new, for students",A.notes],
+      ["print","print","Print / handout","The open lecture on paper",A.print,away]]],
+     ["Saving and files",[
+      ["firebase","flame","Firebase & saving",f.on?(f.old?"Publish the rules again":"Set up for this course"):"Where student work is saved",A.firebase,here,f.old],
+      ["records","folder","Student records","Review and remove old ones",has("courseHubRecordManager")],
+      ["restore","undo","Restore course work","Go back to an earlier save",()=>courseHub.restoreChooser()],
+      ["merge","merge","Merge with a copy","Bring in a colleague\u2019s version",press("mergeBtn")],
+      ["newclass","plus","New class","This course, next students",press("newClassBtn")],
+      ["open","upload","Open a file\u2026","Any Lecture Studio file",A.open]]]];
+    const grid=mk("div","th-groups");
+    groups.forEach(([name,list],n)=>{list=list.filter(x=>x[4]);if(!list.length)return;const g=mk("section","th-group"),h=mk("h4","th-group-h",name),ul=mk("div","th-tiles");h.id="thGroup"+n;g.setAttribute("aria-labelledby",h.id);
+     list.forEach(([id,i,t,sub,fn,how,dot])=>{const b=mk("button","th-tile"),ib=mk("span","th-ic"),w=mk("span","th-tw");b.type="button";b.dataset.tool=id;ib.append(/^ui|^lbl/.test(i)?ico(i,18):svg(i));
+      w.append(mk("b","",t));if(sub){w.append(mk("small","",sub));b.title=sub;}b.append(ib,w);if(dot)b.append(mk("span","th-dot"));b.addEventListener("click",(how||here)(fn));ul.append(b);});
+     g.append(h,ul);grid.append(g);});
     body.append(grid);
   }
   function live(body){
@@ -106890,7 +106944,15 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
      inbox already knows every few seconds (no network) */
   setInterval(()=>{try{inboxPaint();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~10")}},15000);
   new MutationObserver(()=>{const b=[...document.querySelectorAll("#courseHubScreen .hub-toolbar .hub-button")].find(x=>x.dataset.hubRole==="inbox");if(b&&!b.dataset.ib333){b.dataset.ib333="1";try{inboxPaint();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~11")}}else if(b&&b.dataset.inboxNew&&document.querySelector("#courseHubScreen .hub-toolbar .hub-more:not(.has-inbox)")){try{inboxPaint();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~12")}}}).observe(document.documentElement,{childList:true,subtree:true});
-  function onHome(){if(master())setTimeout(()=>{inboxPaint();try{const I=window.lsInbox&&lsInbox.state;if(I&&!I.at&&lsInbox.check)lsInbox.check();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~13")}},50);}
+  /* v631: a part switched on, moved or renamed in the settings shows on the hub as soon as the settings close, at the same place on the page */
+  let drawn="";const plan=()=>{try{return JSON.stringify([courseHub.components().map(c=>[c.key,c.status,c.title,c.order]),courseHub.cardGroups(),courseHub.config().components]);}catch(e){return "";}};
+  function watchSettings(){
+    const m=document.getElementById("setModal");if(!m||watchSettings.done)return;watchSettings.done=true;let open=!m.classList.contains("hidden");
+    new MutationObserver(async()=>{const now=!m.classList.contains("hidden");if(now===open)return;open=now;if(now||!master()||courseHub.current!=="home"||plan()===drawn)return;
+      const at=(document.getElementById("courseHubScreen")||{}).scrollTop||0;try{await courseHub.home();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~22");return;}
+      const hub=document.getElementById("courseHubScreen"),b=hub&&hub.querySelector("[data-arrange]");if(b)b.focus({preventScroll:true});if(hub)hub.scrollTop=at;}).observe(m,{attributes:true,attributeFilter:["class"]});
+  }
+  function onHome(){if(master()){drawn=plan();watchSettings();}if(master())setTimeout(()=>{inboxPaint();try{const I=window.lsInbox&&lsInbox.state;if(I&&!I.at&&lsInbox.check)lsInbox.check();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~13")}},50);}
   function hook(){if(window.courseHub&&courseHub.on&&!hook.done){hook.done=true;courseHub.on("home",onHome);}}
   document.addEventListener("coursehub:ready",()=>{register();hook();});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{register();hook();},0));else setTimeout(()=>{register();hook();},0);
@@ -106917,14 +106979,30 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
 .hub-panel .th-acts{display:flex;flex-wrap:wrap;gap:8px}
 .hub-panel .th-acts .hub-button,.hub-panel .th-la .hub-button,.hub-panel .th-fbar .hub-button{display:inline-flex;align-items:center;gap:7px}
 .hub-panel[data-panel=teacher-tools]{grid-column:1/-1}
-.hub-panel .th-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
-.hub-panel .th-tile{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;cursor:pointer;
-  padding:10px 12px;border-radius:var(--hub-button-radius,12px);border:1px solid var(--hub-line,var(--line));background:var(--sf,var(--card-solid));min-height:58px;transition:border-color .15s,background .15s}
-.hub-panel .th-tile:hover:where(:not(.ls-tap *)),.hub-panel .th-tile:focus-visible:where(:not(.ls-tap :not(:read-write))){border-color:color-mix(in srgb,var(--ac,var(--v1)) 50%,transparent);background:color-mix(in srgb,var(--ac,var(--v1)) 6%,transparent)}
-.hub-panel .th-tile:focus-visible:where(:not(.ls-tap :not(:read-write))){outline:2px solid var(--ac,var(--v1));outline-offset:2px}
-.hub-panel .th-tile .th-ic{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac,var(--v1)) 10%,transparent);color:oklch(from var(--ac,var(--v1)) clamp(var(--rl0,0),l,var(--rl1,.515)) c h)}
-.hub-panel .th-tile b{font:700 13.5px/1.25 var(--hub-label-font,var(--sans));color:var(--ink)}
-.hub-panel .th-tile small{font-size:12px;line-height:1.3;color:var(--hub-muted,var(--ink-soft));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v631: seven groups in columns that fill themselves; a tool is a plain row, its tint shows under the pointer */
+.hub-panel .th-groups{columns:4 232px;column-gap:22px;margin:8px -8px -14px}
+.hub-panel .th-group{break-inside:avoid;padding-bottom:18px}
+.hub-panel .th-group-h{margin:0 8px 4px;padding:0 0 6px;border-bottom:1px solid var(--hub-line,var(--line));font:700 12.5px/1.3 var(--hub-label-font,var(--sans));color:var(--hub-muted,var(--ink-soft));letter-spacing:0;text-transform:none}
+.hub-panel .th-tiles{display:grid;gap:1px}
+.hub-panel .th-tile{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;width:100%;min-height:48px;padding:6px 8px;border-radius:var(--hub-button-radius,10px);transition:background .15s}
+.hub-panel .th-tile:hover:where(:not(.ls-tap *)),.hub-panel .th-tile:focus-visible:where(:not(.ls-tap :not(:read-write))){background:color-mix(in srgb,var(--ac,var(--v1)) 8%,transparent)}
+.hub-panel .th-tile:focus-visible:where(:not(.ls-tap :not(:read-write))){outline:2px solid var(--ac,var(--v1));outline-offset:-2px}
+.hub-panel .th-tile .th-ic{flex:0 0 auto;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--ac,var(--v1)) 10%,transparent);color:oklch(from var(--ac,var(--v1)) clamp(var(--rl0,0),l,var(--rl1,.515)) c h)}
+.hub-panel .th-tw{display:block;min-width:0;flex:1 1 auto}
+.hub-panel .th-tile b{display:block;font:700 13.5px/1.25 var(--hub-label-font,var(--sans));color:var(--ink)}
+.hub-panel .th-tile small{display:block;font-size:12px;line-height:1.3;color:var(--hub-muted,var(--ink-soft))}
+/* the line under the cards about the parts that are switched off */
+#courseHubScreen .hub-off{margin:18px 0 0;padding:6px 8px 6px 16px;border:1px dashed color-mix(in srgb,var(--ink) 24%,transparent);border-radius:var(--hub-radius,14px);font-size:13.5px}
+#courseHubScreen .hub-off-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#courseHubScreen .hub-off-more{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:40px;color:var(--ink);font:inherit}
+#courseHubScreen .hub-off-more b{font-weight:600}
+#courseHubScreen .hub-off-more:focus-visible{outline:2px solid var(--ac,var(--v1));outline-offset:2px;border-radius:6px}
+#courseHubScreen .hub-off-c{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s;opacity:.7}
+#courseHubScreen .hub-off-more[aria-expanded=true] .hub-off-c{transform:translateY(2px) rotate(225deg)}
+#courseHubScreen .hub-off-list{padding:2px 8px 10px 0}#courseHubScreen .hub-off-list[hidden]{display:none}
+#courseHubScreen .hub-off-list p{margin:0 0 10px;color:var(--hub-muted,var(--ink-soft))}
+#courseHubScreen .hub-off-row{display:flex;flex-wrap:wrap;gap:8px}
+#courseHubScreen .hub-off .hub-button{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13px}
 .hub-panel .th-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#d4a017}
 .hub-panel .th-live-st{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;font-size:13.5px;margin-bottom:10px}
 .hub-panel .th-live-st>.hub-button{grid-column:1/-1;justify-self:start}
@@ -106944,8 +107022,8 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
 .hub-panel .th-empty{margin:0;color:var(--hub-muted,var(--ink-soft));font-size:13.5px}
 .hub-panel.th-pref-panel{grid-column:1/-1;padding:8px 14px;background:transparent;box-shadow:none;border-style:dashed}
 .hub-panel .th-pref{font-size:13px}
-@media (pointer:coarse){.hub-panel .th-tile{min-height:64px}.hub-panel .th-acts .hub-button,.hub-panel .th-la .hub-button{min-height:44px}}
-@media (max-width:560px){.hub-panel .th-livei,.hub-panel .th-file{flex-wrap:wrap}.hub-panel .th-la{width:100%;justify-content:flex-end}}
+@media (pointer:coarse){#courseHubScreen .hub-off .hub-button,#courseHubScreen .hub-off-more{min-height:44px}.hub-panel .th-acts .hub-button,.hub-panel .th-la .hub-button{min-height:44px}}
+@media (max-width:560px){.hub-panel .th-group .th-tiles{grid-template-columns:1fr 1fr;gap:2px 6px}.hub-panel .th-tile small{display:none}.hub-panel .th-tile{gap:8px}.hub-panel .th-livei,.hub-panel .th-file{flex-wrap:wrap}.hub-panel .th-la{width:100%;justify-content:flex-end}}
 </style>
 <style id="lsCoursesV471Css" data-ls-author-only="true">
 /* v471: the hub's "Open now" says whether and where the course saves itself; a line of words above a button keeps its distance */
@@ -161830,7 +161908,7 @@ html body :is(.hub-component-screen,#courseHubProjectScreen,#revModal,#wsModal,.
 
 /* ---------- cards and panels ---------- */
 html body :is(.lsx-exam,.iv-more-panel,.sd-qa,.sd-qa-compose,.sd-qa-empty,.cfb-bar,.sd7-book,.sd7-hero,.sd7-now,.sd7-panel,.sd7-tools,.sd7-wk,.sd7-empty,.sx8-as-c,.wsc-side,.rev-unit,.wkx-kind,.wkx-panel,
-  .hub-component,.th-tile,.b474-h2-due,.b474-nt,.hub-panel,.hub-dialog,.hub-due-card,.lsx-set .f-input):not(#u6#u6#u6#u6#u6){border-radius:var(--u546-r)!important}
+  .hub-component,.th-tile,.b474-h2-due,.b474-nt,.hub-panel,.hub-off,.hub-dialog,.hub-due-card,.lsx-set .f-input):not(#u6#u6#u6#u6#u6){border-radius:var(--u546-r)!important}
 html body #courseHubScreen .hub-hero:not(#u6#u6#u6#u6#u6){border-radius:var(--u546-r)!important}
 
 /* the Q&A feedback bar: its words kept a readable column at tablet width; the buttons wrap instead */
@@ -168009,7 +168087,7 @@ function cards(){const hub=document.getElementById("courseHubScreen"),src=hub&&[
     if(k==="hidden"||k==="paused"){c.querySelector("p").after(mk("span","hub-component-state",k==="paused"?"Paused for students":"Hidden from students"));if(k==="paused")c.classList.add("is-paused");}
     else if(k){const r=mk("span","hub-sig sg-"+k);r.append(...lsHubSignals.sample(k).childNodes);if(D[k])r.append(mk("span","hub-sig-d",D[k]));c.append(r);c.classList.add("has-foot");if(k!=="done")c.classList.add("has-sig","sg-"+k);}return c;};
   const s=part("cards","Cards of the Course Hub","The card keeps its shape; a light tint and the last line say what has changed. The strong tint is kept for what cannot wait.",
-    show(card(""),"Nothing to say","hub-component"),...lsHubSignals.states.map(x=>show(card(x[0]),x[3],"sg-"+x[0]+(x[2]?" (strong)":""))),show(card("hidden"),"The teacher\u2019s view of a hidden part","hub-component-state"),show(card("paused"),"Paused","is-paused"));
+    show(card(""),"Nothing to say","hub-component"),...lsHubSignals.states.map(x=>show(card(x[0]),x[3],"sg-"+x[0]+(x[2]?" (strong)":""))),show(card("paused"),"The teacher\u2019s view of a paused part","hub-component-state, is-paused"));
   s.querySelectorAll(".st-b").forEach(b=>{const g=mk("div","hub-components");g.append(...b.childNodes);b.classList.add("hub-groups");b.append(g);});return s;}
 const box=(...k)=>{const n=mk("div","");n.append(...k);return n;};
 function rows(){const R=(state,name,sub,word)=>({id:"st",state,name,sub,go:word?none:null,word});

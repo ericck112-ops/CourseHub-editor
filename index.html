@@ -19654,7 +19654,8 @@ function lsCloneExportValue(value) {
   if(value&&typeof value==='object'){const out={};for(const k of Object.keys(value))out[k]=lsCloneExportValue(value[k]);return out;}
   return value;
 }
-const lsExportPause=()=>new Promise(resolve=>setTimeout(resolve,0));
+/* v632: in a tab that is not showing, the browser slows timers down to one a second; a message is not slowed */
+const lsExportPause=()=>new Promise(resolve=>{if(!document.hidden||typeof MessageChannel!=='function'){setTimeout(resolve,0);return;}const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();resolve();};c.port2.postMessage(0);});
 let lsExportActiveJob=null;
 function lsExportJob(label,retry) {
   if(lsExportActiveJob){lsExportActiveJob.box.focus();return null;}
@@ -19810,8 +19811,8 @@ function serialize(student,suppliedData){
   const data=lsExportData(student,suppliedData),shell=lsExportShell(student,data),open='<scr'+'ipt type="application/json" id="lecture-data">',at=shell.indexOf(open),end=shell.indexOf('</scr'+'ipt>',at);
   return shell.slice(0,at+open.length)+JSON.stringify(data).replace(/<\//g,'<\\/')+shell.slice(end);
 }
-function releasePatchNotesForStudentExport() {
-  const pn = state && state.patchNotes;
+function releasePatchNotesForStudentExport(copy) {   /* v632: with a copy of the course, only that copy is changed */
+  const pn = (copy || state) && (copy || state).patchNotes;
   if (!pn || !Array.isArray(pn.notes)) return 0;
   const ready = pn.notes.filter(n => n && n.active === true && n.pending &&
     String(n.title || "").trim() && String(n.body || "").trim());
@@ -19824,7 +19825,7 @@ function releasePatchNotesForStudentExport() {
     n.published = true; n.pending = false; n.active = false; n.version = version;
     n.date = n.date || today; n.publishedAt = Date.now();
   });
-  try { if (typeof snapshot === "function") snapshot(); } catch(e){self.lsQuiet&&lsQuiet(e,"s30~59")}
+  if (!copy) try { if (typeof snapshot === "function") snapshot(); } catch(e){self.lsQuiet&&lsQuiet(e,"s30~59")}
   return ready.length;
 }
 /* conservative minifier for shipped student copies: full CSS minification (string-aware),
@@ -80844,7 +80845,7 @@ body.darkmode #lsAdj .aj-sec,body.darkmode #lsAdj .aj-head{background:#241E3A}
   /* ========== before the course starts: a newer published copy already on this device ========== */
   const node = document.getElementById("lecture-data");
   let embedded = null; try { embedded = JSON.parse(node.textContent); } catch (e) {}
-  const inPreview = (() => { try { return location.protocol === "about:" || (window.parent !== window && !!window.parent.document.getElementById("editor")); } catch (e) { return false; } })();
+  const inPreview = (() => { try { return !!window.__lsTryCopy || location.protocol === "about:" || (window.parent !== window && !!window.parent.document.getElementById("editor")); } catch (e) { return false; } })();
   const cacheKey = () => "lsPub:" + courseKeyOf(embedded);
   const student = !!(embedded && embedded._student);
   if (student && !inPreview && !embedded._previewPos) {
@@ -106744,6 +106745,77 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
 @media (max-width:600px){.kept-cols{grid-template-columns:1fr}}
 @media (pointer:coarse){.kept-acts .btn,.kept-toast .btn,.kept-strip .btn{min-height:44px}}
 </script>
+<script id="lsTryStudentV632" data-ls-author-only="true">
+/* v632: the student version, opened in a tab of its own instead of downloaded. The file is made exactly as "Export for students"
+   makes it (without counting as a release); only three things differ, all in TRY below, which runs before anything else in it:
+   1. it has its own storage, which goes with the tab: it opens as for a new student, and does not meet the teacher's sign-in
+      or saved work in this browser;
+   2. it reads what is online, but sends nothing: whatever would be written is answered as if it had been;
+   3. it stays the course as it is here now, and is not replaced by the version last published. */
+(function(){
+"use strict";
+if(window.lsTryStudent)return;
+/*LS298_AUTHOR_BEGIN*/
+const quiet=(e,k)=>{self.lsQuiet&&lsQuiet(e,"TryStudentV632~"+k);};
+function TRY(id){
+  const W=window,D=document;W.__lsTryCopy=id;if(D.currentScript)D.currentScript.remove();
+  /* 1. storage: kept under the tab's own session storage, so it lasts as long as the tab and survives a reload */
+  let real=null,tab=null;try{real=W.localStorage;tab=W.sessionStorage;tab.getItem("x");}catch(e){real=tab=null;}
+  if(!tab){const m=new Map();tab={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v));},removeItem:k=>{m.delete(k);},key:i=>[...m.keys()][i]??null,get length(){return m.size;}};}
+  const anon=k=>/^lsFb:.*:anon/.test(k);   /* the nameless sign-in is shared, or every test would leave one more account in the class's project */
+  const store=(p,share)=>{const keys=()=>{const o=[];for(let i=0;i<tab.length;i++){const k=tab.key(i);if(k&&k.startsWith(p))o.push(k.slice(p.length));}return o;};
+    const S={getItem:k=>{k=String(k);const v=tab.getItem(p+k);if(v!=null||!share||!real||!anon(k))return v;try{return real.getItem(k);}catch(e){return null;}},
+      setItem:(k,v)=>{k=String(k);tab.setItem(p+k,String(v));if(share&&real&&anon(k))try{real.setItem(k,String(v));}catch(e){}},removeItem:k=>{tab.removeItem(p+k);},clear:()=>{keys().forEach(k=>tab.removeItem(p+k));},key:i=>keys()[i]??null};
+    return new Proxy(S,{get:(t,k)=>k==="length"?keys().length:k in t||typeof k==="symbol"?t[k]:S.getItem(k)??undefined,set:(t,k,v)=>{S.setItem(k,v);return true;},deleteProperty:(t,k)=>{S.removeItem(k);return true;},has:(t,k)=>k in t||S.getItem(k)!=null,ownKeys:()=>keys(),getOwnPropertyDescriptor:(t,k)=>typeof k==="string"&&tab.getItem(p+k)!=null?{value:tab.getItem(p+k),writable:true,enumerable:true,configurable:true}:undefined});};
+  const put=(n,value)=>{try{Object.defineProperty(W,n,{value,configurable:true});}catch(e){}};
+  const local=store("lsTry:l:",true),session=store("lsTry:s:",false);for(const S of [local,session])["getItem","setItem","removeItem","clear","key"].forEach(k=>S[k]);
+  put("localStorage",local);put("sessionStorage",session);
+  let db=null;try{db=W.indexedDB;}catch(e){}
+  if(db){const n=x=>"lsTry~"+id+"~"+x;put("indexedDB",{open:(x,v)=>v===undefined?db.open(n(x)):db.open(n(x),v),deleteDatabase:x=>db.deleteDatabase(n(x)),cmp:(a,b)=>db.cmp(a,b),databases:async()=>(await db.databases()).filter(d=>d.name.startsWith(n(""))).map(d=>({name:d.name.slice(n("").length),version:d.version}))});}
+  /* 2. the network: reading yes, writing no */
+  const reads=/:(runQuery|batchGet|runAggregationQuery|listCollectionIds)(\?|$)|\/Listen\/channel|^https?:\/\/[^/]*(identitytoolkit|securetoken)\.googleapis\.com|:9099\/(identitytoolkit|securetoken)\./;
+  const may=(u,m)=>{u=String(u);if(/^(blob|data):/.test(u))return true;if(/\/Write\/channel/.test(u))return false;return /^(GET|HEAD|OPTIONS)$/i.test(m||"GET")||reads.test(u);};
+  const fetch0=W.fetch.bind(W);
+  W.fetch=async(i,o)=>{const u=typeof i==="string"?i:i&&i.url||String(i),m=o&&o.method||i&&typeof i==="object"&&i.method||"GET";if(may(u,m))return fetch0(i,o);
+    const now=new Date().toISOString();let b={};if(/:commit(\?|$)/.test(u)){let n=1;try{n=(JSON.parse(o.body).writes||[]).length;}catch(e){}b={writeResults:Array.from({length:n},()=>({updateTime:now})),commitTime:now};}
+    return new Response(JSON.stringify(b),{status:200,headers:{"Content-Type":"application/json"}});};
+  const open0=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){return may(u,m)?open0.call(this,m,u,...a):open0.call(this,"GET","data:,",...a);};
+  try{navigator.sendBeacon=()=>true;}catch(e){}
+  /* what tells it apart: the name of the tab, and a line that goes away by itself */
+  try{const t=Object.getOwnPropertyDescriptor(Document.prototype,"title");Object.defineProperty(D,"title",{configurable:true,get:()=>t.get.call(D).replace(/^Test \u00b7 /,""),set:v=>t.set.call(D,"Test \u00b7 "+v)});D.addEventListener("DOMContentLoaded",()=>{D.title=D.title;});}catch(e){}
+  W.addEventListener("load",()=>{const n=D.createElement("div");n.id="lsTryNote";n.dataset.lsRuntime="1";n.setAttribute("data-ls-runtime","1");n.setAttribute("data-ls-own-colours","");n.setAttribute("role","status");n.textContent="Test copy of the student version. Nothing you do here is sent or kept.";
+    n.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 32px);box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#1f2140;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.3);pointer-events:none;transition:opacity .5s";D.body.append(n);setTimeout(()=>{n.style.opacity="0";setTimeout(()=>n.remove(),600);},7000);});
+}
+const WAIT='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student version</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px/1.5 system-ui,sans-serif;background:light-dark(#f3f4fa,#1b1a26);color:light-dark(#1f2140,#ecebf5)}main{text-align:center;padding:24px;max-width:420px}b{display:block;font-size:18px;margin-bottom:6px}p{margin:0;opacity:.75}i{display:block;width:26px;height:26px;margin:0 auto 18px;border-radius:50%;border:3px solid;border-color:currentColor transparent currentColor currentColor;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){i{animation-duration:4s}}</style><main><i></i><b id="h">Opening the student version\u2026</b><p id="t" role="status">This takes a few seconds.</p></main></html>';
+/* what an earlier test kept is cleared when its tab is closed, and at the latest with the next test a day later */
+async function sweep(id){try{if(!window.indexedDB||!indexedDB.databases)return;for(const d of await indexedDB.databases()){const m=/^lsTry~([0-9a-z]+)-[0-9a-z]+~/.exec(d.name||"");if(m&&(id?d.name.startsWith("lsTry~"+id+"~"):Date.now()-parseInt(m[1],36)>864e5))indexedDB.deleteDatabase(d.name);}}catch(e){quiet(e,"sweep");}}
+let busy=null;
+async function build(tell){
+  const copy=lsCloneExportValue(state);delete copy.release;releasePatchNotesForStudentExport(copy);
+  const was=window.__lsQuietExport,id=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);let blob;
+  window.__lsQuietExport=true;try{blob=await lsSerializeExportBlob(true,copy,{update:tell,check:()=>{}});}finally{window.__lsQuietExport=was;}
+  const head=await blob.slice(0,65536).text(),m=/<head[^>]*>/i.exec(head);if(!m)throw Error("The student file has no head.");
+  const at=new TextEncoder().encode(head.slice(0,m.index+m[0].length)).length;
+  return {id,blob:new Blob([blob.slice(0,at),"<script>("+TRY.toString()+")("+JSON.stringify(id)+")<\/script>",blob.slice(at)],{type:"text/html;charset=utf-8"})};
+}
+async function open(){
+  if(busy&&!busy.closed){busy.focus();return false;}
+  /* the tab is opened with the press itself: a browser blocks one that comes seconds later */
+  const w=window.open("","_blank");if(!w){alert("The browser blocked the new tab. Allow pop-ups for this page and press the button again.");return false;}
+  busy=w;const say=(t,h)=>{try{w.document.getElementById("t").textContent=t;if(h)w.document.getElementById("h").textContent=h;}catch(e){}};
+  try{w.document.write(WAIT);w.document.close();w.opener=null;}catch(e){quiet(e,"wait");}
+  try{
+    sweep();await new Promise(r=>setTimeout(r,60));const {id,blob}=await build(t=>{if(w.closed)throw new DOMException("closed","AbortError");say(t);});
+    if(w.closed)return false;const url=URL.createObjectURL(blob);w.location.replace(url);
+    /* the address is kept while the tab is open, so that it can be loaded again */
+    const T=setInterval(()=>{if(!w.closed)return;clearInterval(T);URL.revokeObjectURL(url);sweep(id);},4000);return true;
+  }catch(e){if(!(e&&e.name==="AbortError")){quiet(e,"open");say(e&&e.message||"No reason was given.","The student version could not be made");try{w.document.querySelector("i").remove();}catch(x){}}return false;}
+  finally{if(busy===w)busy=null;}
+}
+window.lsTryStudent={open,build};
+/*LS298_AUTHOR_END*/
+})();
+</script>
 <script id="lsTeacherHubV290" data-ls-author-only="true">
 /* LS-290: one start screen for the teacher. The Course Hub's home in the master now holds what Lecture Studio's own
    start menu held: the course that is open and its main actions, every teaching tool, the live room and the courses
@@ -106781,8 +106853,10 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
       save.append(mk("span","","Not saving itself to a file yet — open the course from Your courses, or choose a file."),button("Choose where to save",here(()=>{try{toggleAutosave();}catch(e){self.lsQuiet&&lsQuiet(e,"TeacherHubV290~4")}}),"download","btn-sm"));};
     paintSave();const tick=setInterval(()=>{if(!save.isConnected&&last){clearInterval(tick);return;}paintSave();},1200);
     const acts=mk("div","th-acts");
-    acts.append(button("Open Lecture Studio",here(()=>courseHub.open("lectures",true)),"pen","btn-primary th-main"),button("Preview as a student",away(A.preview||(()=>{})),"preview"),button("Edit live",away(A.live||(()=>{})),"liveEdit"),button("Save a copy",here(A.save||(()=>{})),"download"));
-    acts.children[2].title="Type straight into the pages as students see them";
+    acts.append(button("Open Lecture Studio",here(()=>courseHub.open("lectures",true)),"pen","btn-primary th-main"),button("Open student version",here(()=>lsTryStudent.open()),"eye"),button("Preview as a student",away(A.preview||(()=>{})),"preview"),button("Edit live",away(A.live||(()=>{})),"liveEdit"),button("Save a copy",here(A.save||(()=>{})),"download"));
+    acts.children[1].title="The file students get, in a new tab, as a new student sees it. Nothing is downloaded, and nothing you do in it is sent or kept";
+    acts.children[2].title="Here in this window, also in the size of a phone or a tablet";
+    acts.children[3].title="Type straight into the pages as students see them";
     body.append(meta,save,acts);
   }
   /* v631: every tool of the teacher in one place, in groups by what it is for. Before, some stood here and some in a loose
@@ -107364,7 +107438,7 @@ body .bug-wrap.bug-wrap{z-index:99000}                  /* above the Course Hub 
     try{const c=JSON.parse(localStorage.getItem(cacheKey())||"null");if(c&&c.at>Math.max(+info().at||0,applied))return apply(c.door,c.at,true,c.syllabus);}catch(e){}return false;
   }
   async function check(force){
-    if(!isStu()||checking||!relayUrl())return;try{if(state._previewPos)return;}catch(e){self.lsQuiet&&lsQuiet(e,"SeminarPublishV292~7")}
+    if(!isStu()||checking||!relayUrl()||window.__lsTryCopy)return;try{if(state._previewPos)return;}catch(e){self.lsQuiet&&lsQuiet(e,"SeminarPublishV292~7")}
     fromCache();
     if(!force&&Date.now()-lastCheck<60000)return;checking=true;lastCheck=Date.now();
     try{

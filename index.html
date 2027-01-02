@@ -86022,7 +86022,8 @@ textarea,.rich{line-height:1.65}input::placeholder,textarea::placeholder{color:v
 .pw-root .btag .ls-ic,.pw-root .kind .ls-ic{width:15px;height:15px}
 .pw-root .ic-only{min-width:34px;padding-inline:8px!important}
 .lsed{display:block;min-width:0;max-width:100%}
-.lsed.oneline{max-width:640px}
+.lsed.oneline{max-width:640px;min-height:44px}
+.pw-root .wtbl.is-edit{table-layout:fixed;width:100%}.pw-root .wtbl.is-edit th:last-child{width:46px}
 .lst .lrow .lsed{flex:1 1 auto}
 /* buttons */
 .pw-root[data-suite] .btn{background-color:var(--lk-btn-bg,var(--sf));background-image:var(--lk-btn-bgi,none);border:var(--lk-btn-border,1px solid var(--edge2));border-radius:var(--lk-btn-radius,var(--hub-button-radius));
@@ -86781,6 +86782,11 @@ button.dk-opt{cursor:pointer}button.dk-opt:hover:where(:not(.ls-tap *)){border-c
 .t8-ib:disabled{opacity:.32;cursor:default}
 .t8-ib.t8-del:hover:where(:not(.ls-tap *)):not(:disabled){color:color-mix(in srgb,var(--warn) 82%,var(--ink));background:color-mix(in srgb,var(--warn) 12%,transparent);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 
+/* v637: new fields on offer */
+.t8-fresh{margin:0 0 20px;padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--edge));border-radius:var(--t8r);background:var(--tint)}
+.t8-fresh>b{font-size:13.5px}.t8-fresh>p{margin:4px 0 10px;max-width:74ch;color:var(--muted);font-size:13px;line-height:1.5}
+.t8-newg{display:flex;flex-wrap:wrap;gap:6px 18px}.t8-newf{display:inline-flex;align-items:center;gap:8px;min-height:28px;font-size:13px;cursor:pointer}.t8-newf input{width:16px;height:16px;margin:0;accent-color:var(--ac)}
+.t8-newa{display:flex;gap:8px;margin-top:12px}.t8-newa .t8-tb:disabled{opacity:.45;cursor:default}
 /* details & settings */
 .t8-set{margin:16px 0 20px;border:1px solid var(--edge);border-radius:var(--t8r);background:var(--sf)}
 .t8-setb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--t8r);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -86885,7 +86891,7 @@ button.dk-opt{cursor:pointer}button.dk-opt:hover:where(:not(.ls-tap *)){border-c
 .pw-root .t8-pvb .record .fq.t8-sel{outline-color:var(--ac)}
 
 /* menus, picker, undo bar (they sit on .pw-root, outside .t8) */
-.t8-menu{position:fixed;z-index:1000;box-sizing:border-box;padding:6px;border:1px solid var(--edge2);border-radius:var(--t8r,8px);background:var(--sf);color:var(--ink);box-shadow:var(--shadow2);font-family:var(--sans);overflow:auto}
+.t8-menu{position:fixed;z-index:1000;box-sizing:border-box;padding:6px;border:1px solid var(--edge2);border-radius:var(--t8r,8px);background:color-mix(in srgb,oklch(from var(--sf) l c h / 1) 97%,var(--ink));color:var(--ink);box-shadow:var(--shadow2);font-family:var(--sans);overflow:auto}
 .t8-mn{min-width:250px}
 .t8-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border:0;border-radius:6px;background:none;color:inherit;font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
 .t8-mi .t8-ic{color:var(--muted)}
@@ -87638,7 +87644,7 @@ function normalizeConfig(c) {
   if (!c.forms) c.forms = {};
   if (!Array.isArray(c.forms.feedback)) c.forms.feedback = defaultForms().feedback;
   c.forms.feedback = c.forms.feedback.map(b => BLOCK_DEFS[b.type] ? b : migrateField(b));
-  if (!Array.isArray(c.forms.reflections)) c.forms.reflections = [{ id: "reflect", name: "Reflection form", blocks: Array.isArray(c.forms.reflect) ? c.forms.reflect : defaultForms().reflect }];
+  if (!Array.isArray(c.forms.reflections)) c.forms.reflections = [{ id: "reflect", name: "Reflection form", std: Array.isArray(c.forms.reflect) ? 0 : 637, blocks: Array.isArray(c.forms.reflect) ? c.forms.reflect : defaultForms().reflect }];
   delete c.forms.reflect;
   c.forms.reflections.forEach(f => { if (!Array.isArray(f.blocks)) f.blocks = []; f.blocks = f.blocks.map(b => BLOCK_DEFS[b.type] ? b : migrateField(b)); if (typeof f.introHtml !== "string") f.introHtml = ""; f.alwaysAvailable = !!f.alwaysAvailable; });
   if (!c.forms.reflections.some(f => !f.archived)) c.forms.reflections.push({ id: uid("refl"), name: "Reflection form", blocks: defaultForms().reflect.map(migrateField) });
@@ -87663,8 +87669,8 @@ function normalizeConfig(c) {
 function defaultTemplates() {
   const f = defaultForms();
   return [
-    { id: "activity", name: "Activity record", plural: "activity records", icon: "🎯", on: true, titlePh: "Give your activity a clear, simple title", blocks: f.activity.map(migrateField) },
-    { id: "plan", name: "Lesson plan", plural: "lesson plans", icon: "🗂", on: true, titlePh: "Lesson title", blocks: f.plan.map(migrateField) }
+    { id: "activity", name: "Activity record", plural: "activity records", icon: "🎯", on: true, titlePh: "Give your activity a clear, simple title", std: 637, blocks: f.activity.map(migrateField) },
+    { id: "plan", name: "Lesson plan", plural: "lesson plans", icon: "🗂", on: true, titlePh: "Lesson title", std: 637, blocks: f.plan.map(migrateField) }
   ];
 }
 const templateById = (list, id) => (list || []).find(t => t.id === id);
@@ -87842,9 +87848,11 @@ function popover(anchor, items) {
   placeFloating(m, anchor, 4);
   setTimeout(() => document.addEventListener("click", function h(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener("click", h); } }), 0);
 }
+/* v637: an answer given while the field was still free writing stands in the first cell */
+const tableRows637 = v => Array.isArray(v) ? v : typeof v === "string" && plain(v).trim() ? [[v]] : [];
 function tableCtl(b, value, opts) {
   const cols = (b.cols || []).length ? b.cols : ["Item", "Notes"]; const edit = opts.mode === "edit";
-  const rows = Array.isArray(value) ? clone(value) : []; const wrap = el("div", "tbl-wrap"), tb = el("table", "wtbl");
+  const rows = clone(tableRows637(value)); if (edit && !rows.length) for (let i = 0; i < Math.min(10, Number(b.start) || 0); i++) rows.push(cols.map(() => "")); const wrap = el("div", "tbl-wrap"), tb = el("table", "wtbl" + (edit ? " is-edit" : ""));
   const emit = () => opts.onChange(b.id, rows.filter(r => r.some(c => (c || "").trim())));
   const paint = () => {
     tb.innerHTML = ""; const th = el("tr"); cols.forEach(c => th.appendChild(el("th", "", c))); if (edit) th.appendChild(el("th")); tb.appendChild(th);
@@ -87989,9 +87997,9 @@ function techniqueCtl(b, value, opts) {
     box.innerHTML = "";
     const opts1 = (b.options || []).filter(Boolean), forms = (b.forms || []).filter(Boolean);
     if (edit) {
-      box.appendChild(el("div", "techh", "Technique"));
+      box.appendChild(el("div", "techh", b.head || "Technique"));
       const g = el("div", "techgrid"); opts1.forEach(o => { const c = el("button", "techchip" + (v.techs.includes(o) ? " on" : ""), o); c.type = "button"; c.onclick = () => { const k = v.techs.indexOf(o); k >= 0 ? v.techs.splice(k, 1) : v.techs.push(o); c.classList.toggle("on", k < 0); emit(); }; g.appendChild(c); }); box.appendChild(g);
-      if (b.own !== false) { const own = el("input", "techown"); own.type = "text"; own.placeholder = "Your own technique, or a twist on one above…"; own.value = v.own || ""; own.addEventListener("input", () => { v.own = own.value; emit(); }); own.addEventListener("paste", e => { if (!opts.pasteAllowed) { e.preventDefault(); toast(L("paste_blocked")); } }); box.appendChild(own); }
+      if (b.own !== false) { const own = el("input", "techown"); own.type = "text"; own.placeholder = b.ownPh || "Your own technique, or a twist on one above…"; own.setAttribute("aria-label", own.placeholder); own.value = v.own || ""; own.addEventListener("input", () => { v.own = own.value; emit(); }); own.addEventListener("paste", e => { if (!opts.pasteAllowed) { e.preventDefault(); toast(L("paste_blocked")); } }); box.appendChild(own); }
       if (forms.length) { box.appendChild(el("div", "techh", "Interaction")); const f = el("div", "techgrid"); forms.forEach(o => { const c = el("button", "techchip form" + (v.forms.includes(o) ? " on" : ""), o); c.type = "button"; c.onclick = () => { const k = v.forms.indexOf(o); k >= 0 ? v.forms.splice(k, 1) : v.forms.push(o); c.classList.toggle("on", k < 0); emit(); }; f.appendChild(c); }); box.appendChild(f); }
     } else {
       const all = v.techs.concat(v.own ? [v.own] : []); if (!all.length && !v.forms.length) box.appendChild(el("div", "rich ro"));
@@ -88061,7 +88069,7 @@ function fieldFilled(f, v) {
   switch (f.type) {
     case "write": case "rich": return plain(v).length > 0;
     case "steps": return Array.isArray(v) && v.some(r => !isPhase(r) && (r.text || "").trim());
-    case "table": return Array.isArray(v) && v.some(r => (r || []).some(c => plain(c || "").trim()));
+    case "table": return tableRows637(v).some(r => (r || []).some(c => plain(c || "").trim()));
     case "checklist": return typeof v === "object" && (Object.entries(v).some(([k,x])=>!k.startsWith("_")&&!!x)||customChoices319(v).some(x=>x.trim()));
     case "grid": case "peers": return !!v && typeof v === "object" && Object.values(v).some(gridCellFilled321);
     case "file": return Array.isArray(v) && v.length > 0;
@@ -88077,7 +88085,7 @@ function fieldText(f, v) {
   switch (f.type) {
     case "write": case "rich": { const d = el("div"); d.innerHTML = v; d.querySelectorAll("li").forEach(li => li.textContent = "• " + li.textContent + "\n"); d.querySelectorAll("p,br,h3,blockquote").forEach(p => p.append("\n")); return (d.textContent || "").replace(/\n{3,}/g, "\n\n").trim(); }
     case "steps": { if (!Array.isArray(v)) return ""; let n = 0; return v.map(r => { if (isPhase(r)) return "— " + (r.name || "Part") + " —"; n++; const ch = []; if (f.timed !== false && r.min !== "" && r.min != null) ch.push(r.min + " min"); if (r.form) ch.push(r.form); if (r.pts) ch.push(r.pts + " pts"); (r.tags || []).forEach(t => ch.push(t)); return n + ". " + (r.text || "") + (ch.length ? " (" + ch.join(" · ") + ")" : ""); }).join("\n"); }
-    case "table": return Array.isArray(v) ? [(f.cols || []).join(" | ")].concat(v.map(r => (r || []).map(c => plain(c || "")).join(" | "))).join("\n") : "";
+    case "table": v = tableRows637(v); return v.length ? [(f.cols || []).join(" | ")].concat(v.map(r => (r || []).map(c => plain(c || "")).join(" | "))).join("\n") : "";
     case "checklist": return checklistEntries319(f,v).map(e => (v[e.key] ? "☑ " : "☐ ") + e.text).concat(customChoices319(v).filter(x=>x.trim()).map(x=>"☑ "+(f.otherLabel||L("choice_other"))+": "+x)).join("\n");
     case "duration": return v + " min";
     case "grid": case "peers": { if (!v || typeof v !== "object") return ""; return gridRows(f,v,{}).map(r=>{const c=v[r.key]||{};return (r.memberName?r.memberName+" — ":"")+r.name+": "+[c.score?c.score+"/"+(f.max||5):"",c.answer?String(c.answer):"",c.note?plain(c.note):""].filter(Boolean).join(" — ");}).join("\n"); }
@@ -88207,62 +88215,7 @@ function saveBlob(data, name, type) {
 /* ---------- baked data and defaults ---------- */
 const DATA = (() => { try { return clone(bridge.data); } catch (e) { return {}; } })();
 const STUDENT = !!DATA._student;
-function defaultForms() {
-  return {
-    activity: [
-      { id: "time", label: "Time", type: "duration", hint: "How long the activity takes in class. About 20 minutes is ideal; 30 is the limit.", presets: [5, 10, 15, 20, 25, 30], ideal: 20, max: 30 },
-      { id: "objectives", label: "Objectives", type: "objectives", stem: "Students will be able to", max: 4, hint: "Two to four objectives, one per card. Tag each with the thinking it asks for (Bloom) and start with a verb — the chips suggest some. Be specific about the text." },
-      { id: "technique", label: "Technique & form", type: "technique", hint: "Pick the technique(s) the activity rests on and how the class is organised. Add your own if it is not on the list.", options: BLOCK_DEFS.technique.defaults.options.slice(), forms: BLOCK_DEFS.technique.defaults.forms.slice(), own: true },
-      { id: "aids", label: "Teaching aids", type: "rich", hint: "List everything the teacher needs to run the activity (e.g. worksheets, slides, cards, board, projector). Paste links to any files." },
-      { id: "procedure", label: "Step-by-step procedure and instructions", type: "steps", timed: true, hint: "Write clear, numbered steps. Show exactly what the teacher says or does and what the students do. Keep instructions short and student-friendly." },
-      { id: "files", label: "Attachments", type: "file", hint: "Worksheets, cards, slides, photos of your materials — upload them here or add a link.", max: 10, links: true },
-      { id: "sources", label: "Sources", type: "rich", hint: "<ul><li>If you adapted the activity from somewhere, give the original source (book, article, website).</li><li>Say clearly how you modified or developed it (e.g. “adapted a role-play activity into a debate format”).</li><li>If it rests on a common technique (jigsaw reading, information gap, think–pair–share), name it.</li><li>If you used any AI tools, be transparent: name the tool, give the prompts you entered, and say which parts were generated and which you wrote.</li><li>Crediting sources and tools correctly shows professionalism and responsibility.</li></ul>" },
-      { id: "reflection", label: "Comments / reflection", type: "rich", hint: "<ul><li>Why you chose this portion of the text (what made it interesting, useful, or adaptable).</li><li>Why you think the activity will work well (it encourages speaking, it is interactive, it connects to students’ experience).</li><li>Challenges you anticipate (timing, level of difficulty, group size, motivation).</li><li>How you plan to handle them (shorter instructions, scaffolding, an optional vocabulary list).</li></ul>" }
-    ],
-    plan: [
-      { id: "level", label: "Learners", type: "text", hint: "Who the lesson is for: age, level (e.g. B1), class size." },
-      { id: "duration", label: "Duration", type: "duration", hint: "Total lesson length.", presets: [30, 45, 60, 90], ideal: 45, max: 90 },
-      { id: "aims", label: "Aims", type: "objectives", stem: "By the end of the lesson, learners will be able to", max: 4, hint: "Main aim and 2–3 subsidiary aims. What will learners be able to do by the end that they could not at the start?" },
-      { id: "materials", label: "Materials", type: "rich", hint: "Texts, handouts, media, board plan. Paste links to any files." },
-      { id: "stages", label: "Stages", type: "steps", timed: true, hint: "One stage per numbered step: stage name, minutes, what the teacher and learners do, and the interaction pattern (T–Ss, pairs, groups)." },
-      { id: "problems", label: "Anticipated problems and solutions", type: "rich", hint: "Language, timing, classroom management — and what you will do about each." },
-      { id: "assessment", label: "Assessment and follow-up", type: "rich", hint: "How you will know the aims were met; homework or the next lesson's link." }
-    ],
-    feedback: [
-      { id: "clarity", label: "Clarity of instructions", type: "scale", min: 1, max: 5, lo: "lost", hi: "crystal clear" },
-      { id: "engagement", label: "Engagement", type: "scale", min: 1, max: 5, lo: "flat", hi: "everyone in" },
-      { id: "timing", label: "Timing and pace", type: "scale", min: 1, max: 5, lo: "off", hi: "just right" },
-      { id: "worked", label: "What worked", type: "rich", hint: "One concrete thing the group did well — name the moment." },
-      { id: "suggestion", label: "One suggestion", type: "rich", hint: "What would make the activity stronger next time?" },
-      { id: "reuse", label: "Would you use this activity in your own class?", type: "choice", opts: ["Yes, as it is", "Yes, with changes", "Probably not"] }
-    ],
-    skills: [
-      { id: "grew", label: "Which skills did this project actually build?", type: "grid", hint: "Rate how much each one grew for you, and add a word on where it showed.", items: ["Planning a lesson", "Explaining instructions clearly", "Working in a team", "Speaking in front of the class", "Finding and crediting sources", "Adapting to what the class needed"], max: 5, lo: "not really", hi: "a great deal", colour: "up", notes: true, notePh: "Where did it show? (optional)" },
-      { id: "strong", label: "What am I good at now that I was not before?", type: "write", hint: "One or two sentences, with the moment that proves it." },
-      { id: "weak", label: "What still needs work?", type: "write", hint: "Name the skill, not a feeling — and say what would help." },
-      { id: "evidence", label: "Evidence", type: "file", hint: "Anything that shows the skill: a photo of your materials, a recording, a draft you rewrote.", max: 6, links: true },
-      { id: "next", label: "One thing I will do differently in my teaching practice", type: "write" }
-    ],
-    report: [
-      { id: "with", label: "Who did you work with most on this stretch of the project?", type: "short", hint: "Names, or “everyone equally”." },
-      { id: "share", label: "How fairly was the work shared?", type: "likert", min: 1, max: 5, lo: "one person did it all", hi: "everyone pulled their weight", colour: "up" },
-      { id: "mates", label: "Working with each teammate", type: "peers", hint: "Rate the experience, not the person. A note helps me understand a low or a high rating.", max: 5, lo: "not so good", hi: "good", colour: "up", notes: true, notePh: "Why? (optional)" },
-      { id: "mood", label: "How did the group work feel?", type: "choice", opts: ["Easy and friendly", "Fine, with some friction", "Tense", "We barely worked together"] },
-      { id: "issues", label: "Did any of these happen?", type: "checklist", items: ["Someone missed a meeting or deadline", "Decisions were made without me", "One person did most of the work", "We disagreed about the content", "Technical problems (files, saving, devices)", "Nothing worth reporting"] },
-      { id: "what", label: "Tell me what happened", type: "write", hint: "Facts first, then how you felt about it. This stays between you and me." },
-      { id: "help", label: "What would help next time?", type: "write", hint: "A rule, a role, a tool, a conversation…" },
-      { id: "stepin", label: "Do you want me to step in?", type: "choice", opts: ["No, just letting you know", "Maybe — ask me in class", "Yes, please talk to the group"] }
-    ],
-    reflect: [
-      { id: "prepared", label: "How well prepared was I?", type: "likert", min: 1, max: 5, lo: "not at all", hi: "fully" },
-      { id: "share", label: "How much did I contribute to the group's work?", type: "likert", min: 1, max: 5, lo: "very little", hi: "a great deal", colour: "up" },
-      { id: "mates", label: "Working with each teammate", type: "peers", hint: "One rating per person, and a word on why if you like. Only the teacher sees this.", max: 5, lo: "not so good", hi: "good", colour: "up", notes: true, notePh: "Why? (optional)" },
-      { id: "well", label: "What went well for me", type: "write", hint: "Name one moment you are proud of — planning, presenting, or helping a groupmate." },
-      { id: "change", label: "What I would do differently next time", type: "write", hint: "Be specific: a step, a decision, a habit." },
-      { id: "learned", label: "What this project taught me about teaching", type: "write", hint: "Two or three sentences." }
-    ]
-  };
-}
+function defaultForms() { return hostWindow.lsTeachForms.all(); }   /* v638: the built-in questions, shared with the assignments */
 function defaultRoles() {
   return [
     { id: "coord", name: "Coordinator", icon: "🧭", desc: "Keeps the group on task, chairs the meetings, makes sure everyone has a say." },
@@ -88273,7 +88226,7 @@ function defaultRoles() {
     { id: "research", name: "Researcher", icon: "🔍", desc: "Finds and checks the sources." }
   ];
 }
-function defaultConfig() { return { groups: [], rounds: [], forms: { feedback: defaultForms().feedback, reflections: [{ id: "reflect", name: "Reflection form", blocks: defaultForms().reflect }] }, reportForms: null, templates: null, feedbackIntro: "", roles: null, roleOf: {}, timeline: { stages: [], progress: {} }, intro: { on: false, title: "", blocks: [] }, skills: { on: false, title: "", intro: "" }, paste: { all: false, allow: [] }, ver: 0 }; }
+function defaultConfig() { return { groups: [], rounds: [], forms: { feedback: defaultForms().feedback, reflections: [{ id: "reflect", name: "Reflection form", std: 637, blocks: defaultForms().reflect }] }, reportForms: null, templates: null, feedbackIntro: "", roles: null, roleOf: {}, timeline: { stages: [], progress: {} }, intro: { on: false, title: "", blocks: [] }, skills: { on: false, title: "", intro: "" }, paste: { all: false, allow: [] }, ver: 0 }; }
 function newClass(id, title) { return { id: id || ("projects-" + new Date().getFullYear()), title: title || "Project Work", config: defaultConfig(), published: 0, publishedVer: 0 }; }
 /* ROOT is what is saved and baked: one relay, several classes. `state` is a window onto the current class so the rest of the code reads state.config / state.title / state.courseId as before. */
 const ROOT = { relayUrl: "", teacherKey: "", theme: "paper", favs: [], classes: [], current: "" };
@@ -90209,7 +90162,7 @@ function formsPdf(forms, docTitle) {
       case "file": label(b, 30); need(16); P.text(M + 13, y + 9, "Files or links:", 8, "F1", .35); blank(M + 75, CW - 75, y + 11); y += 16; blank(M + 13, CW - 13, y + 8); y += 13; break;
       case "duration": { const t = pdfPlain(b.label) || def.label; qn++; need(18); P.text(M, y + 10, qn + ".  " + t, 9, "F2", 0); const lw = pdfW.width(qn + ".  " + t, 9, true) + 10; P.text(M + lw, y + 10, "Minutes:", 8, "F1", .35); blank(M + lw + 38, 40, y + 12); if (b.ideal) P.text(M + lw + 84, y + 10, "(about " + b.ideal + (b.max ? ", at most " + b.max : "") + ")", 7, "F3", .45); y += 17; break; }
       case "objectives": { label(b, 40); const n = Math.max(2, Math.min(5, +b.max || 3)); const stem = pdfPlain(b.stem); if (stem) para(stem + " …", 8, "F3", .35, 13); for (let i = 1; i <= n; i++) { need(LINE); y += LINE; P.text(M + 13, y - 2, i + ".", 7.5, "F1", .45); blank(M + 24, CW - 24, y); } y += 4; break; }
-      case "technique": label(b, 40); flowOptions(b.options || [], "box", 7.5); if (b.forms && b.forms.length) { y += 2; flowOptions(b.forms, "box", 7.5); } if (b.own) { need(14); P.text(M, y + 9, "Other:", 8, "F1", .3); blank(M + 30, CW - 30, y + 11); y += 14; } break;
+      case "technique": label(b, 40); flowOptions(b.options || [], "box", 7.5); if (b.forms && b.forms.length) { y += 2; flowOptions(b.forms, "box", 7.5); } if (b.own) { need(14); P.text(M, y + 9, b.ownLabel || "Other:", 8, "F1", .3); blank(M + 30, CW - 30, y + 11); y += 14; } break;
       default: label(b, 3 * LINE); ruled(3);
     }
     y += 7;
@@ -90486,8 +90439,13 @@ function loadSample() {
     technique: { techs: ["Jigsaw reading"], own: "Home groups of four; expert groups on the same section, then back home to retell.", forms: ["Small groups", "Whole class"] },
     aids: "<ul><li>Four section cards, one per group member</li><li>A one-page timeline handout with blanks</li><li>Board for the final question</li></ul>",
     procedure: [{ kind: "phase", name: "Warm-up" }, { text: "Divide the story into four sections and hand one card to each member of the home group.", min: 2, form: "Whole class", tags: ["cards"] }, { kind: "phase", name: "Main activity" }, { text: "Everyone reads silently; underline two facts and one question.", min: 5, form: "Individual" }, { text: "Expert groups: compare notes on the same section, agree on a three-sentence summary.", min: 5, form: "Small groups", pts: 10 }, { text: "Home groups: retell in order and fill in the timeline together.", min: 6, form: "Small groups", pts: 10, tags: ["timeline handout"] }, { kind: "phase", name: "Close-down" }, { text: "Whole class: When did you first suspect the ending? Two groups answer.", min: 2, form: "Whole class", tags: ["board"] }],
-    sources: "<p>Adapted from the jigsaw technique (Aronson, 1978) as described in Harmer, <i>The Practice of English Language Teaching</i>, ch. 17. The timeline handout is our own. AI transparency: we asked an AI tool for three alternative discussion questions and kept one (the last step); the rest we wrote ourselves.</p>",
+    sources: "<p>Adapted from the jigsaw technique (Aronson, 1978) as described in Harmer, <i>The Practice of English Language Teaching</i>, ch. 17. The timeline handout is our own.</p>",
     files: [{ link: true, url: "https://drive.google.com/", name: "timeline-handout.pdf", mime: "application/pdf", byName: "Petra Horváthová", when: Date.now() - 4 * 3600000 }, { link: true, url: "https://drive.google.com/", name: "section-cards.docx", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", byName: "Marek Novák", when: Date.now() - 3 * 3600000 }],
+    learners: "Grade 9, B1, 24 students. They have not read the story yet.",
+    check: "<ul><li>Step 3: everybody retells a section in their own words.</li><li>Before the last question, each home group shows its timeline.</li><li>If half of them are wrong, two groups compare their timelines before we go on.</li></ul>",
+    help: [["Reads slowly", "The shortest section, with the three key sentences in bold"], ["Is afraid to speak in front of the class", "Retells to one partner first"], ["Finishes early", "Writes one question that the story does not answer"]],
+    problems: [["Groups of uneven size", "Two students share one card"], ["“What means lottery?”", "A picture of a lottery ticket before the reading"]],
+    ai: [["A chatbot, for three alternative discussion questions", "We kept one and rewrote it", "That the story really answers it"]],
     reflection: "<p>We chose the section split because the story's four movements are almost even and each ends on a small reveal, so the retelling has suspense. We expect timing trouble in the expert groups — slow readers will still be underlining — so we will give a two-minute warning. Motivation should be fine: nobody can finish the timeline alone.</p>"
   };
   const data = {}; tpl.blocks.filter(isWorkBlock).forEach(b => { if (txt[b.id]) data[b.id] = txt[b.id]; else if (b.type === "write") data[b.id] = "<p>Sample text for “" + esc(cleanLabel(b.label) || "this section") + "”.</p>"; else if (b.type === "short") data[b.id] = "Sample"; });
@@ -91727,7 +91685,8 @@ function t8Rail(app, t) {
   const fresh = tab => { T.formTab = tab; T.t8open = null; T.t8set = true; T.t8focusName = true; touchCfg(); renderForms(app); };
   grp("Project templates", "What groups write together",
     tplList().filter(x => !x.archived).map(x => mk(x.id, x.name || "Untitled", projectMark(x, "template"), (x.blocks || []).length, x.on === false)),
-    ["New project template", () => { const n = { id: uid("t"), name: "New project", plural: "", icon: "app:project:template-project", on: true, titlePh: "", blocks: [] }; tplList().push(n); fresh(n.id); }]);
+    ["New project template", e => { const empty = () => { const n = { id: uid("t"), name: "New project", plural: "", icon: "app:project:template-project", on: true, titlePh: "", blocks: [] }; tplList().push(n); fresh(n.id); }, more = defaultTemplates().filter(d => !tplList().some(x => x.id === d.id)); if (!more.length || !e) { empty(); return; }
+      t8Menu(e.currentTarget, more.map(d => ({ label: d.name, icon: "page", hint: "Ready to use, with " + d.blocks.length + " questions. You can change all of them.", go: () => { tplList().push(d); fresh(d.id); } })).concat([{ sep: true }, { label: "Empty template", icon: "plus", go: empty }])); }]);
   grp("Feedback & reflection", "Sent after a demonstration",
     [mk("feedback", "Feedback form", t8ic("meter"), (cfg().forms.feedback || []).length)].concat(activeReflectionForms().map(f => mk("refl:" + f.id, f.name || "Reflection form", t8ic("pen"), (f.blocks || []).length))),
     ["New reflection form", () => { const f = { id: uid("refl"), name: "New reflection form", blocks: [] }; cfg().forms.reflections.push(f); fresh("refl:" + f.id); }]);
@@ -91739,6 +91698,27 @@ function t8Rail(app, t) {
   return rail;
 }
 
+/* v637: the built-in templates got new fields. A class that has the older ones is offered them, field by field; wording of
+   its own, the order and the answers already given stay. Asked once for each template */
+function t8New637(app, t, list) {
+  const r = t8Rec(t); if (!r || (r.std || 0) >= 637 || t.introPage || t.skills || t.report) return null;
+  const std = t.reflection ? (r.id === "reflect" ? defaultForms().reflect.map(migrateField) : null) : t.feedback ? null : (defaultTemplates().find(x => x.id === t.id) || {}).blocks;
+  if (!std) return null;
+  const has = new Set(list.map(b => b.id)), miss = std.filter(b => !has.has(b.id)), kept = std.length - miss.length;
+  if (!miss.length || kept < 3) return null;   /* made into something else long ago */
+  const pick = new Set(miss.map(b => b.id)), box = el("section", "t8-fresh"); box.setAttribute("aria-label", "New fields");
+  const done = () => { r.std = 637; touchCfg(); t8Keep(app, null, () => renderForms(app)); };
+  box.append(el("b", "", "New fields for this " + (t.reflection ? "form" : "template")), el("p", "", "Untick what you do not need. Your own wording and the answers already given stay as they are. Students see the new fields after you publish."));
+  const g = el("div", "t8-newg"), add = el("button", "t8-tb on"); add.type = "button";
+  const say = () => { add.textContent = pick.size === 1 ? "Add 1 field" : "Add " + pick.size + " fields"; add.disabled = !pick.size; };
+  miss.forEach(b => { const l = el("label", "t8-newf"), c = el("input"); c.type = "checkbox"; c.checked = true; c.onchange = () => { c.checked ? pick.add(b.id) : pick.delete(b.id); say(); }; l.append(c, el("span", "", cleanLabel(b.label))); g.appendChild(l); });
+  add.onclick = () => {
+    t8Snap(list, "add the new fields"); const n = pick.size;
+    std.forEach((b, i) => { if (!pick.has(b.id)) return; let at = -1; for (let k = i - 1; k >= 0 && at < 0; k--) at = list.findIndex(x => x.id === std[k].id); list.splice(at + 1, 0, clone(b)); });
+    done(); t8Snack(n === 1 ? "1 field added." : n + " fields added.", app); };
+  const no = el("button", "t8-tb", "No, thanks"); no.type = "button"; no.onclick = done;
+  const a = el("div", "t8-newa"); a.append(add, no); box.append(g, a); say(); return box;
+}
 function t8Settings(app, t, refreshHead) {
   const rec = t8Rec(t), kind = t8Kind(t), open = !!T.t8set;
   const box = el("section", "t8-set" + (open ? " is-open" : ""));
@@ -91851,12 +91831,13 @@ function renderForms(app) {
       else if (t.report) { const c = clone(t.rf); c.id = uid("rf"); c.name = t.rf.name + " (copy)"; c.blocks.forEach(b => b.id = uid("b")); cfg().reportForms.push(c); T.formTab = "rf:" + c.id; }
       else { const c = clone(t); c.id = uid("t"); c.name = (t.name || "Project") + " (copy)"; c.blocks.forEach(b => b.id = uid("b")); tplList().push(c); T.formTab = c.id; }
       T.t8open = null; touchCfg(); renderForms(app); toast("Copy made. You are editing the copy."); } });
+    if ((!t.feedback || t.reflection) && hostWindow.lsAssignT && hostWindow.lsAssignT.fromTemplate) items.push({ label: "Set as an individual assignment", icon: "page", hint: "Every student fills it in alone, in Assignments", go: () => { flushTeacherConfig320(); hostWindow.lsAssignT.fromTemplate(t.reflection ? { id: t.reflectionForm.id, name: t.reflectionForm.name, blocks: list } : { id: t.id, name: t.name, blocks: list }); } });
     items.push({ label: "Download as PDF", icon: "pdf", hint: "A compact printable copy of this form, with room to write", go: () => { const f = pdfFormOf(t); downloadFormsPdf([f], f.name); } });
     items.push({ label: "Import blocks from a studio file", icon: "imp", go: () => importStudioBlocks(list, rerender) });
     items.push({ label: "Reset to the built-in", icon: "reset", go: async () => {
       if (!await ask("Reset this " + kind.name.toLowerCase() + "?", "Its blocks are replaced by the built-in " + (t.feedback && !t.reflection && !t.report && !t.skills ? "feedback form" : t.id === "plan" ? "lesson plan" : t.feedback ? kind.name.toLowerCase() : "activity record") + ". You can undo this straight afterwards.", "Reset")) return;
       const d = t.skills ? defaultForms().skills : t.report ? defaultForms().report : t.reflection ? defaultForms().reflect.map(migrateField) : t.feedback ? defaultForms().feedback.map(migrateField) : (defaultTemplates().find(x => x.id === t.id) || defaultTemplates()[0]).blocks;
-      t8Snap(list, "reset"); list.splice(0, list.length, ...clone(d)); T.t8open = null; touchCfg(); renderForms(app); t8Snack("Reset to the built-in.", app); } });
+      t8Snap(list, "reset"); list.splice(0, list.length, ...clone(d)); T.t8open = null; const r7 = t8Rec(t); if (r7 && !t.skills && !t.report) r7.std = 637; touchCfg(); renderForms(app); t8Snack("Reset to the built-in.", app); } });
     if (!t.feedback || t.reflection || t.report) items.push({ label: "Delete " + kind.name.toLowerCase() + "…", icon: "trash", soft: true, go: async () => {
       if (t.reflection) { if (activeReflectionForms().length < 2) { toast("Keep at least one reflection form."); return; } if (!await ask("Delete this reflection form?", "Reflection tasks that use it fall back to the first form.", "Delete")) return; cfg().forms.reflections = cfg().forms.reflections.filter(f => f !== t.reflectionForm); T.formTab = "refl:" + activeReflectionForms()[0].id; }
       else if (t.report) { if (activeReportForms().length < 2) { toast("Keep at least one report form."); return; } if (!await ask("Delete this report form?", "Reports that use it fall back to the first form.", "Delete")) return; cfg().reportForms = cfg().reportForms.filter(f => f !== t.rf); T.formTab = "rf:" + activeReportForms()[0].id; }
@@ -91871,6 +91852,7 @@ function renderForms(app) {
   main.appendChild(el("p", "t8-hint", kind.hint));
   const refreshHead = name => { const n = head.querySelector(".t8-name"); if (n) n.textContent = name; const r = shell.querySelector(".t8-item.on .t8-in"); if (r) r.textContent = name; const rt = shell.querySelector(".t8-railtog b"); if (rt) rt.textContent = name; };
   main.appendChild(t8Settings(app, t, refreshHead));
+  const nf = t8New637(app, t, list); if (nf) main.appendChild(nf);
 
   /* the sheet */
   const sheet = el("div", "t8-sheet"); sheet.setAttribute("role", "list"); sheet.setAttribute("aria-label", "Blocks of " + (t.name || "this sheet")); main.appendChild(sheet);
@@ -93213,7 +93195,7 @@ async function p41Make(o, say) {
         if (isPhase(r)) { para([{ t: plain(r.name || "Part") || "Part", f: "F2", c: p41Ink(gc) }], { size: 9.5, keep: 14, after: 2 }); continue; }
         if (!plain(r.text || "")) continue; n++; const ch = []; if (b.timed !== false && r.min !== "" && r.min != null) ch.push(r.min + " min"); if (r.form) ch.push(r.form); if (r.pts) ch.push(r.pts + " pts"); (r.tags || []).forEach(x => ch.push(plain(x)));
         para([{ t: plain(r.text) }].concat(ch.length ? [{ t: "  (" + ch.join(" · ") + ")", f: "F1", c: P41_MUT }] : []), { ind: 18, mark: n + ".", markW: 18, markF: "F2", markC: P41_INK, after: 3 }); } return; }
-    if (t === "table") { const rows = (Array.isArray(v) ? v : []).map(r => (r || []).map(c => plain(c || ""))).filter(r => r.some(c => c)); const hd = (b.cols || []).map(c => cleanLabel(c)); table(hd.some(Boolean) ? hd : null, rows); return; }
+    if (t === "table") { const rows = tableRows637(v).map(r => (r || []).map(c => plain(c || ""))).filter(r => r.some(c => c)); const hd = (b.cols || []).map(c => cleanLabel(c)); table(hd.some(Boolean) ? hd : null, rows); return; }
     if (t === "checklist") { checklistEntries319(b, v).forEach(e => option(plain(e.text), !!v[e.key], "box", gc, e.retired ? [{ t: "  (an option no longer listed)", f: "F3", c: P41_MUT }] : null));
       customChoices319(v).filter(x => x.trim()).forEach(x => option((cleanLabel(b.otherLabel) || L("choice_other")) + ": " + x, true, "box", gc)); return; }
     if (t === "choice") { const opts = [...new Set((b.opts || []).map(String).filter(x => x.trim()))], cur = String(v);
@@ -93944,7 +93926,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
  restoreProjectFileHandle=async()=>null;
  manualProjectFileSave=async()=>{flushTeacherConfig320();await bridge.saveMaster();};
  writeProjectFile=async()=>{flushLocalRecovery();return true;};
- applyTheme=function(){const palette=bridge.palette();if(/^(transparent|rgba\([^)]*,\s*0(?:\.0*)?\))$/i.test(String(palette['--lk-pt-color']||'').trim()))palette['--lk-pt-color']=palette['--ink'];Object.entries(palette).forEach(([k,v])=>body.style.setProperty(k,v));body.dataset.theme=bridge.dark()?'dark':'light';body.dataset.suite=bridge.suite();hubDecorateNav(body);Object.assign(body.dataset,bridge.designFlags());const word=body.querySelector('.brand .wm');if(word)word.textContent=bridge.componentTitle();};
+ applyTheme=function(){const palette=bridge.palette();['pt','t','ebt','chip'].forEach(k=>{k='--lk-'+k+'-color';if(/^(transparent|rgba\([^)]*,\s*0(?:\.0*)?\))$/i.test(String(palette[k]||'').trim()))palette[k]=palette['--ink'];});Object.entries(palette).forEach(([k,v])=>body.style.setProperty(k,v));body.dataset.theme=bridge.dark()?'dark':'light';body.dataset.suite=bridge.suite();hubDecorateNav(body);Object.assign(body.dataset,bridge.designFlags());const word=body.querySelector('.brand .wm');if(word)word.textContent=bridge.componentTitle();};
  settingsModal=()=>bridge.settings();appsScriptModal=()=>bridge.settings();packageModal=()=>bridge.export();
  const _refresh=refreshAll;
  refreshAll=async function(quiet){
@@ -132337,7 +132319,7 @@ function fieldsOf(it){const t=tplOf(it,TK.templates),d=it.data||{};
  if(t)return (t.blocks||[]).filter(b=>d[b.id]!=null&&d[b.id]!=='').map(b=>({f:b,v:d[b.id]}));
  return Object.keys(d).map(k=>({f:{id:k,label:k,type:Array.isArray(d[k])?'steps':d[k]&&typeof d[k]==='object'&&d[k].pages?'slides':typeof d[k]==='number'?'duration':'write'},v:d[k]}));}
 const label=f=>plain(f.label||'')||({steps:'Step-by-step procedure',duration:'Time',objectives:'Objectives',technique:'Technique & form',file:'Attachments',slides:'Activity slides'})[f.type]||'';
-const forClass=f=>!/source|reflect|comment|evaluat|self-?assess/i.test(f.id+' '+(f.label||''));
+const forClass=f=>!f.planning&&!/source|reflect|comment|evaluat|self-?assess|anticipated problem/i.test(f.id+' '+(f.label||''));
 const isAid=f=>/aid|material|resource|equipment|need/i.test(f.id+' '+(f.label||''));
 function minutesOf(it){for(const {f,v} of fieldsOf(it))if(f.type==='duration'&&+v>0)return +v;let s=0;for(const {f,v} of fieldsOf(it))if(f.type==='steps'&&Array.isArray(v))v.forEach(r=>{if(r&&r.kind!=='phase'&&+r.min>0)s+=+r.min;});return s||0;}
 function deckOf(it){for(const {f,v} of fieldsOf(it))if(f.type==='slides'&&v&&Array.isArray(v.pages)&&v.pages.some(Boolean))return v;return null;}
@@ -132401,7 +132383,7 @@ function openFull(it){closeFull();const g=groupOf(it.gid),min=minutesOf(it),deck
  const page=mk('div','tkf-page');ov.append(page);
  const head=mk('header','tkf-head');const k=mk('div','tkf-kicker');const dot=mk('i','tk-dot');if(g.colour)dot.style.background=g.colour;k.append(dot,mk('span','',(kindName(it)+' · '+(g.name||'Group'))));
  head.append(k,mk('h1','tkf-title',it.title||'Our activity'));
- const chips=mk('div','tkf-chips');fieldsOf(it).forEach(({f,v})=>{if(f.type==='technique'&&v&&typeof v==='object'){(v.techs||[]).concat(v.own?[v.own]:[]).forEach(x=>chips.append(mk('span','tkf-chip',plain(x))));(v.forms||[]).forEach(x=>chips.append(mk('span','tkf-chip tkf-form',plain(x))));}});
+ const chips=mk('div','tkf-chips');fieldsOf(it).forEach(({f,v})=>{if(f.type==='technique'&&!f.planning&&v&&typeof v==='object'){(v.techs||[]).concat(v.own?[v.own]:[]).forEach(x=>chips.append(mk('span','tkf-chip',plain(x))));(v.forms||[]).forEach(x=>chips.append(mk('span','tkf-chip tkf-form',plain(x))));}});
  if(min)chips.append(mk('span','tkf-chip tkf-time',min+' min'));if(chips.children.length)head.append(chips);page.append(head);
  const grid=mk('div','tkf-grid');const main=mk('main','tkf-main'),side=mk('aside','tkf-side');grid.append(main,side);page.append(grid);
  const fields=fieldsOf(it).filter(x=>forClass(x.f));
@@ -165012,7 +164994,7 @@ if(window.courseHub)register();document.addEventListener("coursehub:ready",regis
 .lrb-o>b{display:inline;font-weight:650}.lrb-o>i{float:right;margin-left:6px;font-style:normal;font-variant-numeric:tabular-nums;color:var(--b-s)}.lrb-o>span{display:block;clear:both;margin-top:3px;color:var(--b-s)}
 .lrb p.lrb-said:not(#k#k#k#k#k#k){display:none;margin:7px 0 0;font-size:13px;line-height:18px;color:var(--b-s)}
 @container (max-width:640px){.lrb-o>span{display:none}.lrb p.lrb-said:not(#k#k#k#k#k#k){display:block}.lrb-o:not(#k#k#k#k#k#k){padding:7px 8px;text-align:center}.lrb-o>i{float:none;display:block;margin:0}}
-@container (max-width:330px){.lrb-c{grid-template-columns:repeat(2,minmax(0,1fr))}.lrb-o:nth-child(n+3):not(#k#k#k#k#k#k){border-top:1px solid var(--b-l)}.lrb-o:nth-child(odd):not(#k#k#k#k#k#k#k){border-left:0}}
+@container (max-width:330px){.lrb-c{grid-template-columns:repeat(2,minmax(0,1fr))}.lrb-o:nth-child(n+3):not(#k#k#k#k#k#k){border-top:1px solid var(--b-l)}.lrb-o:nth-child(odd):not(#k#k#k#k#k#k#k){border-left:0}.lrb-c:has(>.lrb-o:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.lrb-c>.lrb-o:nth-child(3):last-child:not(#k#k#k#k#k#k#k#k){border-top:0;border-left:1px solid var(--b-l)}}
 .lrb-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0 2px;border-top:1px solid var(--b-l);font-size:14px}.lrb-tot b{font-size:17px;font-variant-numeric:tabular-nums}.lrb-tot span{color:var(--b-s)}
 @media (pointer:coarse){.lrb-o:not(#k#k#k#k#k#k){min-height:48px}.lrb-i>input:not(#k#k#k#k#k#k#k){height:44px;min-height:44px;font-size:16px}}
 /* the window that shows it */
@@ -165080,7 +165062,7 @@ html body .lrb-g :is(th,td):not(#k#k#k#k#k#k#k):not(:first-child):not(.lrb-gp):n
 .lrb-g td>.lrb-p{padding:0 11px}html body .lrb-g td>textarea+textarea:not(#k#k#k#k#k#k#k#k){margin-top:0!important;color:var(--k-soft)}html body .lrb-g td>.lrb-p+textarea:not(#k#k#k#k#k#k#k#k){margin-top:0!important;padding-top:3px}
 html body .lrb-g td:first-child>textarea:not(#k#k#k#k#k#k#k#k){margin-left:-11px;width:calc(100% + 11px)}.lrb-gl>div{padding:0 0 0 5px}
 /* the choice in a task's settings */
-.lrb-ch{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start}.lrb-ch select{width:100%}.lrb-chl{font-size:13px;line-height:18px}.lrb-ch [hidden]{display:none!important}
+.lrb-ch{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start}.lrb-ch select{width:100%}.lrb-chl{font-size:13px;line-height:18px}.lrb-ch p.lrb-chs{margin:0;font-size:14px;line-height:20px;color:var(--k-soft)}.lrb-ch [hidden]{display:none!important}
 @media (max-width:760px){.lrb-two{grid-template-columns:minmax(0,1fr)}.lrb-see:not(#k#k#k#k){flex:1 1 100%}html body .lrb-dlg .lrb-b:not(#k#k#k#k#k#k#k#k#k){min-height:44px}html body .lrb-dlg :is(input[type=text],textarea,select):not(#k#k#k#k#k#k#k#k#k){min-height:44px;font-size:16px}}
 /* in Project Work: a shared rubric in place of categories of its own */
 .lrb-offer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0}
@@ -165176,7 +165158,7 @@ function marker(p,scores,o){o=o||{};const n=mk("div","lrb lrb-m"),tot=mk("div","
     const set=v=>{if(v==null)delete scores[x.id];else scores[x.id]=r2(Math.max(0,Math.min(x.max,v)));paint();total();if(o.onChange)o.onChange(scores);};
     inp.addEventListener("input",()=>{const t=inp.value.trim().replace(",",".");if(t===""||num(t)!=null)set(num(t));});inp.addEventListener("change",()=>{inp.value=num(scores[x.id])==null?"":scores[x.id];});
     if(L.length){const f=mk("div","lrb-c");f.setAttribute("role","radiogroup");f.setAttribute("aria-label",x.name);f.style.setProperty("--n",L.length);
-      L.forEach(l=>{const c=mk("label","lrb-o"),r=mk("input");r.type="radio";r.name=g;r.addEventListener("change",()=>{inp.value=l.p;set(l.p);});c.append(r,mk("b","",l.n),mk("i","",String(l.p)));if(l.d)c.append(mk("span","",l.d));f.append(c);cells.push({l,n:c,r});});row.append(f,said);}
+      L.forEach(l=>{const c=mk("label","lrb-o"),r=mk("input");r.type="radio";r.name=g;r.addEventListener("change",()=>{inp.value=l.p;set(l.p);});c.append(r,mk("b","",l.n),mk("i","",String(l.p)));if(l.d){c.append(mk("span","",l.d));c.title=l.d;}f.append(c);cells.push({l,n:c,r});});row.append(f,said);}
     paint();n.append(row);});
   total();n.append(tot);return n;}
 /* a task is found by its id; a question of an exam is marked on the exam's own page, not here */
@@ -165232,7 +165214,28 @@ const plain=(v,n)=>{const d=mk("div");d.innerHTML=str(v);const t=(d.textContent|
 
 /* ---------- to start from ---------- */
 const FOUR=[["Excellent",100],["Good",75],["Fair",50],["Weak",25]];
+/* v639: the forms of the methodology course (lesson plan, activity record, reflection). Four criteria and ten points for each,
+   always the same four; "Full marks" says when. The last entry of a criterion names the questions of the form it looks at. */
+const THREE=[["Full marks",100],["Partly",50],["Not yet",0]];
 const START={
+ plan:["Lesson plan",[
+  ["Understanding","The aim, the shape of the lesson and its stages",["The aim says what learners will be able to do. Shape and stages serve it, and the plan says why.","There is an aim, but some stages do not serve it, or the reasons are general.","A list of exercises. One cannot see what learners will be able to do."],3,["aims","shape","stages"]],
+  ["Evidence","The standard, the \u201ccan do\u201d sentence, and how you check what was learned",["The standard is correct and fits the aim. The check shows who has reached it while there is still time to react.","The standard has little to do with the aim, or the check shows only that learners were busy.","The standard is missing or wrong, or nothing shows what was learned."],3,["standard","check","assessment"]],
+  ["Fit for a real class","Level, minutes, materials, help and likely problems",["It would work with this class in the time given. Everybody can take part, and likely problems have an answer.","It would work with changes: the minutes are too tight, or the help is not meant for this class.","It could be for any class, or it would not fit into the lesson."],3,["level","duration","materials","help","problems"]],
+  ["Openness","Sources and use of AI. \u201cNone\u201d is a full answer",["Sources and any use of AI are named, with what was changed and checked.","They are named, but not what was changed or checked.","Sources or the use of AI are not named."],1,["materials","ai"]]],
+  {levels:THREE,note:"A simple lesson can get full marks."}],
+ activity:["Activity record",[
+  ["Understanding","The objectives and the technique",["One clear aim that one could see or hear. The technique fits it, and the record says why.","There is an aim, but the technique could serve any other aim as well.","It says what to do, but not what for."],3,["objectives","technique"]],
+  ["Evidence","First own words, and how you check what was learned",["It names when learners first use their own words, how one sees what they have learned, and what happens if half of them are wrong.","There is a check, but it shows only that learners were busy, or it comes too late to react.","Nothing shows what was learned."],3,["check"]],
+  ["Fit for a real class","Class, minutes, materials, steps, help and likely problems",["Another teacher could use it tomorrow with this class: steps, instructions, materials and minutes are clear, and everybody can take part.","It would work after a few questions: a step, a material or the help is missing.","One could not use it from this record, or it does not suit the class."],3,["learners","time","aids","procedure","help","problems","files"]],
+  ["Openness","Sources and use of AI. \u201cNone\u201d is a full answer",["Sources and any use of AI are named, with what was changed and checked.","They are named, but not what was changed or checked.","Sources or the use of AI are not named."],1,["sources","ai"]]],
+  {levels:THREE,note:"A simple activity can get full marks."}],
+ reflect:["Reflection",[
+  ["Understanding","Why it happened, with ideas from the course",["It explains why something worked or did not. Ideas from the course are used correctly.","There are reasons, but they are general, or an idea is only named.","It tells what happened, without asking why."],3,["well","learned"]],
+  ["Evidence","What was seen, and what the learners can do now",["What was seen is kept apart from what is assumed. What learners said, wrote or did supports every conclusion.","Something was seen, but some conclusions stand there like facts.","Only impressions, such as \u201cthey liked it\u201d."],3,["saw","evidence"]],
+  ["Fit for a real class","The next step",["One exact step that would work with this class, and how to notice that it worked.","There is a next step, but it is too big or too vague to try out.","No next step, or only \u201cbe better prepared\u201d."],3,["change"]],
+  ["Openness","What was difficult, and any help, also from AI. Say it in any part",["It says what was difficult, and names any help.","It shows only the good side, or it is not clear who or what helped.","Help was used, but it is not named."],1,[]]],
+  {levels:THREE,note:"Your opinions and the numbers you give yourself are not marked. A lesson that went wrong can get full marks."}],
  essay:["Literary essay",[
   ["Argument","A claim about the text that can be disputed",["A clear, original claim is carried through the whole essay.","A clear claim; most paragraphs serve it.","There is a claim, but it is general or gets lost.","The essay retells or describes; no claim can be found."]],
   ["Use of evidence","Quotations and references to the text",["Well-chosen quotations, each explained closely.","Relevant quotations; most are explained.","Few quotations, or they are left to speak for themselves.","Hardly any reference to the text."]],
@@ -165253,10 +165256,17 @@ const START={
   ["Materials","Clear, useful, carefully made",["Clear, attractive and useful to others.","Clear and useful.","Usable with some help.","Unfinished or unclear."]],
   ["Language","Range, accuracy and clarity",["Precise and varied.","Small slips that never disturb.","Mistakes disturb at times.","Often hard to understand."]],
   ["Working together","Shared work, planning, roles",["Everyone contributed; the plan was kept.","Most of the work was shared.","A few did most of the work.","No sign of shared work."]]]]};
-function fresh(kind){const L=FOUR.map(([n,s])=>({id:uid("l"),n,s})),r={id:uid("r"),name:"",note:"",levels:L,rows:[],at:Date.now()};
+const READY=["plan","activity","reflect","essay","talk","short","group"];
+/* a ready-made one counts as there already while it keeps its name; only then is it used again instead of made anew */
+const made=k=>all().find(r=>r&&r.from===k&&str(r.name)===START[k][0]),sketch=new Map(),look=id=>{if(!/^new:/.test(id||""))return R.byId(id);const k=id.slice(4);if(!START[k])return null;if(!sketch.has(k))sketch.set(k,fresh(k));return sketch.get(k);};
+function make(id){if(!/^new:/.test(id||""))return id;const k=id.slice(4),h=made(k);if(h)return h.id;const r=fresh(k);all().push(r);keep();return r.id;}
+/* the choices for a list: the rubrics of this course, then the ready-made ones that are not among them */
+function fillList(s,first){s.replaceChildren();const add=(h,v,t)=>{const p=mk("option","",t);p.value=v;h.append(p);},part=(t,l)=>{if(!l.length)return;const g=mk("optgroup");g.label=t;l.forEach(([v,x])=>add(g,v,x));s.append(g);};
+  add(s,"",first);part("In this course",R.list().map(r=>[r.id,R.plan(r).name]));part("Ready-made",READY.filter(k=>!made(k)).map(k=>["new:"+k,START[k][0]]));}
+function fresh(kind){const L=(((START[kind]||[])[2]||{}).levels||FOUR).map(([n,s])=>({id:uid("l"),n,s})),r={id:uid("r"),name:"",note:"",levels:L,rows:[],at:Date.now()};
   if(kind==="points"){r.levels=[];r.rows=[{id:uid("c"),name:"",hint:"",max:5,d:{}}];return r;}
   const t=START[kind];if(!t){r.rows=[{id:uid("c"),name:"",hint:"",max:4,d:{}}];return r;}
-  r.name=t[0];r.rows=t[1].map(([name,hint,d])=>({id:uid("c"),name,hint,max:4,d:Object.fromEntries(L.map((l,i)=>[l.id,d[i]]))}));return r;}
+  r.name=t[0];r.from=kind;r.note=(t[2]||{}).note||"";r.rows=t[1].map(([name,hint,d,max,at])=>{const x={id:uid("c"),name,hint,max:max||4,d:Object.fromEntries(L.map((l,i)=>[l.id,d[i]]))};if(at&&at.length)x.at=at.slice();return x;});return r;}
 /* a table copied from Word, Excel or a web page: the first row holds the levels, the first column the criteria */
 function fromTable(html,text){let g=[];if(html){const d=new DOMParser().parseFromString(html,"text/html"),t=d.querySelector("table");
     if(t)g=[...t.rows].map(r=>[...r.cells].flatMap(c=>{c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));const ps=[...c.querySelectorAll("p,li,div")].filter(p=>!p.querySelector("p,li,div"));const v=(ps.length?ps.map(p=>p.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join("\n"):c.textContent.replace(/[ \t\u00a0]+/g," ")).trim();return [v].concat(Array(Math.max(0,Math.min(12,c.colSpan||1)-1)).fill(""));}));}
@@ -165307,15 +165317,15 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
   const view=(hd,n)=>{top0.replaceChildren(...hd);bd.replaceChildren(...n);bd.scrollTop=0;c.classList.toggle("is-ed",!!cur);};
 
   /* all of them */
-  function home(focus){if(cur)flush();cur=null;const P=places(),out=[],h=mk("h2","","Rubrics");h.tabIndex=-1;out.push(mk("p","lrb-lead","Write a rubric once and use it for essays, journal entries, exam answers and projects. Students see it before they begin, unless you choose otherwise."));
+  function home(focus){if(cur)flush();cur=null;const P=places(),out=[],h=mk("h2","","Rubrics");h.tabIndex=-1;out.push(mk("p","lrb-lead","Write a rubric once and use it for assignments, essays, journal entries, exam answers and projects. Students see it before they begin, unless you choose otherwise."));
     if(!all().length)out.push(lsUi.empty("app:hub:uiWorksheet","No rubrics yet.","Start with one of these and change it to your needs."));
     else{const ul=mk("ul","lrb-all");all().forEach(r=>{const p=R.plan(r),n=P.filter(x=>x.get()===r.id).length,li=mk("li"),t=mk("div","lrb-w"),b=btn(p.name,()=>edit(r,"name"),"lrb-open");b.dataset.id=r.id;t.append(b,mk("small","",R.size(p)+" \u00b7 "+(n?"used in "+plural(n,"place"):"not used yet")));
         const A=(l,f)=>{const x=btn(l,f,"lrb-q");x.setAttribute("aria-label",l+" \u201c"+p.name+"\u201d");return x;};
-        li.append(t,A("Make a copy",()=>{const k=copy(r);k.id=uid("r");k.name=p.name+" (copy)";all().splice(all().indexOf(r)+1,0,k);keep();edit(k,"name");tell("A copy, used nowhere yet.");}),
+        li.append(t,A("Make a copy",()=>{const k=copy(r);k.id=uid("r");delete k.from;k.name=p.name+" (copy)";all().splice(all().indexOf(r)+1,0,k);keep();edit(k,"name");tell("A copy, used nowhere yet.");}),
           A("Delete",()=>{const at=all().indexOf(r),was=usedBy(r.id).map(x=>[x.key,x.see()]);if(was.length&&!confirm("\u201c"+p.name+"\u201d is used in "+plural(was.length,"place")+". Delete it there as well? Marks already given stay."))return;
             places().filter(x=>x.get()===r.id).forEach(x=>x.set(""));all().splice(at,1);keep();home();tell("Deleted \u201c"+p.name+"\u201d.",()=>{all().splice(at,0,r);const Q=places();was.forEach(([k,s])=>{const x=Q.find(y=>y.key===k);if(x)x.set(r.id,s);});keep();home();});}));ul.append(li);});out.push(ul);}
     const nw=mk("div","lrb-new");nw.append(mk("h3","","New rubric"));const rw=mk("div","lrb-row");
-    [["essay","Literary essay"],["talk","Presentation"],["short","Short answer"],["group","Group project"],["blank","Empty, with levels"],["points","Empty, points only"]].forEach(([k,l])=>rw.append(btn(l,()=>{const r=fresh(k);all().push(r);keep();edit(r,"name");tell(START[k]?"Change the words as you like.":"");},"lrb-start")));
+    [["plan","Lesson plan"],["activity","Activity record"],["reflect","Reflection"],["essay","Literary essay"],["talk","Presentation"],["short","Short answer"],["group","Group project"],["blank","Empty, with levels"],["points","Empty, points only"]].forEach(([k,l])=>rw.append(btn(l,()=>{const r=fresh(k);all().push(r);keep();edit(r,"name");tell(START[k]?"Change the words as you like.":"");},"lrb-start")));
     rw.append(btn("Paste a table from Word or Excel",()=>{const r=fresh("blank");all().push(r);keep();edit(r);pasteBox();},"lrb-start"));nw.append(rw);out.push(nw);view([h],out);const f=focus?bd.querySelector('[data-id="'+focus+'"]'):h;(f||h).focus({preventScroll:!focus});}
 
   /* one of them */
@@ -165353,7 +165363,7 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
     if(mine.length){const ul=mk("ul","lrb-all");mine.forEach(p=>{const li=mk("li"),w=mk("div","lrb-w"),l=mk("label","lrb-see"),s=mk("select");w.append(mk("span","lrb-n",p.label),mk("small","",p.group));SEE[p.kind].forEach(([v,t])=>{const o=mk("option","",t);o.value=v;o.selected=p.see()===v;s.append(o);});s.onchange=()=>{p.set(r.id,s.value);keep();tell("Saved.");};s.setAttribute("aria-label","Students see it for "+p.label);l.append(mk("span","","Students see it"),s);
         const x=btn("Remove",()=>{const see=p.see();p.set("");keep();uses(host,"add");tell("No longer used for \u201c"+p.label+"\u201d.",()=>{p.set(r.id,see);keep();uses(host,"add");});},"lrb-q");x.setAttribute("aria-label","Stop using it for "+p.label);li.append(w,l,x);ul.append(li);});host.append(ul);}
     if(rest.length){const s=mk("select","lrb-add"),o0=mk("option","","Use it for\u2026");o0.value="";s.append(o0);s.dataset.f="add";s.setAttribute("aria-label","Use this rubric for");
-      ["Lecture tasks","Journal entries","Exam questions","Project Work"].forEach(g=>{const l=rest.filter(p=>p.group===g);if(!l.length)return;const og=mk("optgroup");og.label=g;l.forEach(p=>{const q=R.byId(p.get()),o=mk("option","",p.label+(q?" (now: "+R.plan(q).name+")":p.own&&p.own()?" (now: categories of its own)":""));o.value=p.key;og.append(o);});s.append(og);});
+      ["Assignments","Lecture tasks","Journal entries","Exam questions","Project Work"].forEach(g=>{const l=rest.filter(p=>p.group===g);if(!l.length)return;const og=mk("optgroup");og.label=g;l.forEach(p=>{const q=R.byId(p.get()),o=mk("option","",p.label+(q?" (now: "+R.plan(q).name+")":p.own&&p.own()?" (now: categories of its own)":""));o.value=p.key;og.append(o);});s.append(og);});
       s.onchange=()=>{const p=P.find(x=>x.key===s.value);if(!p)return;const was=p.get(),see=p.see(),own=p.own&&p.own();if(own&&!confirm("\u201c"+p.label+"\u201d has categories of its own. Use this rubric instead? Marks already given stay."))return s.value="";p.set(r.id,"");keep();uses(host,"add");tell("Used for \u201c"+p.label+"\u201d.",own?null:()=>{p.set(was,see);keep();uses(host,"add");});};host.append(s);}
     else if(!mine.length)host.append(mk("p","lrb-lead","There is no writing task, journal entry or project yet."));
     host.append(mk("p","lrb-ft","Students get it with the next student file or online update. The questions of a protected exam have to be put online again."));
@@ -165364,12 +165374,17 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
   W={box:w,off};document.body.append(w);const r=R.byId(id);if(o.make){const n=fresh("essay");n.name=o.make===true?"":o.make;all().push(n);keep();if(o.use)o.use(n.id);edit(n,"name");}else if(r)edit(r);else home();}
 
 /* ---------- the choice in a task's settings and in a journal entry's ---------- */
-/* o: the task or the entry; live: choices count at once (a task), otherwise with apply() (the entry's window has a Save) */
-function choice(o,kind,live){const n=mk("div","lrb-ch"),s=mk("select","f-input"),v=mk("select","f-input"),b=btn("",()=>{if(s.value)open(s.value,{done:fill});else open("",{make:true,use:id=>{want.id=id;write();},done:fill});},"lrb-q btn btn-sm"),want={id:o.rubric||"",see:o.rubricSee||""};
-  const write=f=>{if(!live&&!f)return;if(want.id)o.rubric=want.id;else delete o.rubric;if(want.id&&want.see)o.rubricSee=want.see;else delete o.rubricSee;if(live){keep();try{renderCanvas();}catch(e){quiet(e,5);}}};
-  const fill=()=>{if(want.id&&!R.byId(want.id))want.id="";s.replaceChildren();[["","No rubric"]].concat(R.list().map(r=>[r.id,R.plan(r).name])).forEach(([k,t])=>{const p=mk("option","",t);p.value=k;s.append(p);});s.value=want.id;v.replaceChildren();SEE[kind].forEach(([k,t])=>{const p=mk("option","",t);p.value=k;v.append(p);});v.value=want.see;v.hidden=!want.id;v.previousSibling&&(v.previousSibling.hidden=!want.id);b.textContent=want.id?"Change the rubric":"New rubric";};
-  s.setAttribute("aria-label","Rubric");v.setAttribute("aria-label","Students see the rubric");s.onchange=()=>{want.id=s.value;write();fill();};v.onchange=()=>{want.see=v.value;write();};
-  n.append(s,mk("span","lrb-chl","Students see it"),v,b);fill();return {node:n,apply:()=>write(true)};}
+/* o: the task or the entry; live: choices count at once (a task), otherwise with apply() (the entry's window has a Save).
+   A ready-made rubric joins the rubrics of the course only when it is really used or changed. after(r): what is chosen now */
+function choice(o,kind,live,after){const want={id:o.rubric||"",see:o.rubricSee||""},n=mk("div","lrb-ch"),s=mk("select","f-input"),v=mk("select","f-input"),sum=mk("p","lrb-chs"),row=mk("div","lrb-row");let hint="";
+  const b=btn("",()=>{if(want.id){want.id=make(want.id);if(hint)hint=want.id;write();fill();open(want.id,{done:fill});}else open("",{make:true,use:id=>{want.id=id;write();},done:fill});},"lrb-q btn btn-sm"),eye=btn("See it as students do",()=>{const p=R.plan(look(want.id));if(p&&p.rows.length)R.show(p,"How this is marked",eye);},"lrb-q btn btn-sm");
+  const write=f=>{if(!live&&!f)return;want.id=make(want.id);if(want.id)o.rubric=want.id;else delete o.rubric;if(want.id&&want.see)o.rubricSee=want.see;else delete o.rubricSee;if(live){keep();try{renderCanvas();}catch(e){quiet(e,5);}}};
+  const fill=()=>{if(want.id&&!look(want.id))want.id="";fillList(s,"No rubric");s.value=want.id;v.replaceChildren();SEE[kind].forEach(([k,t])=>{const p=mk("option","",t);p.value=k;v.append(p);});v.value=want.see;v.hidden=!want.id;v.previousSibling&&(v.previousSibling.hidden=!want.id);b.textContent=want.id?"Change the rubric":"New rubric";
+    const q=look(want.id),p=R.plan(q);eye.hidden=sum.hidden=!p||!p.rows.length;sum.textContent=p?p.rows.map(x=>x.name+" "+x.max).join(", ")+". Together "+plural(R.full(p),"point")+".":"";if(after)after(q);};
+  s.setAttribute("aria-label","Rubric");v.setAttribute("aria-label","Students see the rubric");s.onchange=()=>{want.id=s.value;hint="";write();fill();};v.onchange=()=>{want.see=v.value;write();};
+  row.append(eye,b);n.append(s,sum,mk("span","lrb-chl","Students see it"),v,row);fill();
+  /* suggest: the ready-made one that suits; it gives way when something else is suggested, never to what the teacher chose */
+  return {node:n,apply:()=>write(true),suggest:k=>{if(want.id&&want.id!==hint)return;const h=START[k]?made(k):null;want.id=hint=h?h.id:START[k]?"new:"+k:"";fill();}};}
 if(typeof window.addSpoilerRow==="function"){const old=window.addSpoilerRow;window.addSpoilerRow=function(body,b){const r=old.apply(this,arguments);try{if(!b||!OPEN.includes(b.type)&&!b.rubric||body.__rubOpt)return r;body.__rubOpt=1;const u=arr(state.units).find(u=>arr(u.pages).some(p=>arr(p.blocks).includes(b)));if(u&&u.journal)return r;
       const host=body.__opts||body.querySelector(".blk-opts-body")||body,sec=mk("div","blk-opt-sec");sec.append(mk("div","blk-opt-lbl","Rubric"),choice(b,u&&u.exam?"exam":"task",true).node,mk("div","dd-hint","You mark the answer on its criteria. The same rubric can be used for many tasks."));host.append(sec);}catch(e){quiet(e,6);}return r;};}
 
@@ -165381,9 +165396,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function adopt(rows,name){const r=fresh("points");r.name=name||"";r.rows=arr(rows).map(x=>({id:x.id||uid("c"),name:str(x.name),hint:str(x.hint),max:Number(x.max)||5,d:{}}));all().push(r);keep();return r.id;}
 /* the line in Project Work that puts a shared rubric in place of categories of its own; key: which place */
 function offer(key,own,name,done){const p=()=>places().find(x=>x.key===key);if(!p())return null;const n=mk("div","lrb-offer");
-  if(R.list().length){const s=mk("select");s.setAttribute("aria-label","Use a shared rubric");[["","Use a shared rubric\u2026"]].concat(R.list().map(r=>[r.id,R.plan(r).name])).forEach(([k,t])=>{const o=mk("option","",t);o.value=k;s.append(o);});s.onchange=()=>{if(!s.value)return;p().set(s.value);keep();done();};n.append(s);}
+  {const s=mk("select");s.setAttribute("aria-label","Use a shared rubric");fillList(s,"Use a shared rubric\u2026");s.onchange=()=>{if(!s.value)return;p().set(make(s.value));keep();done();};n.append(s);}
   const named=arr(own).filter(x=>str(x.name));const b=btn(named.length?"Save as a shared rubric":"Write a shared rubric",()=>{if(named.length){const id=adopt(own,name);p().set(id);open(id,{done});}else open("",{make:name||true,use:id=>p().set(id),done});},"lrb-lk");n.append(b);return n;}
-Object.assign(R,{offer,adopt,open,choice,places,usedBy,follow,_fromTable:fromTable,_fresh:fresh});
+Object.assign(R,{ready:k=>START[k]?R.plan(look("new:"+k)):null,offer,adopt,open,choice,places,usedBy,follow,_fromTable:fromTable,_fresh:fresh});
 /*LS298_AUTHOR_END*/
 })();
 </script>
@@ -165976,6 +165991,88 @@ if(H())start();document.addEventListener("coursehub:ready",start);
 })();
 </script>
 <!-- /v604 -->
+<!-- v638 --><script id="lsTeachFormsV638">
+/* v638: the questions of the built-in activity record, lesson plan, reflection form and the other forms of Project Work.
+   solo(): the same questions put to one student instead of a group. */
+(function(){
+"use strict";
+const TECH=["Jigsaw reading", "Information gap", "Think–pair–share", "Role play", "Debate", "Gallery walk", "Running dictation", "Hot seat", "Reader's theatre", "Dictogloss", "Literature circles", "Fishbowl", "Four corners", "Stations", "Guided discussion", "Prediction task", "Sequencing", "Matching", "Quiz / game", "Creative rewriting"],WHO=["Individual", "Pairs", "Small groups", "Whole class"];
+function all() {   /* v637: the activity record, the lesson plan and the reflection form follow the topics of the methodology course. planning: kept off the screen when a record is presented to the class */
+  return {
+    activity: [
+      { id: "learners", label: "Who it is for", type: "text", planning: true, hint: "Grade, level, class size and what they already know, e.g. “grade 8, A2, 22 students, have read the first page”. No names." },
+      { id: "time", label: "Time", type: "duration", hint: "How long the activity takes in class. About 20 minutes is ideal; 30 is the limit.", presets: [5, 10, 15, 20, 25, 30], ideal: 20, max: 30 },
+      { id: "objectives", label: "Objectives", type: "objectives", stem: "Students will be able to", max: 4, hint: "One main aim first, then one or two small ones (<i>cieľ, čiastkové ciele</i>). Could you film it? “Do exercises 1 to 4” is an activity; “tell a partner three things about the story” is an aim. The Bloom tag helps you to sort. A lower level is not a worse one." },
+      { id: "technique", label: "Technique & form", type: "technique", hint: "Pick the technique(s) the activity rests on and how the class is organised. Then say in one sentence why it fits this class and this text.", ownPh: "Your own technique, or why this one fits this class…", options: TECH.slice(), forms: WHO.slice(), own: true },
+      { id: "aids", label: "Teaching aids", type: "rich", hint: "List everything the teacher needs to run the activity (e.g. worksheets, slides, cards, board, projector). Paste links to any files." },
+      { id: "procedure", label: "Step-by-step procedure and instructions", type: "steps", timed: true, hint: "Write clear, numbered steps: what the teacher does and what the students do. For every instruction (<i>pokyn</i>): get quiet, show it, say it short, check, go. Write at least one instruction word for word, and count the time for moving and handing out paper." },
+      { id: "check", label: "First own words and check", type: "rich", planning: true, hint: "<ul><li>When do most students first say or write something that nobody else could say for them? Name the step or the minute.</li><li>How will you see what they have learned while there is still time to react (<i>formatívne hodnotenie</i>)?</li><li>What will you do if half of them are wrong?</li></ul>" },
+      { id: "help", label: "Same aim, different help", type: "table", planning: true, start: 2, cols: ["What could stop somebody", "The help, with the same aim"], hint: "Describe the need, not the person, and no diagnosis: “reads slowly”, “is afraid to speak in front of the class”. Add a row for early finishers. (<i>diferenciácia, podporné opatrenia</i>)" },
+      { id: "problems", label: "What could go wrong", type: "table", planning: true, start: 2, cols: ["Problem", "What we will do"], hint: "Problems come in through four doors: meaning, form, pronunciation, organisation. One line for each that you expect. (<i>predpokladané problémy a riešenia</i>)" },
+      { id: "files", label: "Attachments", type: "file", hint: "Worksheets, cards, slides, photos of your materials — upload them here or add a link.", max: 10, links: true },
+      { id: "sources", label: "Sources", type: "rich", hint: "<ul><li>If you adapted the activity from somewhere, give the original source (book, article, website).</li><li>Say what you <b>selected</b>, <b>adapted</b>, <b>rejected</b> and <b>added</b>, and why.</li><li>If it rests on a common technique (jigsaw reading, information gap, think–pair–share), name it.</li></ul>" },
+      { id: "ai", label: "Use of AI", type: "table", planning: true, start: 1, cols: ["Tool, and what for", "What we changed", "What we checked"], hint: "Write “none” if you used none. Never enter names, health or family details of students, and do not upload pages from a coursebook. Check facts, level and minutes yourself. (<i>priznanie použitia AI</i>)" },
+      { id: "reflection", label: "Comments / reflection", type: "rich", hint: "<ul><li>Why you chose this portion of the text (what made it interesting, useful, or adaptable).</li><li>Why you think the activity will work well with these students.</li><li>After you have tried it: what was different between the plan on paper and the real minutes?</li></ul>" }
+    ],
+    plan: [
+      { id: "level", label: "The class and one learner", type: "rich", planning: true, hint: "Grade, level and class size. Then one learner in two sentences, without a name: what is difficult, and what helps." },
+      { id: "standard", label: "Standard and “can do” sentence", type: "rich", planning: true, hint: "Which line of the state programme does the lesson serve (<i>výkonový štandard</i>, with the page)? Which “Can …” sentence of the CEFR fits? Look both up yourself." },
+      { id: "duration", label: "Duration", type: "duration", hint: "Total lesson length.", presets: [30, 45, 60, 90], ideal: 45, max: 90 },
+      { id: "aims", label: "Aims", type: "objectives", stem: "By the end of the lesson, learners will be able to", max: 4, hint: "One main aim, then two or three small ones (<i>cieľ hodiny, čiastkové ciele</i>). Could you film it? “To practise the past simple” is not yet an aim: practise it for what?" },
+      { id: "shape", label: "Shape of the lesson", type: "technique", planning: true, hint: "How is the lesson built (<i>model hodiny</i>), and why does this shape fit the aim and the class? There are several good ones.", head: "Shape", ownLabel: "Why:", ownPh: "Why this shape fits, or another one…", options: ["PPP: present, practise, produce", "Task-based: try first, then look at the language", "CAP: context, analysis, practice", "Test–teach–test", "ESA: engage, study, activate", "EUR: evokácia, uvedomenie, reflexia", "Before, while and after a text"], forms: [], own: true },
+      { id: "materials", label: "Materials", type: "rich", hint: "Texts, handouts, media, board plan. Paste links to any files. If you use a page from a coursebook: what do you select, adapt, reject and add, and why?" },
+      { id: "stages", label: "Stages", type: "steps", timed: true, hint: "One stage per numbered step: its name, minutes, what the teacher and learners do, and who talks to whom (T–Ss, pairs, groups). Add its small aim: what does it give to the next stage? Plan about 40 of 45 minutes, and write one instruction word for word." },
+      { id: "check", label: "First own words and check", type: "rich", planning: true, hint: "<ul><li>When do most students first say or write something that nobody else could say for them? Name the step or the minute.</li><li>How will you see what they have learned while there is still time to react (<i>formatívne hodnotenie</i>)?</li><li>What will you do if half of them are wrong?</li></ul>" },
+      { id: "help", label: "Same aim, different help", type: "table", planning: true, start: 2, cols: ["What could stop somebody", "The help, with the same aim"], hint: "Describe the need, not the person, and no diagnosis: “reads slowly”, “is afraid to speak in front of the class”. Add a row for early finishers. (<i>diferenciácia, podporné opatrenia</i>)" },
+      { id: "problems", label: "Anticipated problems and solutions", type: "table", planning: true, start: 2, cols: ["Problem", "What I will do"], hint: "Problems come in through four doors: meaning, form, pronunciation, organisation. One line for each that you expect. (<i>predpokladané problémy a riešenia</i>)" },
+      { id: "assessment", label: "Assessment and follow-up", type: "rich", hint: "How you will know that the aim was met, e.g. a slip of paper at the end (<i>výstupný lístok</i>). Which words or forms will come back, and when? Homework, if it helps." },
+      { id: "ai", label: "Use of AI", type: "table", planning: true, start: 1, cols: ["Tool, and what for", "What I changed", "What I checked"], hint: "Write “none” if you used none. Never enter names, health or family details of students, and do not upload pages from a coursebook. Check facts, level and minutes yourself. (<i>priznanie použitia AI</i>)" },
+      { id: "final", label: "Before I hand it in", type: "checklist", planning: true, allowOther: false, hint: "Seven questions for every plan, also for plans by a machine or a coursebook.", items: ["Aim: the aim, the activities and the check fit together", "Level: the language is right for these learners, also in my instructions", "Facts: everything is true", "World: our learners and their lives appear, too", "Clock: the minutes add up, with time for moving and paper", "Standard: the reference is correct", "Everybody: every learner can take part"] }
+    ],
+    feedback: [
+      { id: "clarity", label: "Clarity of instructions", type: "scale", min: 1, max: 5, lo: "lost", hi: "crystal clear" },
+      { id: "engagement", label: "Engagement", type: "scale", min: 1, max: 5, lo: "flat", hi: "everyone in" },
+      { id: "timing", label: "Timing and pace", type: "scale", min: 1, max: 5, lo: "off", hi: "just right" },
+      { id: "worked", label: "What worked", type: "rich", hint: "One concrete thing the group did well — name the moment." },
+      { id: "suggestion", label: "One suggestion", type: "rich", hint: "What would make the activity stronger next time?" },
+      { id: "reuse", label: "Would you use this activity in your own class?", type: "choice", opts: ["Yes, as it is", "Yes, with changes", "Probably not"] }
+    ],
+    skills: [
+      { id: "grew", label: "Which skills did this project actually build?", type: "grid", hint: "Rate how much each one grew for you, and add a word on where it showed.", items: ["Planning a lesson", "Explaining instructions clearly", "Working in a team", "Speaking in front of the class", "Finding and crediting sources", "Adapting to what the class needed"], max: 5, lo: "not really", hi: "a great deal", colour: "up", notes: true, notePh: "Where did it show? (optional)" },
+      { id: "strong", label: "What am I good at now that I was not before?", type: "write", hint: "One or two sentences, with the moment that proves it." },
+      { id: "weak", label: "What still needs work?", type: "write", hint: "Name the skill, not a feeling — and say what would help." },
+      { id: "evidence", label: "Evidence", type: "file", hint: "Anything that shows the skill: a photo of your materials, a recording, a draft you rewrote.", max: 6, links: true },
+      { id: "next", label: "One thing I will do differently in my teaching practice", type: "write" }
+    ],
+    report: [
+      { id: "with", label: "Who did you work with most on this stretch of the project?", type: "short", hint: "Names, or “everyone equally”." },
+      { id: "share", label: "How fairly was the work shared?", type: "likert", min: 1, max: 5, lo: "one person did it all", hi: "everyone pulled their weight", colour: "up" },
+      { id: "mates", label: "Working with each teammate", type: "peers", hint: "Rate the experience, not the person. A note helps me understand a low or a high rating.", max: 5, lo: "not so good", hi: "good", colour: "up", notes: true, notePh: "Why? (optional)" },
+      { id: "mood", label: "How did the group work feel?", type: "choice", opts: ["Easy and friendly", "Fine, with some friction", "Tense", "We barely worked together"] },
+      { id: "issues", label: "Did any of these happen?", type: "checklist", items: ["Someone missed a meeting or deadline", "Decisions were made without me", "One person did most of the work", "We disagreed about the content", "Technical problems (files, saving, devices)", "Nothing worth reporting"] },
+      { id: "what", label: "Tell me what happened", type: "write", hint: "Facts first, then how you felt about it. This stays between you and me." },
+      { id: "help", label: "What would help next time?", type: "write", hint: "A rule, a role, a tool, a conversation…" },
+      { id: "stepin", label: "Do you want me to step in?", type: "choice", opts: ["No, just letting you know", "Maybe — ask me in class", "Yes, please talk to the group"] }
+    ],
+    reflect: [
+      { id: "prepared", label: "How well prepared was I?", type: "likert", min: 1, max: 5, lo: "not at all", hi: "fully" },
+      { id: "share", label: "How much did I contribute to the group's work?", type: "likert", min: 1, max: 5, lo: "very little", hi: "a great deal", colour: "up" },
+      { id: "mates", label: "Working with each teammate", type: "peers", hint: "One rating per person, and a word on why if you like. Only the teacher sees this.", max: 5, lo: "not so good", hi: "good", colour: "up", notes: true, notePh: "Why? (optional)" },
+      { id: "saw", label: "What I saw, and what I only assume", type: "table", start: 2, cols: ["I saw or heard (a camera would show it)", "Perhaps it means …"], hint: "“Six people spoke” is seen. “They were bored” is a conclusion. Both are allowed, each in its own column." },
+      { id: "evidence", label: "What the students can do now", type: "write", hint: "What did they say, write or do that shows learning? “They were busy” or “they liked it” does not show it yet. If nothing showed it, say so." },
+      { id: "well", label: "What went well for me", type: "write", hint: "Name one moment you are proud of — planning, presenting, or helping a groupmate." },
+      { id: "change", label: "What I would do differently next time", type: "write", hint: "Choose one step. How will you notice that it worked?" },
+      { id: "learned", label: "What this project taught me about teaching", type: "write", hint: "“I used to think … Now I think … because …” Or: “I still think …, and now I know why.” What was the moment?" },
+      { id: "ican", label: "I can …", type: "grid", hint: "Nobody marks this. It is a map for you, and a lower number than last time is allowed. Adapted from EPOSTL, the portfolio for future language teachers (Newby and others, 2007).", items: ["write one exact aim for a lesson", "plan how much time an activity needs", "give a short instruction and show it", "create a friendly climate in which people want to speak", "see what a learner does well and what comes next", "accept feedback and use it"], max: 5, lo: "not yet", hi: "yes, with proof", colour: "up", notes: true, notePh: "My proof (optional)" }
+    ]
+  };
+}
+const ONE=[[" or add a link",""],["What we will do","What I will do"],["What we changed","What I changed"],["What we checked","What I checked"],["planning, presenting, or helping a groupmate","planning, teaching, or helping somebody"],["What this project taught me about teaching","What this taught me about teaching"]];
+const one=t=>ONE.reduce((a,[x,y])=>a.replace(x,y),t);
+function solo(list){return JSON.parse(JSON.stringify(list||[])).map(b=>{["label","hint"].forEach(k=>{if(typeof b[k]==="string")b[k]=one(b[k]);});if(Array.isArray(b.cols))b.cols=b.cols.map(c=>typeof c==="string"?one(c):c);return b;});}
+window.lsTeachForms={version:638,all,solo,names:{activity:"Activity record",plan:"Lesson plan",reflect:"Reflection form"}};
+})();
+</script>
 <!-- v605 --><style id="lsAssignV605Css">
 /* v605 — assignments. The page of rows is the one of This week; here are the task, the page to write on and the feedback */
 .asg{max-width:940px}.asg.is-desk{max-width:1320px}
@@ -166154,6 +166251,208 @@ html body .rr-paste.f-input:not(#k#k#k#k){height:auto;min-height:220px;max-heigh
 @media (prefers-reduced-motion:reduce){.rr-side,.rr-m,.rr-strip *{transition:none!important;animation:none!important}}
 @media print{.rr-add,.rr-strip,.rr-acts,.rr-open,.rr-more,.rr-dot{display:none!important}}
 </style>
+<style id="lsAssignV638Css">
+/* v638 — the assignments have a look of their own: the sheet. Every piece of work is a small sheet of paper that fills in as the
+   student works and gets another sheet under it with every version; a path of four steps says where it is. What the picture says
+   is always written beside it as well, and no state is told by colour alone. */
+.ash{--as-r:16px;--as-hair:color-mix(in srgb,var(--k-ink) 13%,var(--k-card));--as-tint:color-mix(in srgb,var(--k-ac) 6%,var(--k-card));--as-f:var(--hub-display,var(--u546-display,Georgia,serif))}
+.asg.ash{max-width:1080px}.asg.ash.is-desk{max-width:1320px}
+/* the small sheet */
+svg.as-sheet{flex:none;display:block;width:58px;height:74px;overflow:visible;filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--k-ink) 16%,transparent))}
+.as-sheet .p{fill:var(--k-card);stroke:color-mix(in srgb,var(--k-ink) 34%,var(--k-card));stroke-width:1.1;stroke-linejoin:round}.as-sheet .u{fill:color-mix(in srgb,var(--k-ac) 12%,var(--k-card))}
+.as-sheet .f{fill:color-mix(in srgb,var(--tw-ac) 24%,var(--k-card));stroke:color-mix(in srgb,var(--k-ink) 34%,var(--k-card));stroke-width:1.1;stroke-linejoin:round}
+.as-sheet .e{fill:none;stroke:color-mix(in srgb,var(--k-ink) 20%,var(--k-card));stroke-width:2;stroke-linecap:round}.as-sheet .o{fill:none;stroke:var(--tw-ac);stroke-width:2.4;stroke-linecap:round}
+.as-sheet .s{stroke:var(--k-card);stroke-width:2}.as-sheet .s.is-in{fill:var(--k-green-t,#1f6b43)}.as-sheet .s.is-back{fill:var(--k-violet-t,#5a3fa8)}.as-sheet .t{fill:none;stroke:var(--k-card);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.as-card.is-off .as-sheet{opacity:.62}
+/* what it is, and where it stands */
+.ash .as-kind{display:block;font-size:13.5px;line-height:18px;font-weight:650;color:var(--tw-ac)}
+.as-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 10px 2px 8px;border-radius:13px;background:var(--k-grey-b,#e9e9ee);color:var(--k-grey-t,#3b3f52);font-size:13.5px;line-height:20px;font-weight:650;white-space:nowrap}
+.as-chip svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.asg-c[hidden]{display:none!important}.as-chip:is(.is-todo,.is-run){background:var(--k-blue-b);color:var(--k-blue-t)}.as-chip.is-draft{background:var(--k-amber-b);color:var(--k-amber-t)}.as-chip.is-late{background:var(--k-red-b);color:var(--k-red-t)}.as-chip.is-in{background:var(--k-green-b);color:var(--k-green-t)}.as-chip.is-back{background:var(--k-violet-b);color:var(--k-violet-t)}
+/* the list */
+.ash .k-head{margin-bottom:20px}
+.as-next{position:relative;display:flex;align-items:center;gap:20px 30px;margin:0 0 34px;padding:24px 28px;border:1px solid var(--as-hair);border-radius:var(--as-r);background:var(--as-tint)}
+.as-next .as-sheet{width:92px;height:117px}.as-next>div{flex:1 1 auto;min-width:0}
+html body .ash .as-next h2:not(#k#k#k#k#k#k){margin:3px 0 4px;padding:0;border:0;background:none;font:700 27px/34px var(--as-f);letter-spacing:normal;text-transform:none;text-align:left;color:var(--k-ink);-webkit-text-fill-color:currentColor;overflow-wrap:anywhere}
+.as-next p{max-width:60ch}.as-next .as-do{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.as-group{margin:0 0 32px}html body .ash .as-group>h2:not(#k#k#k#k#k#k){display:flex;align-items:baseline;gap:9px;margin:0 0 12px;padding:0;border:0;background:none;font:700 19px/26px var(--as-f);letter-spacing:normal;text-transform:none;text-align:left;color:var(--k-ink);-webkit-text-fill-color:currentColor}.as-group>h2 span{font:500 15px/22px var(--tw-f);color:var(--k-soft)}
+.ash ul.as-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin:0;padding:0}
+.ash li.as-card{position:relative;display:flex;gap:18px;margin:0;padding:18px;border:1px solid var(--as-hair);border-radius:var(--as-r);background:var(--k-card);transition:border-color .15s,box-shadow .15s}.as-card::marker{content:none}
+.as-card.can:hover:where(:not(.ls-tap *)),.as-card:focus-within{border-color:color-mix(in srgb,var(--tw-ac) 55%,var(--k-card));box-shadow:0 12px 26px -20px color-mix(in srgb,var(--k-ink) 70%,transparent)}
+.as-cb{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.as-cb>b{display:block;margin:1px 0 3px;font:700 18px/24px var(--as-f);color:var(--k-ink);overflow-wrap:anywhere}.as-cb>small{display:block;font-size:14px;line-height:20px;color:var(--k-soft)}
+.as-cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+html body .ash .as-card .as-go:not(#k#k#k#k#k#k){position:static;min-height:34px;margin:0 -6px 0 auto;padding:5px 10px}html body .ash .as-card .as-go:not(#k#k#k#k#k#k)::after{content:"";position:absolute;inset:0;border-radius:var(--as-r)}
+.as-meter{display:block;height:6px;margin:9px 0 2px;border-radius:3px;background:color-mix(in srgb,var(--k-ink) 13%,var(--k-card));overflow:hidden}.as-meter i{display:block;height:100%;border-radius:3px;background:var(--tw-ac)}
+/* the head of one piece of work, and its path */
+.ash .as-top{display:flex;align-items:flex-start;gap:24px}.as-top>div{flex:1 1 auto;min-width:0}.as-top .as-sheet{width:72px;height:92px;margin-top:4px}
+html body .ash .asg-head h1:not(#k#k#k#k#k){margin:2px 0 4px;font-size:clamp(27px,3.6vw,38px);line-height:1.16;overflow-wrap:anywhere}
+.ash ol.as-path{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:20px 0 0;padding:0}.as-path li{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;line-height:20px;color:var(--k-soft)}.as-path li::marker{content:none}
+.as-path li+li::before{content:"";width:clamp(14px,4vw,46px);height:2px;margin:0 10px;border-radius:1px;background:var(--as-hair)}.as-path li.is-done+li::before{background:var(--tw-ac)}
+.as-path i{display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;border:2px solid color-mix(in srgb,var(--k-ink) 42%,var(--k-card));border-radius:50%;font:700 12.5px/1 var(--tw-f);font-style:normal;color:var(--k-soft)}.as-path svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.as-path .is-done i{border-color:var(--tw-ac);color:var(--tw-ac)}.as-path [aria-current]{font-weight:700;color:var(--k-ink)}.as-path [aria-current] i{border-color:var(--k-main,var(--k-ac));background:var(--k-main,var(--k-ac));color:var(--k-on,#fff)}
+/* paper */
+.as-paper{box-sizing:border-box;margin:0;padding:clamp(20px,3.2vw,38px);border:1px solid var(--as-hair);border-radius:var(--as-r);background:var(--k-card);box-shadow:0 22px 44px -36px color-mix(in srgb,var(--k-ink) 60%,transparent)}
+.ash .as-brief{box-sizing:border-box;max-width:none;margin:0 0 22px;padding:18px 22px;border:1px solid var(--as-hair);border-radius:12px;background:var(--as-tint)}.as-brief .asg-task{margin:0}
+.as-work{display:grid;grid-template-columns:232px minmax(0,1fr);gap:0 30px;align-items:start}.as-work>*{min-width:0}
+.as-nav{position:sticky;top:66px;max-height:calc(100vh - 160px);overflow:auto;scrollbar-width:thin;padding:2px}.as-nav ol{list-style:none;margin:8px 0 0;padding:0}.as-nav li{margin:0}.as-nav li::marker{content:none}
+html body .ash .as-nav .tw-b:not(#k#k#k#k#k#k){display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;padding:6px 9px;color:var(--k-ink);font-weight:500}
+.as-nav svg{flex:none;width:18px;height:20px;fill:none;stroke:color-mix(in srgb,var(--k-ink) 52%,var(--k-card));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.as-nav .is-on svg{stroke:var(--k-green-t,#1f6b43)}
+.as-part{scroll-margin-top:72px}.as-form>.as-part+.as-part,.as-read>.as-part+.as-part{margin-top:34px;padding-top:32px;border-top:1px solid var(--as-hair)}
+html body .ash .as-ph:not(#k#k#k#k#k#k){display:flex;align-items:flex-start;gap:11px;margin:0 0 8px;padding:0;border:0;background:none;font:700 20px/28px var(--as-f);letter-spacing:normal;text-transform:none;text-align:left;color:var(--k-ink);-webkit-text-fill-color:currentColor;scroll-margin-top:76px}.as-ph:focus{outline:0}.as-pn{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.as-no{flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:28px;height:28px;padding:0 5px;border-radius:8px;background:color-mix(in srgb,var(--tw-ac) 13%,var(--k-card));color:var(--tw-ac);font:700 14px/1 var(--tw-f);font-variant-numeric:tabular-nums}.as-form .is-on>.as-ph>.as-no{background:var(--k-green-b);color:var(--k-green-t)}
+.as-tip{max-width:68ch;margin:0 0 14px;font-size:15px;line-height:23px;color:var(--k-soft)}.ash .as-tip :is(ul,ol){margin:0;padding-left:20px}.ash .as-tip li{margin:0 0 3px}.ash .as-hint{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--k-soft)}.ash .as-hint.is-warn{font-weight:650;color:var(--k-red-t,#9a2c2c)}.ash .as-stem{margin:0 0 8px;font-weight:650}
+/* fields */
+html body .ash .as-in:not(#k#k#k#k#k){box-sizing:border-box;width:100%;min-width:0;min-height:44px;max-width:none;margin:0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--k-ink) 48%,var(--k-card));border-radius:10px;background:var(--k-card);color:var(--k-ink);font:400 16px/23px var(--tw-f);box-shadow:none;resize:none;-webkit-text-fill-color:currentColor}
+html body .ash .as-in:not(#k#k#k#k#k)::placeholder{color:var(--k-soft);opacity:1;-webkit-text-fill-color:currentColor}html body .ash .as-in:not(#k#k#k#k#k):focus{outline:2px solid var(--k-actext);outline-offset:0;border-color:transparent}
+html body .ash .as-write .mini-rich:not(#k#k#k#k){border:1px solid color-mix(in srgb,var(--k-ink) 48%,var(--k-card));border-radius:10px;background:var(--k-card);overflow:hidden}html body .ash .as-write .mini-rich:not(#k#k#k#k):focus-within{outline:2px solid var(--k-actext);border-color:transparent;box-shadow:none}
+html body .ash .as-write :is(textarea,[contenteditable]):not(#k#k#k#k){box-sizing:border-box;width:100%;min-height:96px;max-height:none;padding:12px 14px;font:400 16px/25px var(--tw-f);color:var(--k-ink);text-align:left}
+.ash :is(.as-rows,.as-grid){list-style:none;margin:0;padding:0}.as-row::marker,.as-gr::marker,.as-key::marker{content:none}
+.ash .as-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;margin:0 0 12px;padding:12px;border:1px solid var(--as-hair);border-radius:12px;background:color-mix(in srgb,var(--k-ink) 2.5%,var(--k-card))}
+.as-row>.as-no{margin-top:8px}.as-row.is-phase{background:var(--as-tint)}.as-row:is(.is-phase,.is-cells)>:first-child{grid-column:1/-1}.as-row.is-two{grid-template-columns:minmax(0,1fr) 200px}.as-row>.as-meta{grid-column:2;display:grid;grid-template-columns:92px minmax(0,220px);gap:8px}.as-row>.as-tools{grid-column:1/-1}
+.as-tools{display:flex;justify-content:flex-end;gap:2px;margin:-4px -6px -6px}html body .ash .as-tools .tw-b:not(#k#k#k#k#k#k){min-width:34px;min-height:34px;color:var(--k-soft)}html body .ash .as-tools .tw-b:not(#k#k#k#k#k#k):hover:where(:not(.ls-tap *)){color:var(--k-ink)}
+.as-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 12px}.as-cell>span{display:block;margin:0 0 4px;font-size:14px;line-height:20px;font-weight:650}
+.as-add{display:flex;flex-wrap:wrap;gap:8px}html body .ash .as-add .tw-b:not(#k#k#k#k#k#k){min-height:40px;padding:8px 15px;border:1px dashed color-mix(in srgb,var(--tw-ac) 60%,var(--k-card));border-radius:10px}.as-add .tw-b::before{content:"+";margin-right:7px;font-weight:700}.ash .tw-b[hidden]{display:none!important}
+.ash .as-set{min-width:0;margin:0 0 14px;padding:0;border:0}.ash .as-set+.as-set,.ash .as-in+.as-set{margin-top:16px}.ash .as-set legend{margin:0 0 7px;padding:0;font:650 14px/20px var(--tw-f);color:var(--k-ink)}
+.as-ticks{display:flex;flex-wrap:wrap;gap:8px}.as-ticks.is-col{flex-direction:column}
+.as-tick{display:inline-flex;align-items:flex-start;gap:9px;min-height:40px;margin:0;padding:8px 14px 8px 11px;border:1px solid color-mix(in srgb,var(--k-ink) 34%,var(--k-card));border-radius:10px;background:var(--k-card);color:var(--k-ink);font-size:15px;line-height:22px;cursor:pointer}.as-tick:hover:where(:not(.ls-tap *)){background:var(--k-hover)}.as-tick:has(:checked){border-color:var(--tw-ac);background:color-mix(in srgb,var(--tw-ac) 9%,var(--k-card))}.as-tick:focus-within:has(:focus-visible){outline:2px solid var(--k-actext);outline-offset:1px}
+html body .ash .as-tick input:not(#k#k#k#k){flex:none;appearance:auto;-webkit-appearance:auto;width:18px;height:18px;min-width:0;min-height:0;margin:2px 0 0;padding:0;outline:0;accent-color:var(--k-main,var(--k-ac))}
+.as-nums{display:flex;flex-wrap:wrap;gap:6px}.as-scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.as-end{font-size:14px;line-height:20px;color:var(--k-soft)}
+.as-num{position:relative;display:block;margin:0;cursor:pointer}html body .ash .as-num input:not(#k#k#k#k){position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;opacity:0;cursor:pointer}
+.as-num span{display:grid;place-items:center;box-sizing:border-box;min-width:44px;height:44px;padding:0 10px;border:1px solid color-mix(in srgb,var(--k-ink) 48%,var(--k-card));border-radius:10px;background:var(--k-card);color:var(--k-ink);font:650 16px/1 var(--tw-f);font-variant-numeric:tabular-nums}.as-num:hover:where(:not(.ls-tap *)) span{background:var(--k-hover)}.as-num input:checked+span{border-color:transparent;background:var(--k-main,var(--k-ac));color:var(--k-on,#fff);box-shadow:inset 0 0 0 2px var(--k-main,var(--k-ac)),inset 0 0 0 4px var(--k-card)}.as-num input:focus-visible+span{outline:2px solid var(--k-actext);outline-offset:2px}
+.as-other{display:inline-flex;align-items:center;gap:8px}html body .ash .as-other .as-in:not(#k#k#k#k#k#k){width:92px}
+.ash .as-gr{margin:0;padding:14px 0;border-top:1px solid var(--as-hair)}.ash .as-key{margin:0 0 10px;font-size:14px;line-height:20px;color:var(--k-soft)}.as-gt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:0 0 9px}.as-gn{flex:1 1 240px;font-weight:600}
+/* the bar with the button: always in reach */
+.as-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:28px calc(-1*clamp(20px,3.2vw,38px)) calc(-1*clamp(20px,3.2vw,38px));padding:13px clamp(20px,3.2vw,38px);border-top:1px solid var(--as-hair);border-radius:0 0 var(--as-r) var(--as-r);background:var(--k-card)}
+.ash .as-bar .asg-under{flex:1 1 200px;margin:0}.ash .as-bar .asg-act{margin:0}.ash .as-bar .asg-say:not(:empty){flex:1 0 100%;order:-1;margin:0!important;font-size:15px;line-height:22px;font-weight:600;color:var(--k-ink)}.ash .as-bar .asg-say:empty{position:absolute}.ash details.as-nav{border:0;margin:0}.ash details.as-old{margin:0 0 22px;border:0}.as-bar .as-meter{flex:1 0 100%;margin:0}
+.ash .as-form :is(input,textarea,select,button,[contenteditable]){scroll-margin:84px 0 110px}
+/* read */
+.as-pa{max-width:74ch;font-size:16px;line-height:25px;overflow-wrap:anywhere}.ash .as-pa :is(p,ul,ol){margin:0 0 9px}.ash .as-pa :is(ul,ol){padding-left:24px}.ash .as-pa li{margin:0 0 5px}.as-pa img{max-width:100%;height:auto;border-radius:8px}
+html body .ash .as-pa table:not(#k#k#k#k){width:100%;border-collapse:collapse}html body .ash .as-pa :is(th,td):not(#k#k#k#k){padding:9px 12px 9px 0;border:0;border-bottom:1px solid var(--as-hair);background:none;text-align:left;vertical-align:top;font-size:15px;line-height:22px;color:var(--k-ink)}html body .ash .as-pa th:not(#k#k#k#k){font-weight:680;color:var(--k-soft)}
+.ash .as-none{margin-top:26px;padding-top:16px;border-top:1px solid var(--as-hair);color:var(--k-soft)}html body .ash .as-ph .as-cm:not(#k#k#k#k#k#k){flex:none;min-height:28px;color:var(--k-soft)}html body .ash .as-ph .as-cm:not(#k#k#k#k#k#k):hover:where(:not(.ls-tap *)){color:var(--tw-ac)}
+html body .ash h3.as-sub:not(#k#k#k#k){font:700 21px/29px var(--as-f);margin:28px 0 6px;color:var(--k-ink)}.as-hr{height:1px;margin:28px 0;border:0;background:var(--as-hair)}
+.ash .asg-sec{padding:0;border:0;margin:26px 0 0}html body .ash .asg-sec>.asg-h2:not(#k#k#k#k#k#k#k){font:700 19px/26px var(--as-f);color:var(--k-ink)}
+.ash .as-fb{padding:20px 24px;border-radius:var(--as-r);background:var(--k-violet-b);color:var(--k-ink)}.as-fb :is(.asg-h2,.asg-mark){color:inherit}
+.ash .tw-now{border-radius:var(--as-r);border-color:var(--as-hair)}
+/* what one may set: a sheet to choose for every kind */
+.as-pick{--tw-ac:oklch(from var(--k-actext) clamp(var(--rl0,0),l,var(--rl1,.515)) c h);min-width:0;margin:0 0 18px;padding:0;border:0}.as-pick legend{margin:0 0 9px;padding:0;font-size:14px;line-height:20px;font-weight:650}.as-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr));gap:10px}
+.as-k{position:relative;display:flex;align-items:center;gap:13px;margin:0;padding:12px;border:1px solid color-mix(in srgb,var(--k-ink) 24%,var(--k-card));border-radius:12px;background:var(--k-card);text-align:left;cursor:pointer}.as-k .as-sheet{width:40px;height:51px}.as-k b{display:block;font-size:15px;line-height:20px;font-weight:680;color:var(--k-ink)}.as-k small{display:block;font-size:13.5px;line-height:18px;color:var(--k-soft)}
+.as-k:hover:where(:not(.ls-tap *)){background:var(--k-hover)}html body .asg-set .as-k input:not(#k#k#k#k){position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.as-k:has(:checked){border-color:transparent;box-shadow:0 0 0 2px var(--k-main,var(--k-ac));background:color-mix(in srgb,var(--k-ac) 7%,var(--k-card))}.as-k:has(:checked)::after{content:"";position:absolute;right:11px;top:13px;width:6px;height:11px;border-right:2.4px solid var(--k-main,var(--k-ac));border-bottom:2.4px solid var(--k-main,var(--k-ac));transform:rotate(42deg)}.as-k:has(:focus-visible){outline:2px solid var(--k-actext);outline-offset:3px}.as-k:has(:disabled){opacity:.55;cursor:default}
+.as-asks{margin:0 0 18px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--k-ink) 16%,var(--k-card));border-radius:12px}.as-asks .asg-c{margin:0;padding:5px 0}.as-asks>p{margin:0 0 6px;font-size:13.5px;line-height:19px;color:var(--k-soft)}.as-asks small{display:block;font-size:13.5px;line-height:18px;color:var(--k-soft)}.as-asks[hidden],.as-pick[hidden]{display:none!important}
+.as-start{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0 0}html body .ash .as-start .as-k:not(#k#k#k#k#k#k){display:flex;width:100%;min-height:0;justify-content:flex-start;padding:18px;border:1px solid var(--as-hair);border-radius:var(--as-r);background:var(--k-card);font-weight:400}.as-start .as-sheet{width:58px!important;height:74px!important}.as-start .as-k b{font:700 17px/23px var(--as-f)}
+@media (max-width:900px){.as-work{grid-template-columns:minmax(0,1fr)}.as-nav{position:static;max-height:none;margin:0 0 18px}}
+@media (max-width:640px){.as-next{align-items:flex-start;padding:18px;gap:16px}.as-next .as-sheet{width:58px;height:74px}html body .ash .as-next h2:not(#k#k#k#k#k#k#k){font-size:22px;line-height:28px}.as-top .as-sheet{display:none}.as-row.is-two{grid-template-columns:minmax(0,1fr)}.ash .as-row>.as-meta{grid-column:1/-1;grid-template-columns:88px minmax(0,1fr)}.as-path li:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ash .as-brief{padding:14px 16px}.as-paper{border-radius:12px}html body .ash .as-tools .tw-b:not(#k#k#k#k#k#k){min-width:44px;min-height:44px}}
+@media (pointer:coarse){html body .ash :is(.as-nav .tw-b,.as-add .tw-b):not(#k#k#k#k#k#k#k){min-height:44px}}
+@media (prefers-reduced-motion:reduce){.ash *{transition:none!important}}
+@media (forced-colors:active){.as-num input:checked+span,.as-k:has(:checked),.as-tick:has(:checked){outline:3px solid Highlight}.as-chip,.as-paper,.as-card{border:1px solid}}
+@media print{.as-bar,.as-nav,.as-path,.as-cm{display:none!important}.as-paper{border:0;box-shadow:none;padding:0}}
+.as-k>span{flex:1 1 auto;min-width:0}.as-pick .as-k:has(:checked)>span{padding-right:20px}
+.asg-set .as-rdy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.as-rdy[hidden]{display:none!important}.as-rdy>small{flex:1 1 260px;margin:0}html body .asg-set .as-rdy .as-rd:not(#k#k#k#k#k#k){flex:none;border:1px solid color-mix(in srgb,var(--k-ink) 32%,var(--k-card));border-radius:var(--k-r,8px);padding:7px 13px;margin:0}
+html body .asg-set .as-asks summary:not(#k#k#k#k#k){display:flex;align-items:baseline;gap:9px;min-height:28px;padding:0;border:0;background:none;list-style:none;cursor:pointer;font-weight:650;color:var(--k-ink)}.as-asks summary::-webkit-details-marker{display:none}.as-asks summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(-45deg);transition:transform .15s}.as-asks details[open]>summary::before{transform:translateY(-3px) rotate(45deg)}html body .asg-set .as-asks summary:not(#k#k#k#k#k) small{display:inline;font-weight:400}.as-asks details>p{margin:4px 0 8px}
+.ash ul.as-list{margin:0 0 20px;padding:0;list-style:none;columns:2 300px;column-gap:28px}.as-list li{display:flex;gap:10px;padding:5px 0;break-inside:avoid;font-size:15px;line-height:22px;color:var(--k-ink)}
+</style>
+<script id="lsFormV638">
+/* v638: a form that one student fills in. The assignments use it for the activity record, the lesson plan, the reflection form and
+   every other template of Project Work; the questions are a copy of the template, kept with the assignment.
+     form {id,name,blocks:[the blocks of Project Work; off:true is not asked]} · answers {block id: value}, in the shapes Project Work uses
+     edit(form,answers,{change,files,readonly}) · read(form,answers,{files,say}) · text(form,answers): plain HTML for the class list, the gradebook
+     and the reports · state(form,answers,files): which parts are filled in */
+(function(){
+"use strict";
+if(window.lsForm)return;
+const mk=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;};
+const arr=v=>Array.isArray(v)?v:[],str=v=>v==null?"":String(v).trim(),obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?v:{};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain=h=>{const d=document.createElement("template");d.innerHTML=String(h||"").replace(/<(\/p|br|\/div|\/li|\/td|\/th)\b/gi," <$1");return (d.content.textContent||"").replace(/\s+/g," ").trim();};
+const safe=h=>window.lsShareAnswers&&lsShareAnswers.safeRich?lsShareAnswers.safeRich(h):mk("div","",plain(h));
+const WORK={write:"Writing",short:"One line",steps:"Numbered steps",table:"Table",checklist:"Checklist",choice:"One choice",likert:"Scale",grid:"Rating",duration:"Minutes",objectives:"Aims",technique:"Choice and reason",file:"Files"},SHOW=["heading","text","excerpt","divider"];
+const BLOOM=[["remember","Remember"],["understand","Understand"],["apply","Apply"],["analyse","Analyse"],["evaluate","Evaluate"],["create","Create"]],WHO=["Individual","Pairs","Small groups","Whole class"];
+/* the blocks a single student can fill in; the names of an older template are read as well */
+function blocks(list){let f=0;return arr(list).filter(b=>b&&b.id).map(b=>{const t=b.type==="rich"?"write":b.type==="scale"?"likert":b.type==="text"&&b.html==null?"short":b.type;return Object.assign({},b,{type:t});}).filter(b=>WORK[b.type]?b.type!=="file"||!f++:SHOW.includes(b.type));}
+const asked=f=>blocks(f&&f.blocks).filter(b=>!b.off),parts=f=>asked(f).filter(b=>WORK[b.type]);
+const nameOf=b=>plain(b.label)||WORK[b.type]||"Part";
+const own=(l,i)=>l&&l[i]!=null?String(l[i]):"i"+i,items=b=>arr(b.items).map((t,i)=>({k:own(b.itemKeys,i),t:plain(t)})).filter(x=>x.t);
+const rowsOf=v=>Array.isArray(v)?v.filter(Array.isArray):typeof v==="string"&&plain(v)?[[plain(v)]]:[];
+const steps=v=>arr(v).filter(r=>r&&(r.kind==="phase"?str(r.name):plain(r.text)||+r.min>0)),mins=v=>arr(v).reduce((a,r)=>a+(r&&r.kind!=="phase"&&+r.min>0?+r.min:0),0);
+const range=b=>{const a=b.type==="grid"?1:Number.isFinite(+b.min)&&b.min!==""&&b.min!=null?+b.min:1,z=Math.max(a+1,+b.max||5);return Array.from({length:Math.min(11,z-a+1)},(_,i)=>a+i);};
+function filled(b,v,files){if(b.type==="file")return arr(files).length>0;if(v==null||v==="")return false;switch(b.type){
+  case "write":return !!plain(v)||/<img\b/i.test(v);case "steps":return steps(v).some(r=>r.kind!=="phase");case "table":return rowsOf(v).some(r=>r.some(c=>plain(c)));
+  case "checklist":return items(b).some(x=>obj(v)[x.k])||arr(obj(v)._other).some(str);case "choice":return !!(str(obj(v).v)||str(obj(v).o));
+  case "grid":return items(b).some(x=>{const c=obj(obj(v)[x.k]);return c.score||str(c.note);});case "objectives":return arr(v).some(o=>o&&plain(o.text));
+  case "technique":return !!(arr(obj(v).techs).length||str(obj(v).own)||arr(obj(v).forms).length);case "duration":return +v>0;default:return !!str(v);}}
+function state(f,a,files){const P=parts(f).map(b=>({id:b.id,name:nameOf(b),type:b.type,on:filled(b,obj(a)[b.id],files)}));return {parts:P,done:P.filter(p=>p.on).length,all:P.length};}
+
+/* ---------- one answer as plain HTML: lists, no tables, so that it reads well wherever an answer is shown ---------- */
+function html(b,v,tab){if(!filled(b,v,[]))return "";const li=l=>"<ul>"+l.map(x=>"<li>"+x+"</li>").join("")+"</ul>";switch(b.type){
+  case "write":return /<(p|div|ul|ol|blockquote)\b/i.test(v)?String(v):"<p>"+v+"</p>";case "duration":return "<p>"+esc(v)+" minutes</p>";
+  case "objectives":return "<p>"+esc(plain(b.stem)||"Students will be able to")+" \u2026</p>"+li(arr(v).filter(o=>o&&plain(o.text)).map(o=>{const l=BLOOM.find(x=>x[0]===o.level);return esc(plain(o.text))+(l?" <i>("+l[1]+")</i>":"");}));
+  case "technique":{const q=obj(v),o=[];if(arr(q.techs).length)o.push("<b>"+esc(plain(b.head)||"Technique")+":</b> "+arr(q.techs).map(esc).join("; "));if(str(q.own))o.push("<b>"+esc(plain(b.ownLabel).replace(/:$/,"")||"In my own words")+":</b> "+esc(q.own));if(arr(q.forms).length)o.push("<b>Who works with whom:</b> "+arr(q.forms).map(esc).join(", "));return li(o);}
+  case "steps":{let o="",l=[];const end=()=>{if(l.length)o+="<ol>"+l.join("")+"</ol>";l=[];};let n=0;steps(v).forEach(r=>{if(r.kind==="phase"){end();o+="<p><b>"+esc(r.name)+"</b></p>";return;}n++;const m=[+r.min>0?r.min+" min":"",str(r.form)].filter(Boolean).join(", ");l.push("<li>"+esc(plain(r.text)||"\u2026")+(m?" <i>("+esc(m)+")</i>":"")+"</li>");});end();const m=mins(v);return o+(m?"<p>"+m+" minutes in all</p>":"");}
+  case "table":{const C=arr(b.cols).map(plain),R=rowsOf(v).filter(r=>r.some(c=>plain(c)));if(tab)return "<table><thead><tr>"+C.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr></thead><tbody>"+R.map(r=>"<tr>"+C.map((c,i)=>"<td>"+esc(plain(r[i]))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+    return li(R.map(r=>C.map((c,i)=>plain(r[i])?"<b>"+esc(c)+":</b> "+esc(plain(r[i])):"").filter(Boolean).join("<br>")));}
+  case "checklist":{const q=obj(v);return li(items(b).filter(x=>q[x.k]).map(x=>esc(x.t)).concat(arr(q._other).filter(str).map(esc)));}
+  case "choice":return "<p>"+esc(str(obj(v).v)||str(obj(v).o))+"</p>";case "likert":{const r=range(b);return "<p>"+esc(v)+" of "+r[r.length-1]+(plain(b.lo)||plain(b.hi)?" <i>("+r[0]+": "+esc(plain(b.lo))+", "+r[r.length-1]+": "+esc(plain(b.hi))+")</i>":"")+"</p>";}
+  case "grid":{const r=range(b);return li(items(b).map(x=>{const c=obj(obj(v)[x.k]);return c.score||str(c.note)?esc(x.t)+": "+(c.score?"<b>"+esc(c.score)+" of "+r[r.length-1]+"</b>":"\u2013")+(str(c.note)?", "+esc(c.note):""):"";}).filter(Boolean));}
+  default:return "<p>"+esc(v)+"</p>";}}
+const text=(f,a)=>blocks(f&&f.blocks).map(b=>{const h=WORK[b.type]?html(b,obj(a)[b.id]):"";return h?"<p><b>"+esc(nameOf(b))+"</b></p>"+h.replace(/<img\b[^>]*>/gi," [picture] "):"";}).join("");
+
+/* ---------- a filled-in form, to read ---------- */
+function shown(b){if(b.type==="divider")return mk("hr","as-hr");const n=mk("div","as-show");if(b.type==="heading"){n.append(mk("h3","as-sub",plain(b.title)));if(plain(b.sub))n.append(mk("p","",plain(b.sub)));}else{const t=b.type==="excerpt"?mk("blockquote",""):n;t.append(safe(b.html));if(t!==n)n.append(t);if(plain(b.source))n.append(mk("p","asg-soft",plain(b.source)));}return n;}
+function read(f,a,o){o=o||{};a=obj(a);const n=mk("div","as-read"),none=[];let i=0;
+  blocks(f&&f.blocks).forEach(b=>{if(!WORK[b.type])return;const on=b.type==="file"?!!(o.files&&o.files.length):filled(b,a[b.id],[]);if(!b.off)i++;if(!on){if(!b.off)none.push(nameOf(b));return;}
+    const s=mk("section","as-part"),h=mk("h3","as-ph"),w=mk("div","as-pa");h.append(mk("span","as-no",b.off?"\u2013":String(i)),mk("span","as-pn",nameOf(b)));s.append(h);
+    if(b.type==="file")w.append(o.files.node());else w.append(safe(html(b,a[b.id],true)));
+    if(o.say){const q=mk("button","tw-b as-cm","Comment");q.type="button";q.setAttribute("aria-label","Comment on: "+nameOf(b));q.onclick=()=>o.say(nameOf(b));h.append(q);}s.append(w);n.append(s);});
+  if(none.length){const p=mk("p","as-none");p.append(mk("b","","Left empty: "),none.join(", "));n.append(p);}return n;}
+
+/* ---------- a form to fill in ---------- */
+let N=0;
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(44,t.scrollHeight+2)+"px";};
+function area(v,name,ph,go,rows){const t=mk("textarea","as-in");t.rows=rows||1;t.value=plain(v)&&/<\w/.test(v)?plain(v):v||"";t.placeholder=ph||"";t.setAttribute("aria-label",name);t.oninput=()=>{grow(t);go(t.value);};requestAnimationFrame(()=>{if(t.isConnected)grow(t);});return t;}
+function line(v,name,ph,go,type){const t=mk("input","as-in");t.type=type||"text";t.value=v==null?"":v;t.placeholder=ph||"";t.setAttribute("aria-label",name);t.oninput=()=>go(t.value);return t;}
+function pick(list,v,name,go){const s=mk("select","as-in");list.forEach(([k,t])=>{const o=mk("option","",t);o.value=k;s.append(o);});s.value=list.some(x=>x[0]===v)?v:list[0][0];s.setAttribute("aria-label",name);s.onchange=()=>go(s.value);return s;}
+const act=(t,name,go,c)=>{const b=mk("button","tw-b"+(c?" "+c:""),t);b.type="button";if(name)b.setAttribute("aria-label",name);b.onclick=go;return b;};
+function tile(type,name,t,on,go){const l=mk("label","as-tick"),c=mk("input");c.type=type;if(name)c.name=name;c.checked=!!on;c.onchange=()=>go(c.checked);l.append(c,mk("span","",t));l.c=c;return l;}
+function scale(b,v,name,go){const r=range(b),w=mk("div","as-scale"),id="asf"+(++N),row=mk("div","as-nums"),lo=plain(b.lo),hi=plain(b.hi);w.setAttribute("role","radiogroup");w.setAttribute("aria-label",name+(lo||hi?". "+r[0]+" is "+(lo||"lowest")+", "+r[r.length-1]+" is "+(hi||"highest"):""));
+  r.forEach(k=>{const l=mk("label","as-num"),c=mk("input");c.type="radio";c.name=id;c.value=k;c.checked=String(v)===String(k);c.onchange=()=>go(k);l.append(c,mk("span","",k));row.append(l);});if(lo)w.append(mk("span","as-end",lo));w.append(row);if(hi)w.append(mk("span","as-end",hi));return w;}
+/* rows that can be added, moved and taken away; what happened is said aloud and the focus stays in the list */
+function list(get,set,o){const w=mk("div","as-list"),ul=mk(o.ol?"ol":"ul","as-rows"),say=mk("p","tw-hid"),bar=mk("div","as-add");say.setAttribute("role","status");
+  const draw=(f,sel)=>{ul.replaceChildren(...get().map((r,i)=>{const li=mk("li","as-row"+(r&&r.kind==="phase"?" is-phase":"")),t=mk("div","as-tools");o.row(li,r,i);
+      if(o.move){const go=d=>()=>{const L=get(),x=L[i];L.splice(i,1);L.splice(i+d,0,x);set(L);say.textContent="Moved to place "+(i+d+1)+".";draw(i+d,d<0?".as-up":".as-down");};const u=act("\u2191",o.of(r,i)+", move up",go(-1),"as-up"),d=act("\u2193",o.of(r,i)+", move down",go(1),"as-down");u.disabled=!i;d.disabled=i===get().length-1;t.append(u,d);}
+      const x=act("Remove","Remove "+o.of(r,i),()=>{const L=get();L.splice(i,1);set(L);say.textContent="Removed.";draw(Math.min(i,L.length-1));if(!L.length)bar.querySelector("button").focus();},"as-x");t.append(x);li.append(t);return li;}));
+    if(f!=null&&ul.children[f]){const c=ul.children[f],n=sel&&(c.querySelector(sel+":not(:disabled)")||c.querySelector(".as-tools button:not(:disabled)"))||c.querySelector("textarea,input,select,button");if(n)n.focus({preventScroll:false});}bar.querySelectorAll("button").forEach(b=>{b.hidden=!!(o.max&&get().length>=o.max);});};
+  o.add.forEach(([t,make])=>bar.append(act(t,"",()=>{const L=get();L.push(make());set(L);draw(L.length-1);},"as-plus")));w.append(ul,bar,say);draw();w.draw=draw;return w;}
+function control(b,a,ch,o){const id=b.id,v=a[id],nm=nameOf(b),set=x=>{if(x==null||x==="")delete a[id];else a[id]=x;ch(id);};switch(b.type){
+  case "write":{const w=mk("div","as-write"),t=mk("textarea","write-area");t.value=String(v||"");t.placeholder=plain(b.ph)||"Write here.";t.setAttribute("aria-label",nm);t.oninput=()=>set(t.value);w.append(t);setTimeout(()=>{try{lsRichAnswers.richify(t);if(t.__rich){t.__rich.setAttribute("aria-label",nm);t.__rich.setAttribute("role","textbox");t.__rich.setAttribute("aria-multiline","true");}}catch(e){self.lsQuiet&&lsQuiet(e,"FormV638~1");}},0);return w;}
+  case "duration":{const w=mk("div","as-dur"),r=mk("div","as-nums is-wide"),g="asf"+(++N),P=arr(b.presets).map(Number).filter(x=>x>0),note=mk("p","as-hint"),num=line(P.includes(+v)?"":v,"Another number of minutes","Other",x=>{r.querySelectorAll("input").forEach(c=>{c.checked=false;});put(Math.max(0,Math.round(+x||0))||null);},"number");num.min=1;num.inputMode="numeric";
+    const tell=()=>{const m=+a[id]||0;note.textContent=!m?(b.ideal?"About "+b.ideal+" minutes is right"+(b.max&&b.max!==b.ideal?", "+b.max+" at most.":"."):""):b.max&&m>b.max?m+" minutes: more than the "+b.max+" that fit.":m+" minutes.";note.classList.toggle("is-warn",!!(b.max&&m>b.max));},put=m=>{set(m);tell();};
+    r.setAttribute("role","radiogroup");r.setAttribute("aria-label",nm+", in minutes");P.forEach(k=>{const l=mk("label","as-num"),c=mk("input");c.type="radio";c.name=g;c.checked=+v===k;c.onchange=()=>{num.value="";put(k);};l.append(c,mk("span","",k));r.append(l);});const l=mk("label","as-other");l.append(num,mk("span","","minutes"));r.append(l);w.append(r,note);tell();return w;}
+  case "objectives":{const stem=plain(b.stem)||"Students will be able to",L=arr(v).map(x=>Object.assign({},x));if(!L.length)L.push({level:"",text:""});const keep=()=>set(L.filter(x=>plain(x.text)).length?L.map(x=>x):null);
+    const w=mk("div");w.append(mk("p","as-stem",stem+" \u2026"),list(()=>L,keep,{max:+b.max||6,of:(r,i)=>"aim "+(i+1),add:[["Add an aim",()=>({level:"",text:""})]],row:(li,r,i)=>{li.classList.add("is-two");li.append(area(r.text,"Aim "+(i+1)+": "+stem,i?"and one smaller step":"what you could see or hear them do",x=>{r.text=x;keep();}),pick([["","Kind of thinking"]].concat(BLOOM),r.level,"Aim "+(i+1)+", kind of thinking (Bloom)",x=>{r.level=x;keep();}));}}));return w;}
+  case "technique":{const q=obj(v),s={techs:arr(q.techs).slice(),own:q.own||"",forms:arr(q.forms).slice()},keep=()=>set(s.techs.length||str(s.own)||s.forms.length?s:null),w=mk("div"),group=(h,l,k)=>{if(!l.length)return;const g=mk("fieldset","as-set"),r=mk("div","as-ticks");g.append(mk("legend","",h));l.forEach(t=>r.append(tile("checkbox","",t,s[k].includes(t),on=>{s[k]=s[k].filter(x=>x!==t);if(on)s[k].push(t);keep();})));g.append(r);w.append(g);};
+    const O=arr(b.options).map(plain).filter(Boolean);group(plain(b.head)||"Technique",O.concat(s.techs.filter(x=>!O.includes(x))),"techs");if(b.own!==false)w.append(area(s.own,plain(b.ownPh).replace(/\u2026$/,"")||"Your own technique, or why this one fits",plain(b.ownPh)||"Your own, or why this one fits",x=>{s.own=x;keep();}));if(arr(b.forms).length)group("Who works with whom",arr(b.forms).map(plain),"forms");return w;}
+  case "steps":{const L=arr(v).map(x=>Object.assign({},x));if(!L.length)L.push({text:"",min:"",form:""});const F=arr(b.forms).length?arr(b.forms).map(plain):WHO,sum=mk("p","as-hint"),num=i=>L.slice(0,i+1).filter(r=>r.kind!=="phase").length;
+    const tell=()=>{const m=mins(L),d=parts(o.form).find(x=>x.type==="duration"),all=d?+a[d.id]||0:0;sum.textContent=m?m+" minutes in all"+(all?m>all?", "+(m-all)+" more than the "+all+" you have.":" of "+all+".":"."):"";sum.classList.toggle("is-warn",!!(all&&m>all));},keep=()=>{set(steps(L).length?L.map(x=>x):null);tell();};
+    const l=list(()=>L,keep,{ol:true,move:true,of:(r,i)=>r.kind==="phase"?"part "+(str(r.name)||"without a name"):"step "+num(i),add:[["Add a step",()=>({text:"",min:"",form:""})]].concat(b.parts===false?[]:[["Add a heading",()=>({kind:"phase",name:""})]]),row:(li,r,i)=>{if(r.kind==="phase"){li.append(line(r.name,"Heading for the next steps","For example: Warm-up",x=>{r.name=x;keep();}));return;}
+        const k=num(i),m=mk("div","as-meta");li.append(mk("span","as-no",k),area(r.text,"Step "+k,"What the teacher does, and what the students do",x=>{r.text=x;keep();}));m.append(line(r.min,"Step "+k+", minutes","min",x=>{r.min=x===""?"":Math.max(0,+x||0);keep();},"number"),pick([["","Who works?"]].concat(F.map(x=>[x,x])),r.form,"Step "+k+", who works with whom",x=>{r.form=x;keep();}));m.firstChild.min=0;if(b.timed===false)m.firstChild.remove();li.append(m);}});
+    const w=mk("div");w.append(l,sum);tell();w.tell=tell;return w;}
+  case "table":{const C=arr(b.cols).map(plain),L=rowsOf(v).map(r=>C.map((_,i)=>plain(r[i])));while(L.length<Math.max(1,Math.min(6,+b.start||1)))L.push(C.map(()=>""));const keep=()=>set(L.some(r=>r.some(str))?L.map(r=>r.slice()):null);
+    return list(()=>L,keep,{of:(r,i)=>"row "+(i+1),add:[["Add a row",()=>C.map(()=>"")]],row:(li,r,i)=>{li.classList.add("is-cells");const g=mk("div","as-cells");C.forEach((c,k)=>{const l=mk("label","as-cell"),t=area(r[k],c+", row "+(i+1),"",x=>{r[k]=x;keep();});l.append(mk("span","",c),t);g.append(l);});li.append(g);}});}
+  case "checklist":{const q=Object.assign({},obj(v)),w=mk("div","as-ticks is-col"),keep=()=>set(Object.keys(q).some(k=>k!=="_other"&&q[k])||arr(q._other).some(str)?Object.assign({},q):null);w.setAttribute("role","group");w.setAttribute("aria-label",nm);items(b).forEach(x=>w.append(tile("checkbox","",x.t,q[x.k],on=>{if(on)q[x.k]=true;else delete q[x.k];keep();})));if(b.allowOther!==false)w.append(line(arr(q._other)[0],nm+": something else","Something else",x=>{if(str(x))q._other=[x];else delete q._other;keep();}));return w;}
+  case "choice":{const q=Object.assign({},obj(v)),w=mk("div","as-ticks is-col"),g="asf"+(++N);w.setAttribute("role","radiogroup");w.setAttribute("aria-label",nm);let oth=null;arr(b.opts).map(plain).filter(Boolean).forEach(t=>w.append(tile("radio",g,t,q.v===t,()=>{if(oth)oth.value="";set({v:t});})));if(b.allowOther!==false){oth=line(q.o,nm+": something else","Something else",x=>{w.querySelectorAll("input[type=radio]").forEach(c=>{c.checked=false;});set(str(x)?{o:x}:null);});w.append(oth);}return w;}
+  case "likert":return scale(b,v,nm,k=>set(k));
+  case "grid":{const q={},w=mk("ul","as-grid");Object.entries(obj(v)).forEach(([k,c])=>{q[k]=Object.assign({},c);});const keep=()=>set(Object.values(q).some(c=>c.score||str(c.note))?Object.assign({},q):null),r=range(b);if(plain(b.lo)||plain(b.hi))w.append(mk("li","as-key",r[0]+" = "+(plain(b.lo)||"lowest")+", "+r[r.length-1]+" = "+(plain(b.hi)||"highest")));
+    items(b).forEach(x=>{const li=mk("li","as-gr"),c=q[x.k]||{},top=mk("div","as-gt");top.append(mk("span","as-gn",x.t),scale(Object.assign({},b,{lo:"",hi:""}),c.score,x.t+(plain(b.lo)?". 1 is "+plain(b.lo)+", "+r[r.length-1]+" is "+plain(b.hi):""),k=>{q[x.k]=Object.assign({},q[x.k],{score:k});keep();}));li.append(top);if(b.notes!==false)li.append(line(c.note,x.t+": "+(plain(b.notePh)||"a note"),plain(b.notePh)||"A note (optional)",t=>{q[x.k]=Object.assign({},q[x.k],{note:t});if(!t)delete q[x.k].note;keep();}));w.append(li);});return w;}
+  case "file":return o.files?o.files():mk("p","asg-soft","Files are added when the assignment is open.");
+  default:return area(v,nm,plain(b.ph)||"Write here.",x=>set(x));}}
+/* change(id) is called after every change; the returned jump(id) goes to a part */
+function edit(f,a,o){const n=mk("div","as-form"),at={};let i=0;o=Object.assign({},o,{form:f});const ctl={};
+  const ch=id=>{const s=ctl.steps;if(s&&s.tell)s.tell();o.change&&o.change(id);};
+  asked(f).forEach(b=>{if(!WORK[b.type]){n.append(shown(b));return;}i++;const s=mk("section","as-part"),h=mk("h3","as-ph"),id="asp"+(++N);s.dataset.part=b.id;h.id=id;h.tabIndex=-1;s.setAttribute("aria-labelledby",id);h.append(mk("span","as-no",i),mk("span","as-pn",nameOf(b)));s.append(h);
+    if(plain(b.hint)){const d=mk("div","as-tip");d.append(safe(b.hint));s.append(d);}const c=control(b,a,ch,o);if(b.type==="steps")ctl.steps=c;s.append(c);n.append(s);at[b.id]=s;});
+  return {node:n,mark:st=>st.parts.forEach(p=>{if(at[p.id])at[p.id].classList.toggle("is-on",p.on);}),jump:id=>{const s=at[id];if(!s)return;s.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});s.querySelector(".as-ph").focus({preventScroll:true});}};}
+window.lsForm={version:638,blocks,parts,state,filled,text,read,edit,nameOf,kinds:WORK,plain};
+})();
+</script>
 <script id="lsAssignV605">
 /* v605: assignments. An essay or another longer piece of work: the task, a page to write on, files if the teacher allows them,
    handing in, the teacher's comments and mark, and a better version after that.
@@ -166164,7 +166463,9 @@ html body .rr-paste.f-input:not(#k#k#k#k){height:auto;min-height:220px;max-heigh
        a new version) · late:false (nothing is taken after the due date)
      block: prompt, minWords, maxWords, rubric or rubricIn (a mark out of so many points is a rubric with one line)
    The answer: progress.tasks[block]={text,when,files,n,v:[earlier versions, each with the comment it got]}; what is not
-   handed in yet is an ordinary draft. A file goes to the student's own record online, in pieces, beside the answer. */
+   handed in yet is an ordinary draft.
+   v638: what is handed in may be a form instead of one text (block.form={id,name,blocks}, see lsForm): the answers are
+   kept as form:{a:{question: answer}} in the draft, the answer and its earlier versions, and text holds them as words. A file goes to the student's own record online, in pieces, beside the answer. */
 (function(){
 "use strict";
 if(window.lsAssign)return;
@@ -166187,12 +166488,13 @@ const visible=u=>!u.journal.hidden&&!safe(()=>window.lsNotForMe&&lsNotForMe(u.id
 const at=t=>{const d=new Date(t),o={weekday:"short",day:"numeric",month:"short"};return d.getHours()||d.getMinutes()?d.toLocaleString(undefined,Object.assign(o,{hour:"2-digit",minute:"2-digit"})):d.toLocaleDateString(undefined,o);},day=t=>new Date(t).toLocaleDateString(undefined,{day:"numeric",month:"short"});
 /* a due time at the end of the day is a day */
 const till=t=>{const d=new Date(t);return d.getHours()===23&&d.getMinutes()===59?d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"}):at(t);};
-const lengthOf=b=>{const a=b.minWords|0,z=b.maxWords|0;return a&&z?a+" to "+z+" words":a?"at least "+a+" words":z?"at most "+z+" words":"";};
+const formOf=b=>b&&b.form&&window.lsForm?b.form:null,answers=x=>x&&x.form&&x.form.a&&typeof x.form.a==="object"?x.form.a:{},kindOf=u=>{const f=formOf(blockOf(u));return f?str(f.name)||"Form":"Written work";};
+const lengthOf=b=>{const f=formOf(b);if(f)return plural(lsForm.parts(f).length,"part");const a=b.minWords|0,z=b.maxWords|0;return a&&z?a+" to "+z+" words":a?"at least "+a+" words":z?"at most "+z+" words":"";};
 const planOf=b=>window.lsRubrics?lsRubrics.planOf(b):null,simple=p=>!!(p&&p.id==="mark"&&p.rows.length===1);
 const markLine=b=>{const p=planOf(b);return p&&p.rows.length?"marked out of "+lsRubrics.full(p):"";};
 
 /* ---------- where one piece of work stands ---------- */
-const hasDraft=d=>!!(d&&(plain((arr(d.fields)[0]||{}).value)||/<img\b/i.test((arr(d.fields)[0]||{}).value||"")||arr(d.files).length));
+const hasDraft=d=>!!(d&&(plain((arr(d.fields)[0]||{}).value)||/<img\b/i.test((arr(d.fields)[0]||{}).value||"")||arr(d.files).length||Object.keys(answers(d)).length));
 const numberOf=t=>t&&t.done?Math.max(1,+t.n||arr(t.v).length+1):0;
 function lateBy(u,n,when){const d=n>1?due2(u):due(u);return d!=null&&when>d;}
 /* p: the student's saved work; fb: the comment on it as it is now */
@@ -166234,17 +166536,42 @@ const richly=h=>{const n=mk("div","asg-text");n.append(window.lsShareAnswers&&ls
 function feedback(text){const g=window.lsRubrics&&lsRubrics.read(text),n=mk("div","asg-fb");if(g&&g.rows.length===1&&g.rows[0].name===g.name){const q=lsRubrics.sum(g.rows);n.append(mk("p","asg-mark",q.got+" / "+q.max));if(g.note)n.append(mk("p","asg-note",g.note));return n;}
   if(g){n.append(lsRubrics.body(text));return n;}n.append(mk("p","asg-note",text));return n;}
 function earlier(t,o){const L=arr(t&&t.v);if(!L.length)return null;const w=mk("div","asg-old");L.slice().reverse().forEach((x,i)=>{const n=L.length-i,d=mk("details"),s=mk("summary","","Version "+n+", "+day(+x.when)),g=gist(x.fb&&x.fb.t);if(g)s.append(mk("small","",g));d.append(s);
-    if(x.fb&&str(x.fb.t))d.append(feedback(x.fb.t));if(plain(x.text)||/<img\b/i.test(x.text||""))d.append(richly(x.text));if(arr(x.files).length)d.append(fileList(x.files,o));w.append(d);});return w;}
+    if(x.fb&&str(x.fb.t))d.append(feedback(x.fb.t));if(o.form&&x.form)d.append(lsForm.read(o.form,answers(x),{}));else if(plain(x.text)||/<img\b/i.test(x.text||""))d.append(richly(x.text));if(arr(x.files).length)d.append(fileList(x.files,o));w.append(d);});return w;}
 function facts(u){const b=blockOf(u),D=due(u);return join([D!=null?"Due "+till(D):"",lengthOf(b),markLine(b)].map((x,i,l)=>x));}
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-function taskNode(b){const n=mk("div","asg-task"),h=typeof lsInstructionNode==="function"?lsInstructionNode("asg-q",b.prompt):richly(b.prompt);n.append(h);const p=planOf(b);if(p&&!simple(p)){const w=lsRubrics.way(lsRubrics.seen(b));if(w)n.append(w);}return n;}
+function taskNode(b){const n=mk("div","asg-task"),h=!plain(b.prompt)&&!/<img\b/i.test(b.prompt||"")?mk("p","",formOf(b)?"Fill in the "+(str(b.form.name)||"form").replace(/^./,c=>c.toLowerCase())+" below.":""):typeof lsInstructionNode==="function"?lsInstructionNode("asg-q",b.prompt):richly(b.prompt);n.append(h);const p=planOf(b);if(p&&!simple(p)){const w=lsRubrics.way(lsRubrics.seen(b));if(w)n.append(w);}return n;}
+
+/* ---------- the sheet: a small picture of the work that fills in, the state in words, the path ---------- */
+const LINE={write:y=>"M9 "+y+"H45",short:y=>"M9 "+y+"H31",duration:y=>"M9 "+y+"H19",steps:y=>"M9 "+y+"h.1M15 "+y+"H45",objectives:y=>"M9 "+y+"h.1M15 "+y+"H38",table:y=>"M9 "+y+"H24M30 "+y+"H45",technique:y=>"M9 "+y+"h7M22 "+y+"h7M35 "+y+"h7",checklist:y=>"M9 "+y+"h.1M15 "+y+"H32",choice:y=>"M9 "+y+"h.1M15 "+y+"H28",likert:y=>"M9 "+y+"h.1M17 "+y+"h.1M25 "+y+"h.1M33 "+y+"h.1M41 "+y+"h.1",grid:y=>"M9 "+y+"H26M33 "+y+"h.1M39 "+y+"h.1M45 "+y+"h.1",file:y=>"M9 "+y+"h14"};
+/* o: on (which lines are written, or a share from 0 to 1), n: the version, seal: "in" or "back" */
+function sheet(f,o){o=o||{};const T=f?lsForm.parts(f).map(p=>p.type):["write","write","write","write","write","write","short"],n=T.length||1,gap=Math.min(9,48/n),W=document.createElement("div"),pg=(x,y,c)=>'<path class="'+c+'" d="M'+(3+x)+' '+(5+y)+'a3 3 0 0 1 3-3h31l13 13v52a3 3 0 0 1-3 3h-41a3 3 0 0 1-3-3z"/>';
+  let h="";for(let i=Math.min(2,(o.n||1)-1);i>0;i--)h+=pg(i*3.4,i*3.4,"p u");h+=pg(0,0,"p")+'<path class="f" d="M37 2v10a3 3 0 0 0 3 3h10z"/><path class="o" d="M9 11H27"/>';
+  T.forEach((t,i)=>{const y=(21+i*gap).toFixed(1),on=Array.isArray(o.on)?o.on[i]:i<Math.round((o.on||0)*n);h+='<path class="'+(on?"o":"e")+'" d="'+(LINE[t]||LINE.write)(y)+'"/>';});
+  if(o.seal)h+='<circle class="s is-'+o.seal+'" cx="49" cy="66" r="10"/><path class="t" d="'+(o.seal==="in"?"M44.6 66.3l3.1 3.1 5.8-6.4":"M44.5 63.6h9M44.5 68.2h5.6")+'"/>';
+  W.innerHTML='<svg class="as-sheet" viewBox="0 0 56 74" aria-hidden="true" focusable="false">'+h+'</svg>';return W.firstChild;}
+const SIGN={todo:'<path d="M3.4 12.6l.7-2.8 6.6-6.6 2.1 2.1-6.6 6.6z"/>',draft:'<path d="M8 2.6a5.4 5.4 0 1 1-5.4 5.4M8 5v3.2l2 1.3"/>',run:'<circle cx="8" cy="8" r="5.4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/>',late:'<circle cx="8" cy="8" r="5.6"/><path d="M8 5v3.4M8 10.8v.1"/>',"in":'<path d="M3.2 8.4l3.2 3.2 6.4-7"/>',back:'<path d="M2.8 3.6h10.4v7H7.6L5 13v-2.4H2.8z"/>',shut:'<rect x="3.6" y="7.2" width="8.8" height="5.8" rx="1.2"/><path d="M5.5 7.2V5.5a2.5 2.5 0 0 1 5 0v1.7"/>'};
+function chip(k,t){const c=mk("span","as-chip is-"+k);c.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true">'+(SIGN[k]||SIGN.shut)+'</svg>';c.append(mk("span","",t));return c;}
+const gone=s=>s.k==="soon"?["shut","Not open yet"]:s.k==="shut"?["shut","Closed"]:s.open?["draft","New version begun"]:s.k==="in"?["in","Handed in"]:s.k==="back"?["back","Feedback"]:s.late?["late","Overdue"]:s.k==="draft"?["draft","Begun"]:["todo","To do"];
+/* how much is written: of the answer handed in, or of the draft that is open */
+function doneOf(u,p,s){const b=blockOf(u),f=formOf(b),d=(p.drafts||{})[b.id],x=s.n&&!s.open?s.t:d;if(f){const q=lsForm.state(f,answers(x),x&&x.files);return {on:q.parts.map(y=>y.on),done:q.done,all:q.all,share:q.all?q.done/q.all:0};}
+  const w=words(s.n&&!s.open?(s.t||{}).text:(arr((d||{}).fields)[0]||{}).value),want=b.minWords||b.maxWords||0;return {on:s.n&&!s.open?1:Math.min(1,w/(want||300)),words:w,share:want?Math.min(1,w/want):0};}
+const sheetOf=(u,p,s)=>sheet(formOf(blockOf(u)),{on:doneOf(u,p,s).on,n:s.n+(s.open&&s.k==="back"?1:0),seal:s.open?"":s.k==="in"?"in":s.k==="back"?"back":""});
+const meter=x=>{const m=mk("span","as-meter"),i=mk("i");i.style.width=Math.round(x*100)+"%";m.setAttribute("aria-hidden","true");m.append(i);return m;};
+function rel(t){const z=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d.getTime();},n=Math.round((z(t)-z(Date.now()))/DAY);return n===0?"today":n===1?"tomorrow":n===-1?"yesterday":n>1&&n<22?"in "+n+" days":n<-1&&n>-22?-n+" days ago":"";}
+function path(u,s){const L=[formOf(blockOf(u))?"Fill in":"Write","Hand in","Feedback"],more=tries(u)>1;if(more)L.push("New version");const at=!s.n?0:s.k==="in"?2:s.open||s.again?3:more?4:3,o=mk("ol","as-path");o.setAttribute("aria-label","Where this stands");
+  L.forEach((t,i)=>{const li=mk("li",i<at?"is-done":""),c=mk("i");if(i<at){c.innerHTML='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.3 3.3L13 4.6"/></svg>';}else c.textContent=i+1;c.setAttribute("aria-hidden","true");li.append(c,mk("span","",t));if(i<at)li.append(mk("span","tw-hid",", done"));if(i===at)li.setAttribute("aria-current","step");o.append(li);});return o;}
+const headOf=(u,pic,h1)=>{const t=mk("div","as-top"),w=mk("div");w.append(mk("span","as-kind",kindOf(u)),h1);t.append(pic,w);t.w=w;return t;};
+/* one piece of work on paper, for the printer or as a PDF */
+function print(u,t,who){const b=blockOf(u),f=formOf(b),n=mk("div"),e=x=>{const d=mk("div");d.textContent=x;return d.innerHTML;};n.append(f?lsForm.read(f,answers(t),{}):richly(t.text));const fr=mk("iframe");fr.style.cssText="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none";fr.title="Print";fr.setAttribute("aria-hidden","true");document.body.append(fr);
+  const d=fr.contentDocument;d.open();d.write('<!doctype html><meta charset="utf-8"><title>'+e(nameOf(u))+'</title><style>@page{margin:18mm}body{font:11.5pt/1.5 Georgia,serif;color:#111}h1{font-size:21pt;line-height:1.2;margin:0 0 2pt}h3{font-size:13pt;margin:16pt 0 4pt;break-after:avoid}p,ul,ol{margin:0 0 6pt}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:5pt 7pt;text-align:left;vertical-align:top}tr{break-inside:avoid}img{max-width:100%}.as-no{margin-right:7pt;color:#666}.m,.as-none{color:#555}</style><h1>'+e(nameOf(u))+'</h1><p class="m">'+e(join([who,f?kindOf(u):"",t.when?day(+t.when):""]))+'</p>'+n.innerHTML);d.close();
+  setTimeout(()=>{safe(()=>{fr.contentWindow.focus();fr.contentWindow.print();});setTimeout(()=>fr.remove(),60000);},250);}
 
 /* ---------- the student's page ---------- */
 let box=null,at0=null,ctxT=false,note="",look=null;
 const back=()=>{const b=btn("All assignments",()=>go(null),"asg-back");b.dataset.fk="back";return b;};
 function go(id,say){at0=id;note=say||"";look=null;paint();const h=box&&box.querySelector("h1");if(h)h.focus({preventScroll:true});const sc=box&&box.closest(".hub-component-screen");try{(sc||document.scrollingElement).scrollTop=0;}catch(e){quiet(e,1);}}
 function rowOf(u){const s=mine(u),b=blockOf(u),D=due(u),dueW=D==null?"":D<Date.now()?"was due "+till(D):"due "+till(D);
-  const R={soon:["shut",opens(u)!=null?"Opens "+at(opens(u)):"Not open yet"],shut:["shut","Closed "+(D!=null?till(D):"")],"new":[s.late?"late":"todo",join([cap(dueW),lengthOf(b)])||"Not begun"],draft:[s.late?"late":"todo",join(["Begun",dueW])],
+  const R={soon:["shut",opens(u)!=null?"Opens "+at(opens(u)):"Not open yet"],shut:["shut","Closed "+(D!=null?till(D):"")],"new":[s.late?"late":"todo",join([cap(dueW),lengthOf(b)])||"Not begun"],draft:[s.late?"late":"todo",join([(q=>q.all?"Begun, "+q.done+" of "+q.all+" parts":"Begun")(doneOf(u,progress,s)),dueW])],
     "in":["done",join(["Handed in "+day(+(s.t||{}).when||0),s.n>1?"version "+s.n:"",s.open?"you are changing it":""])],back:[s.open?"todo":"done",join([s.n>1?"Version "+s.n+" has its feedback":"Feedback is here",gist(s.fb&&s.fb.comment),s.open?"new version begun":s.again?"you may hand in a new version":""])]}[s.k];
   const fresh=s.k==="back"&&!s.fb.readAt;
   return {id:"as:"+u.id,name:nameOf(u),sub:R[1],state:fresh?"now":R[0],due:D,k:s.k,s,go:s.k==="soon"?null:()=>openAt(u.id),word:s.k==="new"?"Begin":s.k==="draft"||s.open?"Continue":s.k==="back"?"Read":"Open"};}
@@ -166258,10 +166585,19 @@ function row(r){const li=mk("li","tw-r is-"+(r.state||"plain")+(r.go?" can":""))
   if(r.go){const b=btn(r.word||"Open",r.go,"tw-go");b.dataset.fk=r.id;b.setAttribute("aria-label",(r.word||"Open")+": "+r.name);li.append(b);}return li;}
 function section(name,rows){const s=mk("section","tw-s"),u=mk("ul","tw-l");rows.forEach(r=>u.append(row(r)));s.append(mk("h2","",name),u);return s;}
 const title=()=>safe(()=>lsUi.titleOf("assignments","Assignments"),"Assignments");
-function listPage(){const L=all().filter(visible).map(rowOf),out=[],head=lsUi.head(title(),"");head.querySelector("h1").tabIndex=-1;out.push(head);const by=(a,b)=>(a.due??Infinity)-(b.due??Infinity);
+function card(u,o){const li=mk("li","as-card"+(o.go?" can":" is-off")),c=mk("div","as-cb"),f=mk("div","as-cf");li.dataset.id="as:"+u.id;c.append(mk("span","as-kind",kindOf(u)),mk("b","",nameOf(u)));arr(o.say).filter(Boolean).forEach(t=>c.append(mk("small","",t)));if(o.meter!=null)c.append(meter(o.meter));f.append(chip(...o.chip));
+  if(o.go){const b=btn(o.word||"Open",o.go,"as-go");b.dataset.fk="as:"+u.id;b.setAttribute("aria-label",(o.word||"Open")+": "+nameOf(u));f.append(b);}c.append(f);li.append(o.pic,c);return li;}
+function group(name,list){const s=mk("section","as-group"),h=mk("h2","",name),u=mk("ul","as-cards");h.append(mk("span","",String(list.length)));u.append(...list);s.append(h,u);return s;}
+const dueSay=(D,s)=>D==null?"No due date":(D<Date.now()?"Was due ":"Due ")+till(D)+(rel(D)?", "+rel(D):"");
+function cardOf(r){const u=r.u,s=r.s,b=blockOf(u),q=doneOf(u,progress,s),D=s.k==="back"&&s.again?due2(u):r.due,writing=["new","draft"].includes(s.k)||s.open,g=gist(s.fb&&s.fb.comment);
+  return card(u,{pic:sheetOf(u,progress,s),chip:g&&s.k==="back"&&!s.open?["back",g]:r.state==="now"?["back","New feedback"]:gone(s),go:r.go,word:r.word,meter:writing&&s.began&&q.share?q.share:null,say:s.k==="soon"?[opens(u)!=null?"Opens "+at(opens(u)):"Not open yet"]:s.k==="shut"?["Closed "+(D!=null?till(D):"")]:writing?[dueSay(D),s.began?q.all?q.done+" of "+q.all+" parts filled in":plural(q.words,"word")+" so far":cap(lengthOf(b))]:[s.k==="in"?"Handed in "+day(+s.t.when)+(s.n>1?", version "+s.n:""):"On version "+s.n,s.again?"You may hand in a new version"+(D!=null?" until "+till(D):""):""]});}
+function listPage(){const L=all().filter(visible).map(u=>Object.assign(rowOf(u),{u})),out=[],by=(a,b)=>(a.due??Infinity)-(b.due??Infinity);
+  const pick=f=>L.filter(f).sort(by),open=pick(r=>["new","draft"].includes(r.k)||r.s.open),fb=pick(r=>r.k==="back"&&!r.s.open),inn=pick(r=>r.k==="in"&&!r.s.open),soon=pick(r=>["soon","shut"].includes(r.k)),fresh=fb.filter(r=>r.state==="now").length;
+  const head=lsUi.head(title(),L.length?cap(join([open.length?open.length+" to do":"nothing to do",fresh?fresh+" with new feedback":"",inn.length?inn.length+" waiting for feedback":""])):"");head.querySelector("h1").tabIndex=-1;out.push(head);
   if(!L.length){out.push(lsUi.empty("app:hub:uiAssign","No assignments yet.","They appear here once your teacher sets them."));return out;}
-  const pick=f=>L.filter(f).sort(by),open=pick(r=>["new","draft"].includes(r.k)||r.s.open),fb=pick(r=>r.k==="back"&&!r.s.open),inn=pick(r=>r.k==="in"&&!r.s.open),soon=pick(r=>["soon","shut"].includes(r.k));
-  [["To do",open],["Feedback",fb],["Handed in",inn],["Not open",soon]].forEach(([n,l])=>{if(l.length)out.push(section(n,l));});return out;}
+  const nx=open.shift();if(nx){const u=nx.u,s=nx.s,q=doneOf(u,progress,s),n=mk("section","as-next"),w=mk("div"),a=mk("div","as-do"),b=btn(nx.word+(nx.word==="Begin"?"":" where you were"),nx.go,"tw-main");b.dataset.fk="as:"+u.id;b.setAttribute("aria-label",b.textContent+": "+nameOf(u));n.setAttribute("aria-label","Next");a.append(b,chip(...gone(s)));
+    w.append(mk("span","as-kind","Next: "+kindOf(u).replace(/^./,c=>c.toLowerCase())),mk("h2","",nameOf(u)),mk("p","",join([dueSay(s.k==="back"?due2(u):nx.due),s.began?q.all?q.done+" of "+q.all+" parts filled in":plural(q.words,"word")+" so far":lengthOf(blockOf(u))])),a);n.append(sheetOf(u,progress,s),w);out.push(n);}
+  [[nx?"Also to do":"To do",open],["Feedback",fb],["Handed in",inn],["Not open",soon]].forEach(([n,l])=>{if(l.length)out.push(group(n,l.map(cardOf)));});return out;}
 
 /* the draft: the same record the writing blocks use, with its files */
 const readonly=()=>!student()||!!window.__lsTeacherReadonlyPreview||staff();
@@ -166270,55 +166606,68 @@ function draftOf(id,make){if(readonly()){if(!local||local.id!==id)local={id,d:{f
   progress.drafts=progress.drafts||{};let d=progress.drafts[id];if(!d&&make)d=progress.drafts[id]={when:taskEditTime(id),editing:true,fields:[{index:0,kind:"textarea",value:""}]};return d||null;}
 function keepDraft(id,f){const d=draftOf(id,true);if(!arr(d.fields).length)d.fields=[{index:0,kind:"textarea",value:""}];f(d);if(readonly())return;d.when=taskEditTime(id);d.editing=true;safe(()=>{if(window.lsTypingJournal)lsTypingJournal.draft(id);});safe(()=>queueStudentProgressSave());}
 /* begin a new version, or change the one handed in: both start from what is there */
-function begin(u){const b=blockOf(u),t=(progress.tasks||{})[b.id]||{};keepDraft(b.id,d=>{d.fields=[{index:0,kind:"textarea",value:String(t.text||"")}];d.files=arr(t.files).slice();});safe(()=>saveProgress());paint("ed");}
-function handIn(u){const b=blockOf(u),d=draftOf(b.id)||{},s=mine(u),t=s.t,text=String((arr(d.fields)[0]||{}).value||""),files=arr(d.files),w=words(text);
+function begin(u){const b=blockOf(u),t=(progress.tasks||{})[b.id]||{};keepDraft(b.id,d=>{d.fields=[{index:0,kind:"textarea",value:String(t.text||"")}];d.files=arr(t.files).slice();if(formOf(b))d.form={a:JSON.parse(JSON.stringify(answers(t)))};});safe(()=>saveProgress());paint("ed");}
+function handIn(u){const b=blockOf(u),d=draftOf(b.id)||{},s=mine(u),t=s.t,F=formOf(b),text=F?lsForm.text(F,answers(d)):String((arr(d.fields)[0]||{}).value||""),files=arr(d.files),w=words(text);
   const r={done:true,summary:plain(text,300)||plural(files.length,"file")+": "+files.map(f=>f.n).join(", "),correct:null,text,when:taskEditTime(b.id),question:plain(nameOf(u),120)};
-  if(files.length)r.files=files.slice();
-  if(t){const v=arr(t.v).slice();if(s.k==="back"){v.push(Object.assign({text:String(t.text||""),when:+t.when,fb:{t:String(s.fb.comment),at:stamp(s.fb.updatedAt)}},arr(t.files).length?{files:t.files}:{}));r.n=s.n+1;}else r.n=s.n;if(v.length)r.v=v;}else r.n=1;
+  if(files.length)r.files=files.slice();if(F)r.form={id:F.id,n:F.name,a:JSON.parse(JSON.stringify(answers(d)))};
+  if(t){const v=arr(t.v).slice();if(s.k==="back"){v.push(Object.assign({text:String(t.text||""),when:+t.when,fb:{t:String(s.fb.comment),at:stamp(s.fb.updatedAt)}},arr(t.files).length?{files:t.files}:{},t.form?{form:t.form}:{}));r.n=s.n+1;}else r.n=s.n;if(v.length)r.v=v;}else r.n=1;
   progress.tasks=progress.tasks||{};progress.tasks[b.id]=r;delete progress.drafts[b.id];safe(()=>{if(SCORM.active)SCORM.logInteraction(b,r.summary,null);});
   /* a change or a new version goes out at once, like a first hand-in */
   safe(()=>{const n=Object.values(progress.tasks).filter(x=>x&&x.done).length;if(postResultsSoon.done!=null)postResultsSoon.done=Math.min(postResultsSoon.done,n-1);});safe(()=>saveProgress());safe(()=>H()&&window.lsWeek&&lsWeek.paint());return r;}
 
 let busy=0;
-function editor(u,s){const b=blockOf(u),n=mk("div","asg-ed"),d=draftOf(b.id),ta=mk("textarea","write-area"),lab=mk("h2","asg-h2",s.t?s.k==="back"?"Your new version":"Your text":"Your text"),cnt=mk("span","asg-cnt"),saved=mk("span","asg-saved"),say=mk("p","asg-say"),act=mk("div","asg-act"),a=b.minWords|0,z=b.maxWords|0;
-  say.setAttribute("role","status");lab.id="asgLab";ta.value=String((arr(d&&d.fields)[0]||{}).value||"");ta.placeholder="Write here, or paste your text.";ta.setAttribute("aria-label","Your text");n.append(lab);
-  const count=()=>{const w=words(ta.value);cnt.textContent=plural(w,"word")+(a&&w<a?", "+(a-w)+" to go":"")+(z&&w>z?", "+(w-z)+" too many":"");};
-  let T=0;ta.addEventListener("input",()=>{keepDraft(b.id,x=>{x.fields[0].value=ta.value;});clearTimeout(T);T=setTimeout(()=>{count();if(!readonly())saved.textContent="Draft kept";},400);say.textContent="";ask=false;send.textContent=label;});
-  const box2=mk("div","asg-write"),foot=mk("div","asg-under");box2.append(ta);foot.append(cnt,saved);n.append(box2,foot);count();
-  if(u.journal.files){const f=mk("section","asg-fs"),h=mk("h2","asg-h2","Files"),list=mk("div"),inp=mk("input"),add=btn("Add a file",()=>inp.click());inp.type="file";inp.multiple=true;inp.accept=EXT.map(x=>"."+x).join(",");inp.hidden=true;inp.setAttribute("aria-label","Choose files");
-    const fs=()=>arr((draftOf(b.id)||{}).files),fsay=mk("p","asg-say");fsay.setAttribute("role","status");
-    const draw=()=>{list.replaceChildren(fs().length?fileList(fs(),{sid:whoAmI(),bid:b.id,say:t=>{fsay.textContent=t;},drop:x=>{keepDraft(b.id,q=>{q.files=arr(q.files).filter(y=>y.id!==x.id);});draw();add.focus();}}):mk("p","asg-soft","PDF, Word, pictures or sound, up to "+MAXF+" files of 4 MB each. Not needed if your text is above."));add.disabled=busy>0||fs().length>=MAXF;};
-    inp.onchange=async()=>{const L=[...inp.files];inp.value="";if(readonly()){fsay.textContent="Files are not taken in this preview.";return;}if(!online()){fsay.textContent="Files need the online course. Paste your text instead, or ask your teacher.";return;}
-      const bad=[];for(const file of L){if(fs().length>=MAXF){bad.push("Only "+MAXF+" files can be added.");break;}if(!EXT.includes(ext(file.name))){bad.push(file.name+": this kind of file is not taken.");continue;}if(!file.size){bad.push(file.name+" is empty.");continue;}if(file.size>MAXB){bad.push(file.name+" is "+size(file.size)+"; a file may have 4 MB.");continue;}
-        busy++;add.disabled=true;send.disabled=true;try{const r=await upload(b.id,file,p=>{fsay.textContent="Uploading "+file.name+": "+p+"%";});keepDraft(b.id,q=>{q.files=arr(q.files).concat(r);});}catch(e){quiet(e,"up");bad.push(file.name+" could not be sent. Check the connection and try again.");}finally{busy--;}}
-      send.disabled=busy>0;fsay.textContent=bad.join(" ");draw();safe(()=>saveProgress());};
-    draw();f.append(h,list,inp,add,fsay);n.append(f);}
-  let ask=false;const label=s.t&&s.k==="back"?"Hand in the new version":s.t?"Hand in the change":"Hand in",send=btn(label,()=>{const t=ta.value,w=words(t),x=arr((draftOf(b.id)||{}).files);
-    if(!w&&!/<img\b/i.test(t)&&!x.length){say.textContent=u.journal.files?"Write something or add a file first.":"Write something first.";(ta.__rich||ta).focus();return;}
-    if(readonly()){say.textContent="This is a preview: nothing is handed in.";return;}
-    const off=w&&(a&&w<a||z&&w>z),D=due(u),fin=s.k!=="back"&&D!=null&&Date.now()>D;
-    if(!ask&&(off||fin)){ask=true;say.textContent=join([off?"Your text has "+plural(w,"word")+"; the task asks for "+lengthOf(b)+".":"",fin?"The due date has passed, so you cannot change it afterwards.":""]).replace(" \u00b7 "," ")+" Hand it in like this?";send.textContent="Yes, hand it in";return;}
-    const r=handIn(u);go(u.id,r.n>1&&s.k==="back"?"Version "+r.n+" is handed in.":"Handed in.");},"tw-main");
-  act.append(send);if(s.t){const c=btn(s.k==="back"?"Not now":"Keep it as it was",()=>{if(s.k!=="back"&&!readonly()){delete progress.drafts[b.id];safe(()=>saveProgress());}look="read";paint();});act.append(c);}
-  n.append(act,say);setTimeout(()=>{safe(()=>lsRichAnswers.richify(ta));if(ta.__rich){ta.__rich.setAttribute("aria-label","Your text");ta.__rich.setAttribute("role","textbox");ta.__rich.setAttribute("aria-multiline","true");}},0);return n;}
+/* the files of an assignment; they stand under the text, or in the place a form has for them */
+function filesBox(u,b,sync){const f=mk("div","asg-fs"),list=mk("div"),inp=mk("input"),add=btn("Add a file",()=>inp.click());inp.type="file";inp.multiple=true;inp.accept=EXT.map(x=>"."+x).join(",");inp.hidden=true;inp.setAttribute("aria-label","Choose files");
+  const fs=()=>arr((draftOf(b.id)||{}).files),fsay=mk("p","asg-say");fsay.setAttribute("role","status");
+  const draw=()=>{list.replaceChildren(fs().length?fileList(fs(),{sid:whoAmI(),bid:b.id,say:t=>{fsay.textContent=t;},drop:x=>{keepDraft(b.id,q=>{q.files=arr(q.files).filter(y=>y.id!==x.id);});draw();add.focus();}}):mk("p","asg-soft","PDF, Word, pictures or sound, up to "+MAXF+" files of 4 MB each."+(formOf(b)?"":" Not needed if your text is above.")));add.disabled=busy>0||fs().length>=MAXF;sync();};
+  inp.onchange=async()=>{const L=[...inp.files];inp.value="";if(readonly()){fsay.textContent="Files are not taken in this preview.";return;}if(!online()){fsay.textContent="Files need the online course. Paste your text instead, or ask your teacher.";return;}
+    const bad=[];for(const file of L){if(fs().length>=MAXF){bad.push("Only "+MAXF+" files can be added.");break;}if(!EXT.includes(ext(file.name))){bad.push(file.name+": this kind of file is not taken.");continue;}if(!file.size){bad.push(file.name+" is empty.");continue;}if(file.size>MAXB){bad.push(file.name+" is "+size(file.size)+"; a file may have 4 MB.");continue;}
+      busy++;add.disabled=true;sync();try{const r=await upload(b.id,file,p=>{fsay.textContent="Uploading "+file.name+": "+p+"%";});keepDraft(b.id,q=>{q.files=arr(q.files).concat(r);});}catch(e){quiet(e,"up");bad.push(file.name+" could not be sent. Check the connection and try again.");}finally{busy--;}}
+    fsay.textContent=bad.join(" ");draw();safe(()=>saveProgress());};
+  f.append(list,inp,add,fsay);setTimeout(draw,0);return f;}
+function editor(u,s){const b=blockOf(u),F=formOf(b),n=mk("div","asg-ed"),paper=mk("div","as-paper"),bar=mk("div","as-bar"),d=draftOf(b.id),cnt=mk("span","asg-cnt"),saved=mk("span","asg-saved"),say=mk("p","asg-say"),act=mk("div","asg-act"),foot=mk("div","asg-under"),m=meter(0),a=b.minWords|0,z=b.maxWords|0;let ask=false,T=0,nav=null,ta=null,A=null,E=null;
+  say.setAttribute("role","status");foot.append(cnt,saved);const filesOf=()=>arr((draftOf(b.id)||{}).files),calm=()=>{say.textContent="";ask=false;send.textContent=label;},fill=x=>{m.firstChild.style.width=Math.round(x*100)+"%";};
+  const label=s.t&&s.k==="back"?"Hand in the new version":s.t?"Hand in the change":"Hand in",send=btn(label,()=>go0(),"tw-main");
+  if(F){A=JSON.parse(JSON.stringify(answers(d)));const col=mk("div","as-work"),box2=mk("details","as-nav"),sum=mk("summary",""),ol=mk("ol"),st=()=>lsForm.state(F,A,filesOf()),li={};box2.open=innerWidth>900;
+    const count=()=>{const q=st();cnt.textContent=q.done+" of "+plural(q.all,"part")+" filled in";sum.textContent="Parts";sum.append(mk("small","",q.done+" of "+q.all));fill(q.all?q.done/q.all:0);E.mark(q);q.parts.forEach(p=>{const x=li[p.id];x.b.classList.toggle("is-on",p.on);x.v.innerHTML=p.on?'<circle cx="8" cy="8" r="6.4"/><path d="M5.2 8.3l2 2 3.7-4.2"/>':'<circle cx="8" cy="8" r="6.4"/>';x.h.textContent=p.on?", filled in":"";});};
+    E=lsForm.edit(F,A,{files:()=>filesBox(u,b,()=>{send.disabled=busy>0;count();}),change:()=>{const give=x=>{x.form={id:F.id,n:F.name,a:JSON.parse(JSON.stringify(A))};};keepDraft(b.id,give);clearTimeout(T);T=setTimeout(()=>{if(!n.isConnected)return;keepDraft(b.id,x=>{x.fields[0].value=lsForm.text(F,A);});if(!readonly())saved.textContent="Draft kept";},500);count();calm();}});
+    st().parts.forEach((p,i)=>{const l=mk("li"),x=btn("",()=>E.jump(p.id)),v=document.createElementNS("http://www.w3.org/2000/svg","svg"),h=mk("span","tw-hid");v.setAttribute("viewBox","0 0 16 16");v.setAttribute("aria-hidden","true");x.append(v,mk("span","",p.name),h);li[p.id]={b:x,v,h};l.append(x);ol.append(l);});
+    nav=box2;box2.append(sum,ol);paper.append(E.node,bar);col.append(box2,paper);n.append(col);count();}
+  else{const lab=mk("h2","asg-h2",s.t&&s.k==="back"?"Your new version":"Your text"),box2=mk("div","asg-write");ta=mk("textarea","write-area");ta.value=String((arr(d&&d.fields)[0]||{}).value||"");ta.placeholder="Write here, or paste your text.";ta.setAttribute("aria-label","Your text");
+    const count=()=>{const w=words(ta.value);cnt.textContent=plural(w,"word")+(a&&w<a?", "+(a-w)+" to go":"")+(z&&w>z?", "+(w-z)+" too many":"");fill(a||z?w/(a||z)>1?1:w/(a||z):0);};m.hidden=!(a||z);
+    ta.addEventListener("input",()=>{keepDraft(b.id,x=>{x.fields[0].value=ta.value;});clearTimeout(T);T=setTimeout(()=>{count();if(!readonly())saved.textContent="Draft kept";},400);calm();});box2.append(ta);paper.append(lab,box2);count();
+    if(u.journal.files){const h=mk("h2","asg-h2","Files"),f=filesBox(u,b,()=>{send.disabled=busy>0;});f.prepend(h);paper.append(f);}paper.append(bar);n.append(paper);
+    setTimeout(()=>{safe(()=>lsRichAnswers.richify(ta));if(ta.__rich){ta.__rich.setAttribute("aria-label","Your text");ta.__rich.setAttribute("role","textbox");ta.__rich.setAttribute("aria-multiline","true");}},0);}
+  function go0(){const x=filesOf(),D=due(u),fin=s.k!=="back"&&D!=null&&Date.now()>D,late=fin?"The due date has passed, so you cannot change it afterwards.":"";let why="";
+    if(F){const q=lsForm.state(F,A,x),no=q.parts.filter(p=>!p.on).map(p=>p.name);if(!q.done){say.textContent="Fill in at least one part first.";E.jump(q.parts[0]&&q.parts[0].id);return;}why=no.length?"Still empty: "+no.join(", ")+".":"";}
+    else{const t=ta.value,w=words(t);if(!w&&!/<img\b/i.test(t)&&!x.length){say.textContent=u.journal.files?"Write something or add a file first.":"Write something first.";(ta.__rich||ta).focus();return;}why=w&&(a&&w<a||z&&w>z)?"Your text has "+plural(w,"word")+"; the task asks for "+lengthOf(b)+".":"";}
+    if(readonly()){say.textContent="This is a preview: nothing is handed in."+(why?" "+why:"");return;}
+    if(!ask&&(why||fin)){ask=true;say.textContent=[why,late,"Hand it in like this?"].filter(Boolean).join(" ");send.textContent="Yes, hand it in";return;}
+    clearTimeout(T);if(F)keepDraft(b.id,y=>{y.form={id:F.id,n:F.name,a:A};});const r=handIn(u);go(u.id,r.n>1&&s.k==="back"?"Version "+r.n+" is handed in.":"Handed in.");}
+  act.append(send);if(s.t){const c=btn(s.k==="back"?"Not now":"Keep it as it was",()=>{clearTimeout(T);if(s.k!=="back"&&!readonly()){delete progress.drafts[b.id];safe(()=>saveProgress());}look="read";paint();});act.append(c);}
+  bar.append(m,say,foot,act);return n;}
+/* what was handed in, as the student and the teacher read it */
+function work(b,t,O,say){const f=formOf(b),n=mk("div","as-paper"),L=arr(t.files);if(f&&t.form){const inForm=lsForm.parts(f).some(p=>p.type==="file");n.append(lsForm.read(f,answers(t),{say,files:inForm?{length:L.length,node:()=>fileList(L,O)}:null}));if(L.length&&!inForm)n.append(fileList(L,O));return n;}
+  if(plain(t.text)||/<img\b/i.test(t.text||""))n.append(richly(t.text));if(L.length)n.append(fileList(L,O));return n;}
 function detail(u,o){o=o||{};const b=blockOf(u),s=o.preview?{k:"new",n:0}:mine(u),out=[],h=mk("header","asg-head"),h1=mk("h1","k-h1",nameOf(u)),f=facts(u),sid=whoAmI(),fsay=mk("p","asg-say");fsay.setAttribute("role","status");h1.tabIndex=-1;
-  h.append(o.back||back(),h1);if(f)h.append(mk("p","k-line",cap(f)));out.push(h);if(note)out.push(Object.assign(mk("p","asg-told",note),{role:"status"}));
-  const writing=["new","draft"].includes(s.k)||s.open&&look!=="read",O={sid,bid:b.id,say:t=>{fsay.textContent=t;}};
+  const top=headOf(u,o.preview?sheet(formOf(b),{on:0}):sheetOf(u,progress,s),h1),brief=()=>{const t=taskNode(b);if(!t.textContent.trim()&&!t.querySelector("img"))return "";const w=mk("section","as-brief");w.append(mk("h2","asg-h2","The task"),t);return w;};
+  if(f)top.w.append(mk("p","k-line",["new","draft"].includes(s.k)&&due(u)!=null?join([dueSay(due(u)),lengthOf(b),markLine(b)]):cap(f)));h.append(o.back||back(),top);if(!["soon","shut"].includes(s.k))h.append(path(u,s));out.push(h);if(note)out.push(Object.assign(mk("p","asg-told",note),{role:"status"}));
+  const writing=["new","draft"].includes(s.k)||s.open&&look!=="read",O={sid,bid:b.id,form:formOf(b),say:t=>{fsay.textContent=t;}};
   if(s.k==="soon"){out.push(mk("p","asg-soft",opens(u)>Date.now()?"This opens on "+at(opens(u))+".":"This is not open yet."));return out;}
-  if(s.k==="shut"){out.push(taskNode(b),mk("p","asg-soft","This closed on "+till(due(u))+". Write to your teacher if you still want to hand something in."));if(s.began)out.push(richly((arr((progress.drafts||{})[b.id].fields)[0]||{}).value));return out;}
-  if(writing){const side=s.t&&s.k==="back"?mk("aside","asg-side"):null,main=mk("div","asg-main");main.append(taskNode(b),editor(u,s));if(side){side.append(mk("h2","asg-h2","Feedback on version "+s.n),feedback(s.fb.comment));const w=mk("div","asg-two");w.append(main,side);out.push(w);}else out.push(main);return out;}
-  if(s.k==="back"){const n=mk("section","asg-sec");n.append(mk("h2","asg-h2",s.n>1?"Feedback on version "+s.n:"Feedback"),feedback(s.fb.comment));out.push(n);
+  if(s.k==="shut"){out.push(brief(),mk("p","asg-soft","This closed on "+till(due(u))+". Write to your teacher if you still want to hand something in."));if(s.began){const y=(progress.drafts||{})[b.id];out.push(work(b,{text:(arr(y.fields)[0]||{}).value,files:y.files,form:formOf(b)?{a:answers(y)}:null},O));}return out.filter(Boolean);}
+  if(writing){if(s.t&&s.k==="back"){const x=mk("details","asg-again as-old"),w=feedback(s.fb.comment);x.open=true;w.classList.add("as-fb");x.append(mk("summary","","Feedback on version "+s.n),w);out.push(x);}out.push(brief(),editor(u,s));return out.filter(Boolean);}
+  if(s.k==="back"){const n=mk("section","asg-sec");n.append(mk("h2","asg-h2",s.n>1?"Feedback on version "+s.n:"Feedback"),(w=>{w.classList.add("as-fb");return w;})(feedback(s.fb.comment)));out.push(n);
     if(s.again){const x=mk("div","tw-now"),w=mk("div","tw-w"),D2=due2(u),left=tries(u)-s.n;w.append(mk("b","",s.open?"Your new version is begun":"You may hand in a better version"),mk("small","",join([D2!=null?"Until "+till(D2):"",left===Infinity?"as often as you like":left===1?"one more time":left+" more times"]).replace(/^./,c=>c.toUpperCase())));
       const g=btn(s.open?"Continue":"Write a new version",()=>{if(s.open){look=null;paint("ed");}else begin(u);},"tw-main");g.dataset.fk="again";x.append(w,g);out.push(x);}}
   else{const x=mk("div","tw-now"),w=mk("div","tw-w");w.append(mk("b","",s.n>1?"Version "+s.n+" is handed in":"Handed in"),mk("small","",join([at(+s.t.when),s.late?"after the due date":"",s.change?"you can still change it"+((s.n>1?due2(u):due(u))!=null?" until "+till(s.n>1?due2(u):due(u)):" until it is marked"):"waiting for feedback"])));x.append(w);if(s.change){const g=btn(s.open?"Continue":"Change it",()=>{if(s.open){look=null;paint("ed");}else begin(u);});g.dataset.fk="change";x.append(g);}out.push(x);}
-  const y=mk("section","asg-sec");y.append(mk("h2","asg-h2","Your text"));if(plain(s.t.text)||/<img\b/i.test(s.t.text||""))y.append(richly(s.t.text));if(arr(s.t.files).length)y.append(fileList(s.t.files,O));y.append(fsay);out.push(y);
+  const y=mk("section","asg-sec");y.append(mk("h2","asg-h2",formOf(b)?"Your "+kindOf(u).replace(/^./,c=>c.toLowerCase()):"Your text"),work(b,s.t,O),fsay);const pr=mk("div","asg-act");pr.append(btn("Print or save as PDF",()=>print(u,s.t,safe(()=>str(progress.name),""))));y.append(pr);out.push(y);
   const old=earlier(s.t,O);if(old){const e=mk("section","asg-sec");e.append(mk("h2","asg-h2","Earlier versions"),old);out.push(e);}
-  const q=mk("details","asg-again");q.append(mk("summary","","The task"),taskNode(b));out.push(q);
+  const q=mk("details","asg-again");q.append(mk("summary","","The task"),taskNode(b));if(taskNode(b).textContent.trim())out.push(q);
   if(s.k==="back"&&!s.fb.readAt&&student()&&window.lsTeacherFeedbackRead)setTimeout(()=>lsTeacherFeedbackRead(b.id),0);return out;}
 function paint(fk){if(!box)return;const u=at0?find(at0):null;let kids;
   /*LS298_AUTHOR_BEGIN*/if(ctxT&&window.lsAssignT){lsAssignT.paint(box,u,fk);return;}/*LS298_AUTHOR_END*/
   if(u&&!visible(u)&&!ctxT)at0=null;kids=at0&&u?detail(u,{preview:ctxT}):listPage();
-  box.replaceChildren(...kids);if(fk==="ed")setTimeout(()=>{const n=box&&box.querySelector(".asg-ed [contenteditable],.asg-ed textarea");n&&n.focus({preventScroll:true});},60);}
+  box.replaceChildren(...kids);if(fk==="ed")setTimeout(()=>{const n=box&&box.querySelector(".asg-ed [contenteditable],.asg-ed textarea,.asg-ed input,.asg-ed select");n&&n.focus({preventScroll:true});},60);}
 const writingNow=()=>!!(box&&box.querySelector(".asg-ed"));
 
 /* ---------- the card on the hub, the dates, the page ---------- */
@@ -166330,7 +166679,7 @@ function deadlines({teacher:t}){const out=[];all().filter(u=>t||visible(u)).forE
     if(!released(u)){if(O!=null)out.push({id:"j-"+u.id,title:nameOf(u),due:O,opens:true,label:"Assignment",detail:"",go:open});return;}
     const s=t&&!student()?{k:"new"}:mine(u);if(["new","draft"].includes(s.k)&&D!=null)out.push({id:"j-"+u.id,title:nameOf(u),due:D,label:"Assignment",detail:lengthOf(blockOf(u)),go:open});
     else if(s.k==="back"&&s.open&&due2(u)!=null)out.push({id:"j-"+u.id,title:nameOf(u)+", new version",due:due2(u),label:"Assignment",detail:"",go:open});});return out;}
-async function open(ctx){const s=ctx.screen({onDispose:()=>{box=null;}});ctxT=!!ctx.teacher;at0=wish();note="";look=null;if(box&&box.isConnected)box.remove();box=mk("div","tw asg");s.body.replaceChildren(box);paint();const h=box.querySelector("h1");if(h)h.focus({preventScroll:true});
+async function open(ctx){const s=ctx.screen({onDispose:()=>{box=null;}});ctxT=!!ctx.teacher;at0=wish();note="";look=null;if(box&&box.isConnected)box.remove();box=mk("div","tw asg ash");s.body.replaceChildren(box);paint();const h=box.querySelector("h1");if(h)h.focus({preventScroll:true});
   /*LS298_AUTHOR_BEGIN*/if(ctxT&&window.lsAssignT){lsAssignT.enter();return;}/*LS298_AUTHOR_END*/
   if(student()&&!staff()&&window.lsTeacherFeedbackPull&&safe(()=>str(state.settings.relayUrl),"")){const ok=await Promise.resolve(lsTeacherFeedbackPull(true)).catch(()=>false);if(ok&&box&&!writingNow())paint();}}
 /* the row on the page This week, and in the lists of what is to do */
@@ -166339,7 +166688,7 @@ function register(){if(!H()||!H().register||register.done)return;register.done=t
   H().register({key:"assignments",order:24,icon:"uiAssign",title:"hubAssign",hint:"hubAssignHint",teacherHint:"hubAssignTeacherHint",settingsTitle:"Assignments",
     labels:{hubAssign:"Assignments",hubAssignHint:"Hand in your work, read the comments, hand in a better version",hubAssignTeacherHint:"Set essays, comment on them and mark them"},
     defaultStatus:"hidden",status:true,open,summary,deadlines});}
-window.lsAssign={isAssign,all,find,blockOf,nameOf,status,mine,due,due2,opens,tries,visible,released,numberOf,lateBy,rowOf,weekRow,open:openAt,go,paint,detail,feedback,earlier,richly,fileList,facts,cap,taskNode,planOf,simple,gist,row,section,title,words,plain,plural,join,at,day,till,stamp,btn,mk,lengthOf,hasDraft,online,_upload:upload,_fetch:fetchFile,get cur(){return at0;},get box(){return box;}};
+window.lsAssign={isAssign,all,find,blockOf,nameOf,status,mine,due,due2,opens,tries,visible,released,numberOf,lateBy,rowOf,weekRow,open:openAt,go,paint,detail,feedback,earlier,richly,fileList,facts,cap,taskNode,planOf,simple,gist,row,section,title,words,plain,plural,join,at,day,till,stamp,btn,mk,lengthOf,hasDraft,online,formOf,kindOf,answers,sheet,chip,card,group,meter,rel,headOf,work,print,dueSay,_upload:upload,_fetch:fetchFile,get cur(){return at0;},get box(){return box;}};
 if(window.courseHub)register();document.addEventListener("coursehub:ready",register);
 })();
 </script>
@@ -166364,6 +166713,8 @@ const waiting=P=>A.all().map(u=>({u,b:blockOf(u),list:waits(u,P)})).filter(x=>x.
 const count=()=>waiting().reduce((a,x)=>a+x.list.length,0);
 const keep=()=>{safe(()=>snapshot());safe(()=>window.lsWeek&&lsWeek.paint());};
 const relay=()=>safe(()=>str(state.settings.relayUrl),"");
+/* the task as it is set, and for a form the parts students are asked for */
+function asked(b){const f=A.formOf(b),o=[];if(!f||plain(b.prompt))o.push(A.taskNode(b));if(f){const l=mk("ul","as-list");lsForm.parts(f).forEach((p,i)=>{const x=mk("li");x.append(mk("span","as-no",i+1),mk("span","",lsForm.nameOf(p)));l.append(x);});o.push(mk("h2","asg-h2","What they fill in"),l);}return o;}
 let sid0="",mode="",busy=false,failed="",loadedAt=0,told="";const unsent=new Map();
 
 async function load(force){if(busy||!relay())return;if(!force&&Date.now()-Math.max(loadedAt,safe(()=>lsToday.state.at,0))<3e5&&people().length)return;busy=true;failed="";A.paint();
@@ -166373,31 +166724,34 @@ const online=()=>A.online(),dirty=()=>!!(A.box&&A.box.querySelector(".asg-mk")&&
 const enter=()=>{load(false);};
 
 /* ---------- the list ---------- */
-function listPage(){const out=[],L=A.all(),now=Date.now(),P=people(),mkNew=btn("New assignment",()=>settings(null),L.length?"":"tw-main");mkNew.dataset.fk="new";const acts=[];
+function listPage(){const out=[],L=A.all(),now=Date.now(),P=people(),mkNew=btn("New assignment",()=>settings(null),"tw-main");mkNew.dataset.fk="new";const acts=[];
   if(relay()&&L.length){const r=btn(busy?"Looking\u2026":"Look again",()=>load(true));r.dataset.fk="again";acts.push(r);}if(L.length)acts.push(mkNew);
   const head=lsUi.head(A.title(),"",acts);head.querySelector("h1").tabIndex=-1;out.push(head);if(told){out.push(Object.assign(mk("p","asg-told",told),{role:"status"}));told="";}if(failed)out.push(mk("p","asg-soft",failed));
-  if(!L.length){out.push(lsUi.empty("app:hub:uiAssign","No assignments yet.","Set an essay: the task, a due date, and how you mark it. Students write or paste their text and hand it in here.",mkNew));return out;}
-  const rows=L.map(u=>{const inn=P.filter(s=>["in","back"].includes(stand(s,u).k)).length,w=waits(u,P).length,D=due(u),O=A.opens(u);
-    return {id:"as:"+u.id,name:nameOf(u),w,D,hid:u.journal.hidden,soon:!A.released(u),sub:join([u.journal.hidden?"Hidden from students":!A.released(u)&&O!=null?"Opens "+at(O):"",D!=null?(D<now?"Was due ":"Due ")+till(D):u.journal.hidden?"":"No due date",P.length&&(inn||A.released(u)&&!u.journal.hidden)?inn+" of "+P.length+" handed in":"",w?w+" to mark":""]),state:u.journal.hidden||!A.released(u)?"shut":w?"now":D!=null&&D<now&&inn?"done":"todo",go:()=>{sid0="";A.go(u.id);load(false);},word:w?"Mark":"Open"};});
+  if(!L.length){const e=lsUi.empty("app:hub:uiAssign","Set the first assignment.","Students hand it in here, one by one. You comment on it, mark it, and may ask for a better version."),g=mk("div","as-start");g.setAttribute("role","group");g.setAttribute("aria-label","What should they hand in?");
+    kinds().slice(0,8).forEach(k=>{const x=btn("",()=>settings(null,k),"as-k"),w=mk("span");w.append(mk("b","",k.name),mk("small","",k.sub));x.append(A.sheet(k.form,{on:0}),w);g.append(x);});out.push(e,g);return out;}
+  const rows=L.map(u=>{const inn=P.filter(s=>["in","back"].includes(stand(s,u).k)).length,w=waits(u,P).length,D=due(u),O=A.opens(u),hid=u.journal.hidden,soon=!A.released(u),n=Math.max(1,...P.map(s=>stand(s,u).n)),f=A.formOf(blockOf(u));
+    return {D,w,hid,soon,node:A.card(u,{pic:A.sheet(f,{on:P.length?inn/P.length:0,n}),chip:hid?["shut","Hidden"]:soon?["shut","Not open yet"]:w?["todo",w+" to mark"]:inn&&inn===P.length?["in","All marked"]:D!=null&&D<now?["draft","Past the date"]:["run","In progress"],meter:P.length&&!hid&&!soon?inn/P.length:null,
+      say:[soon&&O!=null?"Opens "+at(O):A.dueSay(D),P.length&&!hid&&!soon?inn+" of "+P.length+" handed in":A.cap(A.lengthOf(blockOf(u)))],go:()=>{sid0="";A.go(u.id);load(false);},word:w?"Mark":"Open"})};});
   const by=(a,b)=>(a.D??Infinity)-(b.D??Infinity),w=rows.filter(r=>r.w).sort(by),live=rows.filter(r=>!r.w&&!r.hid&&!r.soon).sort(by),off=rows.filter(r=>!r.w&&(r.hid||r.soon)).sort(by);
-  [["To mark",w],[w.length?"The others":"Open",live],["Not open yet",off]].forEach(([n,l])=>{if(l.length)out.push(A.section(n,l));});return out;}
+  [["To mark",w],[w.length?"The others":"Open",live],["Not open yet",off]].forEach(([n,l])=>{if(l.length)out.push(A.group(n,l.map(r=>r.node)));});return out;}
 
 /* ---------- one assignment: who has handed in, and the marking ---------- */
-const wordOf=(s,u)=>{const x=stand(s,u),g=x.fb?A.gist(x.fb.comment):"";return x.k==="in"?{t:x.n>1?"Version "+x.n+" to mark":"To mark",g:0,late:x.late}:x.k==="back"?{t:g||"Commented",g:1,late:x.late}:{t:x.began?"Begun, not handed in":"Nothing yet",g:2};};
+const partsOf=(u,d)=>{const f=A.formOf(blockOf(u));if(!f)return "";const q=lsForm.state(f,A.answers(d),d&&d.files);return q.done+" of "+q.all+" parts";};
+const wordOf=(s,u)=>{const x=stand(s,u),g=x.fb?A.gist(x.fb.comment):"";return x.k==="in"?{t:x.n>1?"Version "+x.n+" to mark":"To mark",g:0,late:x.late}:x.k==="back"?{t:g||"Commented",g:1,late:x.late}:{t:x.began?A.formOf(blockOf(u))?"Begun, "+partsOf(u,((s.record||{}).drafts||{})[blockOf(u).id]):"Begun, not handed in":"Nothing yet",g:2};};
 function desk(u){const out=[],b=blockOf(u),P=people().sort(inOrder),h=mk("header","asg-head"),h1=mk("h1","k-h1",nameOf(u)),acts=mk("div","asg-tools");h1.tabIndex=-1;
   const bk=btn("All assignments",()=>{sid0="";mode="";A.go(null);},"asg-back");bk.dataset.fk="back";acts.append(btn("Settings",()=>settings(u)),btn("See it as a student",()=>{mode="see";A.paint();}));if(relay())acts.append(btn(busy?"Looking\u2026":"Look again",()=>load(true)));
-  h.append(bk,h1,mk("p","k-line",join([u.journal.hidden?"Hidden from students":!A.released(u)&&A.opens(u)!=null?"Opens "+at(A.opens(u)):"",A.cap(A.facts(u))])),acts);out.push(h);if(told){out.push(Object.assign(mk("p","asg-told",told),{role:"status"}));told="";}if(failed)out.push(mk("p","asg-soft",failed));
-  if(!relay()){out.push(A.taskNode(b),mk("p","asg-soft","This course is not connected for saving online. Once it is (Course settings \u2192 Delivery), what students hand in appears here."));return out;}
-  if(!P.length){out.push(A.taskNode(b),mk("p","asg-soft",busy?"Looking at the class\u2026":"Nobody has worked in this course yet."));return out;}
+  const top=A.headOf(u,A.sheet(A.formOf(b),{on:P.length?P.filter(s=>stand(s,u).n>0).length/P.length:0}),h1);h.append(bk,top);top.w.append(mk("p","k-line",join([u.journal.hidden?"Hidden from students":!A.released(u)&&A.opens(u)!=null?"Opens "+at(A.opens(u)):"",relay()&&P.length?P.filter(s=>stand(s,u).n>0).length+" of "+P.length+" handed in":"",A.cap(A.facts(u))])),acts);out.push(h);if(told){out.push(Object.assign(mk("p","asg-told",told),{role:"status"}));told="";}if(failed)out.push(mk("p","asg-soft",failed));
+  if(!relay()){out.push(...asked(b),mk("p","asg-soft","This course is not connected for saving online. Once it is (Course settings \u2192 Delivery), what students hand in appears here."));return out;}
+  if(!P.length){out.push(...asked(b),mk("p","asg-soft",busy?"Looking at the class\u2026":"Nobody has worked in this course yet."));return out;}
   const grid=mk("div","asg-desk"),nav=mk("nav","asg-who"),groups=[["To mark",[]],["Marked",[]],["Not handed in",[]]];nav.setAttribute("aria-label","Students");P.forEach(s=>{const w=wordOf(s,u);groups[w.g][1].push([s,w]);});
   if(sid0&&!P.some(s=>str(s.sid)===sid0))sid0="";const cur=P.find(s=>str(s.sid)===sid0)||(innerWidth>760?(groups[0][1][0]||groups[1][1][0]||[])[0]:null)||null;grid.classList.toggle("has-one",!!(cur&&sid0));
   groups.forEach(([n,l])=>{if(!l.length)return;const g=mk("section"),ul=mk("ul");g.append(mk("h2","asg-h2",n+" ("+l.length+")"),ul);l.forEach(([s,w])=>{const li=mk("li"),x=btn("",()=>{sid0=str(s.sid);A.paint("who:"+sid0);if(innerWidth<=760){const t=A.box.querySelector(".asg-one h2");t&&t.scrollIntoView({block:"start"});}},"asg-s");x.dataset.fk="who:"+str(s.sid);x.append(mk("span","",realName(s)||"A student"),mk("small","",join([unsent.has(u.id+"|"+str(s.sid))?"Not sent yet":w.t,w.late?"late":""])));if(cur===s)x.setAttribute("aria-current","true");li.append(x);ul.append(li);});nav.append(g);});
   grid.append(nav,cur?one(u,cur,groups[0][1].map(x=>x[0])):mk("div","asg-one"));out.push(grid);return out;}
 function one(u,s,todo){const b=blockOf(u),x=stand(s,u),n=mk("article","asg-one"),sid=str(s.sid),h=mk("h2","asg-name",nice(s)),say0=mk("p","asg-say");h.tabIndex=-1;say0.setAttribute("role","status");
-  const O={sid,bid:b.id,teach:true,say:t=>{say0.textContent=t;}},b2=btn("All students",()=>{sid0="";A.paint();},"asg-all");n.append(b2,h);
-  if(!x.n){const d=((s.record||{}).drafts||{})[b.id];n.append(mk("p","asg-soft",x.began?"Has begun ("+plural(words((arr(d.fields)[0]||{}).value),"word")+"), last on "+at(+d.when)+", but has not handed anything in.":"Has not handed anything in."));return n;}
-  n.append(mk("p","asg-meta",join([x.n>1?"Version "+x.n:"","handed in "+at(+x.t.when),x.late?"after the due date":"",plain(x.t.text)?plural(words(x.t.text),"word"):"",x.open?"is writing a new version":""]).replace(/^./,c=>c.toUpperCase())));
-  const two=mk("div","asg-two"),left=mk("div","asg-main");if(plain(x.t.text)||/<img\b/i.test(x.t.text||""))left.append(A.richly(x.t.text));if(arr(x.t.files).length)left.append(A.fileList(x.t.files,O));left.append(say0);
+  const O={sid,bid:b.id,teach:true,form:A.formOf(b),say:t=>{say0.textContent=t;}},b2=btn("All students",()=>{sid0="";A.paint();},"asg-all");n.append(b2,h);
+  if(!x.n){const d=((s.record||{}).drafts||{})[b.id];n.append(mk("p","asg-soft",x.began?"Has begun ("+(partsOf(u,d)||plural(words((arr(d.fields)[0]||{}).value),"word"))+"), last on "+at(+d.when)+", but has not handed anything in.":"Has not handed anything in."));return n;}
+  n.append(mk("p","asg-meta",join([x.n>1?"Version "+x.n:"","handed in "+at(+x.t.when),x.late?"after the due date":"",partsOf(u,x.t)||(plain(x.t.text)?plural(words(x.t.text),"word"):""),x.open?"is writing a new version":""]).replace(/^./,c=>c.toUpperCase())));
+  const two=mk("div","asg-two"),left=mk("div","asg-main");left.append(A.work(b,x.t,O,w=>{const ta=n.querySelector(".asg-mk textarea:not(.rb-x)"),all=[...n.querySelectorAll(".asg-mk textarea")],t=all[all.length-1]||ta;if(!t)return;t.value=t.value.replace(/\s+$/,"")+(t.value.trim()?"\n\n":"")+w+": ";t.oninput&&t.oninput();t.focus();t.setSelectionRange(t.value.length,t.value.length);}));const pr=mk("div","asg-act");pr.append(btn("Print or save as PDF",()=>A.print(u,x.t,nice(s))));left.append(pr,say0);
   const old=A.earlier(x.t,O);if(old){left.append(mk("h3","asg-h2","Earlier versions"),old);}two.append(left,marking(u,b,s,x,todo));n.append(two);return n;}
 function marking(u,b,s,x,todo){const sid=str(s.sid),key=u.id+"|"+sid,cur=fbFor(s,b.id),fresh=x.k==="back",was=fresh?str(cur&&cur.comment):"",p=A.planOf(b),held=unsent.get(key),n=mk("aside","asg-side asg-mk"),say=mk("p","asg-say");say.setAttribute("role","status");
   const lab=mk("label","asg-f"),ta=mk("textarea","f-input");let kit=null,inp=null;const got=window.lsRubrics&&lsRubrics.read(held?held.text:was);n.append(mk("h2","asg-h2",fresh?"Your feedback":x.n>1?"Feedback on version "+x.n:"Feedback"));
@@ -166427,29 +166781,51 @@ const oneMark=max=>({id:"mark",name:"Mark",note:"",rows:[{id:"m",name:"Mark",hin
 /* a chosen rubric that is no longer there falls back to a plain mark */
 function settle(u){const b=blockOf(u);if(!b)return;b.optional=true;if(b.rubric&&lsRubrics.byId(b.rubric)){delete b.rubricIn;return;}if(b.rubric){delete b.rubric;delete b.rubricSee;}if(u.journal.mark==="none")delete b.rubricIn;else b.rubricIn=oneMark(Math.max(1,+b.points||10));}
 function fresh(){return {id:uid2(),title:"",pages:[{id:uid2(),title:"",audio:null,autoplay:false,blocks:[{id:uid2(),type:"write",prompt:"",hint:"",minWords:0,maxWords:0,points:20,w:1,optional:true}]}],journal:{assign:1,lock:false,hidden:false,files:true,tries:2}};}
-function settings(u0){const u=u0||fresh(),b=blockOf(u),j=u.journal,v=lsPeer.win("lsAssignSet",u0?"Settings":"New assignment",false),f=mk("form","asg-set"),say=mk("p","asg-say");say.setAttribute("role","alert");f.noValidate=true;
+/* what can be set: a text, or one of the forms. The class's own templates of Project Work come first, as they are worded there;
+   questions that only the built-in form has are offered with them */
+const TEXT={id:"",name:"A text",sub:"An essay, a summary, a diary",form:null};
+function kinds(){const T=window.lsTeachForms,S=T.all(),c=safe(()=>state.courseHub.project.config,null)||{},out=[TEXT],NOTE={activity:"One activity for a class, step by step",plan:"A whole lesson, from the aim to the follow-up",reflect:"After teaching or watching a lesson"};
+  const put=(id,name,list,std,own)=>{const base=S[id],L=T.solo(list);L.forEach(b=>{if(own&&own[b.id]===false)b.off=true;});if(base&&list!==base){const has=new Set(L.map(b=>b.id));let after=-1;T.solo(base).forEach(b=>{const i=L.findIndex(x=>x.id===b.id);if(i>=0){after=i;return;}if(has.size&&base.filter(x=>has.has(x.id)).length>=3){L.splice(++after,0,Object.assign(b,std?{off:true}:{}));}});}
+    L.forEach(b=>{if(id==="reflect"&&b.id==="share")b.off=true;if(b.type==="table"&&!b.start)b.start=1;});const B=lsForm.blocks(L);if(lsForm.parts({blocks:B}).length||B.some(b=>b.off))out.push({id,name:plain(name)||"Form",sub:NOTE[id]||plural(lsForm.parts({blocks:B}).length,"part"),form:{id,name:plain(name)||"Form",blocks:B}});};
+  const tp=arr(c.templates).filter(t=>t&&!t.archived&&arr(t.blocks).length),rf=arr((c.forms||{}).reflections).filter(t=>t&&!t.archived&&arr(t.blocks).length);
+  ["activity","plan"].forEach(id=>{const t=tp.find(x=>x.id===id);put(id,t?t.name:T.names[id],t?t.blocks:S[id],t&&t.std);});const r0=rf.find(x=>x.id==="reflect");put("reflect",r0?r0.name:T.names.reflect,r0?r0.blocks:S.reflect,r0&&r0.std);
+  tp.concat(rf).filter(t=>!["activity","plan","reflect"].includes(t.id)).forEach(t=>put(t.id,t.name,t.blocks,1));return out;}
+function settings(u0,k0){const u=u0||fresh(),b=blockOf(u),j=u.journal,v=lsPeer.win("lsAssignSet",u0?"Settings":"New assignment",false),f=mk("form","asg-set"),say=mk("p","asg-say");say.setAttribute("role","alert");f.noValidate=true;
   const field=(l,n,hint,c)=>{const w=mk("label","asg-f"+(c?" "+c:""));w.append(mk("span","",l),n);if(hint)w.append(mk("small","",hint));return w;},inp=(val,type)=>{const n=mk("input","f-input");n.type=type||"text";n.value=val==null?"":val;return n;},group=(...k)=>{const g=mk("div","asg-row");g.append(...k);return g;},head=t=>mk("h3","asg-h2",t);
   const sel=(l,val)=>{const s=mk("select","f-input");l.forEach(([k,t])=>{const o=mk("option","",t);o.value=k;s.append(o);});s.value=val;return s;},tick=(t,on)=>{const l=mk("label","asg-c"),c=mk("input");c.type="checkbox";c.checked=!!on;l.append(c,mk("span","",t));l.c=c;return l;};
   const ti=inp(u.title);ti.maxLength=140;const pr=mk("textarea","f-input");pr.value=b.prompt||"";pr.rows=5;const prW=mk("div","asg-f"),prL=mk("span","","The task");prW.append(prL,pr);
   const oD=inp(u.releaseDate,"date"),oT=inp(u.releaseTime||"","time"),dD=inp(u.dueDate,"date"),dT=inp(u.dueTime||"","time"),late=tick("Take work after the due date as well (it is shown as late)",j.late!==false);
   const mi=inp(b.minWords||"","number"),ma=inp(b.maxWords||"","number"),files=tick("Students may add files (PDF, Word, pictures)",j.files);[mi,ma].forEach(n=>{n.min=0;n.step=50;});
-  const how=sel([["points","A mark"],["rubric","A rubric"],["none","Comments only"]],b.rubric?"rubric":j.mark==="none"?"none":"points"),pt=inp(b.points||20,"number"),ptF=field("Out of",pt);pt.min=1;const hold={rubric:b.rubric,rubricSee:b.rubricSee},ch=lsRubrics.choice(hold,"task"),chF=mk("div","asg-f");chF.append(mk("span","","Rubric"),ch.node);
+  let kind={form:null},rub=null;/* criteria of a ready-made rubric that look only at questions nobody is asked */
+  function lack(){const F=kind.form,on=F?new Set(lsForm.parts(F).map(q=>q.id)):null,own=F&&F.blocks.some(q=>arr(rub&&rub.rows).some(x=>arr(x.at).includes(q.id))),L=own?arr(rub.rows).filter(x=>arr(x.at).length&&!x.at.some(id=>on.has(id))).map(x=>"\u201c"+str(x.name)+"\u201d"):[];
+    gap.textContent=L.length?L.join(" and ")+(L.length>1?" look":" looks")+" at questions that are not asked. Tick them above, or change the rubric.":"";gap.hidden=!L.length;}
+  const how=sel([["points","A mark"],["rubric","A rubric"],["none","Comments only"]],b.rubric?"rubric":j.mark==="none"?"none":"points"),pt=inp(b.points||20,"number"),ptF=field("Out of",pt);pt.min=1;const hold={rubric:b.rubric,rubricSee:b.rubricSee},rdy=mk("div","asg-f as-rdy"),gap=mk("p","asg-soft"),ch=lsRubrics.choice(hold,"task",false,q=>{rub=q;lack();}),chF=mk("div","asg-f");chF.append(mk("span","","Rubric"),ch.node,gap);gap.setAttribute("role","status");
   const tr=sel([["1","Once"],["2","Two versions"],["3","Three versions"],["0","As often as they like"]],String(j.tries==null?1:j.tries)),d2=inp(j.due2,"date"),d2t=inp(j.due2t||"","time"),d2F=group(field("Last day for a new version",d2),field("Time",d2t));
   const hid=tick("Hide it from students for now",j.hidden);
-  const show=()=>{ptF.hidden=how.value!=="points";chF.hidden=how.value!=="rubric";d2F.hidden=tr.value==="1";};how.onchange=tr.onchange=show;show();
-  f.append(field("Title",ti),prW,head("When"),group(field("Opens",oD,"Empty: open at once"),field("Time",oT),field("Due",dD),field("Time",dT)),late,head("What they hand in"),group(field("At least (words)",mi),field("At most (words)",ma)),files,head("How you mark it"),group(field("With",how),ptF),chF,group(field("They may hand in",tr,"A new version can follow once you have sent your feedback.")),d2F,hid);
+  /* the kind: fixed once somebody has handed in */
+  const K=kinds(),f0=A.formOf(b);if(f0){const i=K.findIndex(k=>k.id===f0.id&&k.form),x={id:f0.id,name:f0.name,sub:"As it is set now",form:JSON.parse(JSON.stringify(f0))};if(i>=0)K[i]=x;else K.push(x);}if(k0&&k0.form){const i=K.findIndex(k=>k.id===k0.id);if(i>=0)K[i]=k0;else K.push(k0);}
+  kind=f0?K.find(k=>k.id===f0.id&&k.form):k0?K.find(k=>k.id===k0.id)||K[0]:K[0];let auto=!u0;const fixed=!!u0&&people().some(s=>stand(s,u).n>0||stand(s,u).began),pk=mk("fieldset","as-pick ash"),kg=mk("div","as-kinds"),asks=mk("div","as-asks");pk.append(mk("legend","","What they hand in"),kg);
+  K.forEach(k=>{const l=mk("label","as-k"),c=mk("input"),w=mk("span");c.type="radio";c.name="asKind";c.checked=k===kind;c.disabled=fixed&&k!==kind;c.onchange=()=>{kind=k;draw();if(how.value==="rubric")ch.suggest(k.id);show();};w.append(mk("b","",k.name),mk("small","",k.sub));l.append(c,A.sheet(k.form,{on:1}),w);kg.append(l);});if(fixed)pk.append(mk("small","asg-soft","Somebody has begun, so the kind stays as it is."));
+  const draw=()=>{const f=kind.form,names=K.map(k=>k.id?k.name:"");if(auto&&(!str(ti.value)||names.includes(str(ti.value))))ti.value=f?f.name:"";asks.hidden=!f;asks.replaceChildren();if(!f)return;const L=f.blocks.filter(q=>lsForm.kinds[q.type]),cn=mk("summary"),box=mk("details"),tell=()=>{cn.textContent="Questions";cn.append(mk("small","",L.filter(q=>!q.off).length+" of "+L.length));};box.append(cn,mk("p","","Untick what you do not need this time. To change the wording, use Project Work, Templates, before you set the assignment."));
+    L.forEach(q=>{const l=tick(lsForm.nameOf(q),!q.off);l.lastChild.append(mk("small","",lsForm.kinds[q.type]));l.c.onchange=()=>{if(l.c.checked)delete q.off;else q.off=true;tell();show();};box.append(l);});tell();asks.append(box);};
+  const show=()=>{const F=kind.form,hasFile=!!F&&lsForm.parts(F).some(q=>q.type==="file");lenF.hidden=!!F;files.hidden=hasFile;prL.textContent=F?"The task (what they plan or look at)":"The task";ptF.hidden=how.value!=="points";chF.hidden=how.value!=="rubric";d2F.hidden=tr.value==="1";const p=F&&how.value!=="rubric"?lsRubrics.ready(kind.id):null;rdy.hidden=!p;rdy.replaceChildren();if(p){const g=btn("Use the ready-made criteria",()=>{how.value="rubric";ch.suggest(kind.id);show();chF.querySelector("select").focus();});g.classList.add("as-rd");rdy.append(g,mk("small","",p.rows.map(x=>x.name+" "+x.max).join(", ")+". Together "+plural(lsRubrics.full(p),"point")+"."));}lack();};
+  how.onchange=()=>{if(how.value==="rubric"&&kind.form)ch.suggest(kind.id);show();};tr.onchange=show;
+  const lenF=group(field("At least (words)",mi),field("At most (words)",ma));draw();show();
+  f.append(pk,asks,field("Title",ti),prW,head("When"),group(field("Opens",oD,"Empty: open at once"),field("Time",oT),field("Due",dD),field("Time",dT)),late,lenF,files,head("How you mark it"),group(field("With",how),ptF),rdy,chF,group(field("They may hand in",tr,"A new version can follow once you have sent your feedback.")),d2F,hid);
   v.sc.append(f);const save=btn(u0?"Save":"Set this assignment",()=>done(),"tw-main"),act=mk("div","asg-act tw");act.append(save);
   if(u0){let sure=false;const del=btn("Delete",()=>{if(!sure){sure=true;del.textContent="Yes, delete it";const n=people().filter(s=>stand(s,u).n>0).length;say.textContent=n?plural(n,"student has","students have")+" handed something in. Their texts stay in the saved records, but nobody sees them here any more.":"This cannot be undone.";return;}const i=state.units.indexOf(u);if(i>=0)state.units.splice(i,1);keep();v.off();told="\u201c"+nameOf(u)+"\u201d is deleted.";sid0="";A.go(null);});del.classList.add("asg-del");act.append(del);}
-  v.ft.append(act,say);setTimeout(()=>{safe(()=>{const n=miniRich(pr,"What should they write about? What will you look for?");pr.classList.add("hidden");pr.after(n);if(pr.__rich){pr.__rich.setAttribute("aria-label","The task");pr.__rich.setAttribute("role","textbox");pr.__rich.setAttribute("aria-multiline","true");if(pr.value)pr.__rich.innerHTML=pr.value;}});ti.focus();},0);f.onsubmit=e=>{e.preventDefault();done();};
+  v.ft.append(act,say);setTimeout(()=>{safe(()=>{const n=miniRich(pr,"What should they work on? What will you look for?");pr.classList.add("hidden");pr.after(n);if(pr.__rich){pr.__rich.setAttribute("aria-label","The task");pr.__rich.setAttribute("role","textbox");pr.__rich.setAttribute("aria-multiline","true");if(pr.value)pr.__rich.innerHTML=pr.value;}});(u0?ti:kg.querySelector("input:checked")||ti).focus();},0);f.onsubmit=e=>{e.preventDefault();done();};
   function done(){const no=(t,n)=>{say.textContent=t;n&&n.focus();},O=oD.value?new Date(oD.value+"T"+(oT.value||"00:00")).getTime():null,D=dD.value?new Date(dD.value+"T"+(dT.value||"23:59")).getTime():null,D2=d2.value&&tr.value!=="1"?new Date(d2.value+"T"+(d2t.value||"23:59")).getTime():null,a=Math.max(0,parseInt(mi.value,10)||0),z=Math.max(0,parseInt(ma.value,10)||0),p=num(pt.value);
-    if(!str(ti.value))return no("Give it a title.",ti);if(!plain(pr.value)&&!/<img\b/i.test(pr.value))return no("Write the task.",pr.__rich||pr);if(O!=null&&D!=null&&O>=D)return no("It would be due before it opens.",dD);if(a&&z&&a>z)return no("The two word limits are the wrong way round.",mi);if(how.value==="points"&&!(p>0))return no("How many points can be reached?",pt);if(D2!=null&&D!=null&&D2<=D)return no("The last day for a new version has to be after the due date.",d2);
+    if(!str(ti.value))return no("Give it a title.",ti);if(!kind.form&&!plain(pr.value)&&!/<img\b/i.test(pr.value))return no("Write the task.",pr.__rich||pr);if(kind.form&&!lsForm.parts(kind.form).length)return no("Tick at least one question.",asks.querySelector("input"));if(O!=null&&D!=null&&O>=D)return no("It would be due before it opens.",dD);if(a&&z&&a>z)return no("The two word limits are the wrong way round.",mi);if(how.value==="points"&&!(p>0))return no("How many points can be reached?",pt);if(D2!=null&&D!=null&&D2<=D)return no("The last day for a new version has to be after the due date.",d2);
     ch.apply();if(how.value==="rubric"&&!hold.rubric)return no("Choose a rubric, or write a new one.",ch.node.querySelector("select"));
-    u.title=str(ti.value);b.prompt=pr.value;b.minWords=a;b.maxWords=z;const put=(k,q,x,y)=>{if(x)u[k]=x;else delete u[k];if(x&&y)u[q]=y;else delete u[q];};put("releaseDate","releaseTime",oD.value,oT.value);put("dueDate","dueTime",dD.value,dT.value);
-    j.files=files.c.checked;j.hidden=hid.c.checked;if(late.c.checked)delete j.late;else j.late=false;j.tries=+tr.value;if(D2!=null){j.due2=d2.value;if(d2t.value)j.due2t=d2t.value;else delete j.due2t;}else{delete j.due2;delete j.due2t;}
+    u.title=str(ti.value);b.prompt=pr.value;if(kind.form){b.form=JSON.parse(JSON.stringify(kind.form));b.minWords=b.maxWords=0;}else{delete b.form;b.minWords=a;b.maxWords=z;}const put=(k,q,x,y)=>{if(x)u[k]=x;else delete u[k];if(x&&y)u[q]=y;else delete u[q];};put("releaseDate","releaseTime",oD.value,oT.value);put("dueDate","dueTime",dD.value,dT.value);
+    j.files=files.c.checked||!!kind.form&&lsForm.parts(kind.form).some(q=>q.type==="file");j.hidden=hid.c.checked;if(late.c.checked)delete j.late;else j.late=false;j.tries=+tr.value;if(D2!=null){j.due2=d2.value;if(d2t.value)j.due2t=d2t.value;else delete j.due2t;}else{delete j.due2;delete j.due2t;}
     delete b.rubric;delete b.rubricSee;delete j.mark;if(how.value==="rubric"){b.rubric=hold.rubric;if(hold.rubricSee)b.rubricSee=hold.rubricSee;const q=lsRubrics.planOf({rubric:b.rubric});b.points=Math.max(1,lsRubrics.full(q));}else if(how.value==="none")j.mark="none";else b.points=p;settle(u);
-    if(!u0)state.units.push(u);const off=safe(()=>H().components().find(c=>c.key==="assignments").status!=="active",false);keep();v.off();told=(u0?"Saved.":"\u201c"+nameOf(u)+"\u201d is set.")+(off?" Students do not see the part Assignments yet: switch it on in the Course Hub\u2019s settings.":" Students get it with the next student file or online update.");A.go(u.id);}}
+    if(!u0)state.units.push(u);const off=safe(()=>H().components().find(c=>c.key==="assignments").status!=="active",false);keep();v.off();told=(u0?"Saved.":"\u201c"+nameOf(u)+"\u201d is set.")+(off?" Students do not see the part Assignments yet: switch it on in the Course Hub\u2019s settings.":" Students get it with the next student file or online update.");if(A.box&&A.box.isConnected)A.go(u.id);else A.open(u.id);}}
+/* from Project Work: one of its templates, as an assignment for every student */
+function fromTemplate(t){const k=kinds().find(x=>x.id===t.id&&x.form);settings(null,k||{id:t.id,name:plain(t.name)||"Form",sub:"From Project Work",form:{id:t.id,name:plain(t.name)||"Form",blocks:lsForm.blocks(window.lsTeachForms.solo(t.blocks))}});}
 
-window.lsAssignT={paint,enter,count,waiting,settle,settings,fresh,stand,unsent,desk:async(id,sid)=>{sid0=str(sid);mode="";await A.open(id);sid0=str(sid);A.paint();},get state(){return {sid0,mode,busy,failed};}};
+window.lsAssignT={fromTemplate,kinds,paint,enter,count,waiting,settle,settings,fresh,stand,unsent,desk:async(id,sid)=>{sid0=str(sid);mode="";await A.open(id);sid0=str(sid);A.paint();},get state(){return {sid0,mode,busy,failed};}};
 document.addEventListener("coursehub:ready",()=>setTimeout(()=>safe(()=>A.all().forEach(settle)),0));
 })();
 </script>
@@ -167445,7 +167821,7 @@ function list(){
     const due=S.filter(s=>s.d&&s.mark==="due"&&s.kind!=="gradebook"&&!s.hiddenPart);if(due.length>2&&due.every(s=>new Date(s.d+"T23:59").getTime()<now))add("date","past:"+due.length,"All "+due.length+" due dates are in the past","They may be left from an earlier class.",dates(),"See them");},0,"slots");
   /* tasks, points, pages */
   U.forEach((u,ui)=>{const k=lsUnitKind(u),ex=!!u.exam,off=ex?u.exam.hidden||!on("exams"):k==="assign"?u.journal.hidden||!on("assignments"):k==="reading"?u.journal.hidden||!on("reading"):k==="journal"?u.journal.hidden||!on("journal"):!on("lectures");if(off)return;
-    if(k==="assign"){const b=safe(()=>lsAssign.blockOf(u),null);if(b&&!plain(b.prompt)&&!hasPic(b.prompt))add("task",u.id+":p","“"+nm(u)+"” does not say what to do","Assignment",placeOf(u));return;}
+    if(k==="assign"){const b=safe(()=>lsAssign.blockOf(u),null);if(b&&!b.form&&!plain(b.prompt)&&!hasPic(b.prompt))add("task",u.id+":p","“"+nm(u)+"” does not say what to do","Assignment",placeOf(u));return;}
     if(k==="reading"){if(!u.journal.book&&!arr(u.pages).some(p=>arr(p.blocks).some(b=>b&&(b.src||plain(b.html||b.text)))))add("page",u.id+":t","“"+nm(u)+"” has no text yet","Reading room",placeOf(u));return;}
     if(ex&&obj(u.exam.vault).on)return;const zero=[];
     arr(u.pages).forEach((p,pi)=>{if(!p||p.hidden)return;const where=safe(()=>unitLabel(ui),"Lecture")+" · "+nm(u)+" · "+(str(p.title)||"Page "+(pi+1)),go=ex?comp("exams"):k==="journal"?comp("journal"):page(u,p);

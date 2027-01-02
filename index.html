@@ -86022,7 +86022,8 @@ textarea,.rich{line-height:1.65}input::placeholder,textarea::placeholder{color:v
 .pw-root .btag .ls-ic,.pw-root .kind .ls-ic{width:15px;height:15px}
 .pw-root .ic-only{min-width:34px;padding-inline:8px!important}
 .lsed{display:block;min-width:0;max-width:100%}
-.lsed.oneline{max-width:640px}
+.lsed.oneline{max-width:640px;min-height:44px}
+.pw-root .wtbl.is-edit{table-layout:fixed;width:100%}.pw-root .wtbl.is-edit th:last-child{width:46px}
 .lst .lrow .lsed{flex:1 1 auto}
 /* buttons */
 .pw-root[data-suite] .btn{background-color:var(--lk-btn-bg,var(--sf));background-image:var(--lk-btn-bgi,none);border:var(--lk-btn-border,1px solid var(--edge2));border-radius:var(--lk-btn-radius,var(--hub-button-radius));
@@ -86781,6 +86782,11 @@ button.dk-opt{cursor:pointer}button.dk-opt:hover:where(:not(.ls-tap *)){border-c
 .t8-ib:disabled{opacity:.32;cursor:default}
 .t8-ib.t8-del:hover:where(:not(.ls-tap *)):not(:disabled){color:color-mix(in srgb,var(--warn) 82%,var(--ink));background:color-mix(in srgb,var(--warn) 12%,transparent);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
 
+/* v637: new fields on offer */
+.t8-fresh{margin:0 0 20px;padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--ac) 38%,var(--edge));border-radius:var(--t8r);background:var(--tint)}
+.t8-fresh>b{font-size:13.5px}.t8-fresh>p{margin:4px 0 10px;max-width:74ch;color:var(--muted);font-size:13px;line-height:1.5}
+.t8-newg{display:flex;flex-wrap:wrap;gap:6px 18px}.t8-newf{display:inline-flex;align-items:center;gap:8px;min-height:28px;font-size:13px;cursor:pointer}.t8-newf input{width:16px;height:16px;margin:0;accent-color:var(--ac)}
+.t8-newa{display:flex;gap:8px;margin-top:12px}.t8-newa .t8-tb:disabled{opacity:.45;cursor:default}
 /* details & settings */
 .t8-set{margin:16px 0 20px;border:1px solid var(--edge);border-radius:var(--t8r);background:var(--sf)}
 .t8-setb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--t8r);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
@@ -86885,7 +86891,7 @@ button.dk-opt{cursor:pointer}button.dk-opt:hover:where(:not(.ls-tap *)){border-c
 .pw-root .t8-pvb .record .fq.t8-sel{outline-color:var(--ac)}
 
 /* menus, picker, undo bar (they sit on .pw-root, outside .t8) */
-.t8-menu{position:fixed;z-index:1000;box-sizing:border-box;padding:6px;border:1px solid var(--edge2);border-radius:var(--t8r,8px);background:var(--sf);color:var(--ink);box-shadow:var(--shadow2);font-family:var(--sans);overflow:auto}
+.t8-menu{position:fixed;z-index:1000;box-sizing:border-box;padding:6px;border:1px solid var(--edge2);border-radius:var(--t8r,8px);background:color-mix(in srgb,oklch(from var(--sf) l c h / 1) 97%,var(--ink));color:var(--ink);box-shadow:var(--shadow2);font-family:var(--sans);overflow:auto}
 .t8-mn{min-width:250px}
 .t8-mi{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border:0;border-radius:6px;background:none;color:inherit;font:600 13px/1.3 var(--sans);text-align:left;cursor:pointer}
 .t8-mi .t8-ic{color:var(--muted)}
@@ -87638,7 +87644,7 @@ function normalizeConfig(c) {
   if (!c.forms) c.forms = {};
   if (!Array.isArray(c.forms.feedback)) c.forms.feedback = defaultForms().feedback;
   c.forms.feedback = c.forms.feedback.map(b => BLOCK_DEFS[b.type] ? b : migrateField(b));
-  if (!Array.isArray(c.forms.reflections)) c.forms.reflections = [{ id: "reflect", name: "Reflection form", blocks: Array.isArray(c.forms.reflect) ? c.forms.reflect : defaultForms().reflect }];
+  if (!Array.isArray(c.forms.reflections)) c.forms.reflections = [{ id: "reflect", name: "Reflection form", std: Array.isArray(c.forms.reflect) ? 0 : 637, blocks: Array.isArray(c.forms.reflect) ? c.forms.reflect : defaultForms().reflect }];
   delete c.forms.reflect;
   c.forms.reflections.forEach(f => { if (!Array.isArray(f.blocks)) f.blocks = []; f.blocks = f.blocks.map(b => BLOCK_DEFS[b.type] ? b : migrateField(b)); if (typeof f.introHtml !== "string") f.introHtml = ""; f.alwaysAvailable = !!f.alwaysAvailable; });
   if (!c.forms.reflections.some(f => !f.archived)) c.forms.reflections.push({ id: uid("refl"), name: "Reflection form", blocks: defaultForms().reflect.map(migrateField) });
@@ -87663,8 +87669,8 @@ function normalizeConfig(c) {
 function defaultTemplates() {
   const f = defaultForms();
   return [
-    { id: "activity", name: "Activity record", plural: "activity records", icon: "🎯", on: true, titlePh: "Give your activity a clear, simple title", blocks: f.activity.map(migrateField) },
-    { id: "plan", name: "Lesson plan", plural: "lesson plans", icon: "🗂", on: true, titlePh: "Lesson title", blocks: f.plan.map(migrateField) }
+    { id: "activity", name: "Activity record", plural: "activity records", icon: "🎯", on: true, titlePh: "Give your activity a clear, simple title", std: 637, blocks: f.activity.map(migrateField) },
+    { id: "plan", name: "Lesson plan", plural: "lesson plans", icon: "🗂", on: true, titlePh: "Lesson title", std: 637, blocks: f.plan.map(migrateField) }
   ];
 }
 const templateById = (list, id) => (list || []).find(t => t.id === id);
@@ -87842,9 +87848,11 @@ function popover(anchor, items) {
   placeFloating(m, anchor, 4);
   setTimeout(() => document.addEventListener("click", function h(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener("click", h); } }), 0);
 }
+/* v637: an answer given while the field was still free writing stands in the first cell */
+const tableRows637 = v => Array.isArray(v) ? v : typeof v === "string" && plain(v).trim() ? [[v]] : [];
 function tableCtl(b, value, opts) {
   const cols = (b.cols || []).length ? b.cols : ["Item", "Notes"]; const edit = opts.mode === "edit";
-  const rows = Array.isArray(value) ? clone(value) : []; const wrap = el("div", "tbl-wrap"), tb = el("table", "wtbl");
+  const rows = clone(tableRows637(value)); if (edit && !rows.length) for (let i = 0; i < Math.min(10, Number(b.start) || 0); i++) rows.push(cols.map(() => "")); const wrap = el("div", "tbl-wrap"), tb = el("table", "wtbl" + (edit ? " is-edit" : ""));
   const emit = () => opts.onChange(b.id, rows.filter(r => r.some(c => (c || "").trim())));
   const paint = () => {
     tb.innerHTML = ""; const th = el("tr"); cols.forEach(c => th.appendChild(el("th", "", c))); if (edit) th.appendChild(el("th")); tb.appendChild(th);
@@ -87989,9 +87997,9 @@ function techniqueCtl(b, value, opts) {
     box.innerHTML = "";
     const opts1 = (b.options || []).filter(Boolean), forms = (b.forms || []).filter(Boolean);
     if (edit) {
-      box.appendChild(el("div", "techh", "Technique"));
+      box.appendChild(el("div", "techh", b.head || "Technique"));
       const g = el("div", "techgrid"); opts1.forEach(o => { const c = el("button", "techchip" + (v.techs.includes(o) ? " on" : ""), o); c.type = "button"; c.onclick = () => { const k = v.techs.indexOf(o); k >= 0 ? v.techs.splice(k, 1) : v.techs.push(o); c.classList.toggle("on", k < 0); emit(); }; g.appendChild(c); }); box.appendChild(g);
-      if (b.own !== false) { const own = el("input", "techown"); own.type = "text"; own.placeholder = "Your own technique, or a twist on one above…"; own.value = v.own || ""; own.addEventListener("input", () => { v.own = own.value; emit(); }); own.addEventListener("paste", e => { if (!opts.pasteAllowed) { e.preventDefault(); toast(L("paste_blocked")); } }); box.appendChild(own); }
+      if (b.own !== false) { const own = el("input", "techown"); own.type = "text"; own.placeholder = b.ownPh || "Your own technique, or a twist on one above…"; own.setAttribute("aria-label", own.placeholder); own.value = v.own || ""; own.addEventListener("input", () => { v.own = own.value; emit(); }); own.addEventListener("paste", e => { if (!opts.pasteAllowed) { e.preventDefault(); toast(L("paste_blocked")); } }); box.appendChild(own); }
       if (forms.length) { box.appendChild(el("div", "techh", "Interaction")); const f = el("div", "techgrid"); forms.forEach(o => { const c = el("button", "techchip form" + (v.forms.includes(o) ? " on" : ""), o); c.type = "button"; c.onclick = () => { const k = v.forms.indexOf(o); k >= 0 ? v.forms.splice(k, 1) : v.forms.push(o); c.classList.toggle("on", k < 0); emit(); }; f.appendChild(c); }); box.appendChild(f); }
     } else {
       const all = v.techs.concat(v.own ? [v.own] : []); if (!all.length && !v.forms.length) box.appendChild(el("div", "rich ro"));
@@ -88061,7 +88069,7 @@ function fieldFilled(f, v) {
   switch (f.type) {
     case "write": case "rich": return plain(v).length > 0;
     case "steps": return Array.isArray(v) && v.some(r => !isPhase(r) && (r.text || "").trim());
-    case "table": return Array.isArray(v) && v.some(r => (r || []).some(c => plain(c || "").trim()));
+    case "table": return tableRows637(v).some(r => (r || []).some(c => plain(c || "").trim()));
     case "checklist": return typeof v === "object" && (Object.entries(v).some(([k,x])=>!k.startsWith("_")&&!!x)||customChoices319(v).some(x=>x.trim()));
     case "grid": case "peers": return !!v && typeof v === "object" && Object.values(v).some(gridCellFilled321);
     case "file": return Array.isArray(v) && v.length > 0;
@@ -88077,7 +88085,7 @@ function fieldText(f, v) {
   switch (f.type) {
     case "write": case "rich": { const d = el("div"); d.innerHTML = v; d.querySelectorAll("li").forEach(li => li.textContent = "• " + li.textContent + "\n"); d.querySelectorAll("p,br,h3,blockquote").forEach(p => p.append("\n")); return (d.textContent || "").replace(/\n{3,}/g, "\n\n").trim(); }
     case "steps": { if (!Array.isArray(v)) return ""; let n = 0; return v.map(r => { if (isPhase(r)) return "— " + (r.name || "Part") + " —"; n++; const ch = []; if (f.timed !== false && r.min !== "" && r.min != null) ch.push(r.min + " min"); if (r.form) ch.push(r.form); if (r.pts) ch.push(r.pts + " pts"); (r.tags || []).forEach(t => ch.push(t)); return n + ". " + (r.text || "") + (ch.length ? " (" + ch.join(" · ") + ")" : ""); }).join("\n"); }
-    case "table": return Array.isArray(v) ? [(f.cols || []).join(" | ")].concat(v.map(r => (r || []).map(c => plain(c || "")).join(" | "))).join("\n") : "";
+    case "table": v = tableRows637(v); return v.length ? [(f.cols || []).join(" | ")].concat(v.map(r => (r || []).map(c => plain(c || "")).join(" | "))).join("\n") : "";
     case "checklist": return checklistEntries319(f,v).map(e => (v[e.key] ? "☑ " : "☐ ") + e.text).concat(customChoices319(v).filter(x=>x.trim()).map(x=>"☑ "+(f.otherLabel||L("choice_other"))+": "+x)).join("\n");
     case "duration": return v + " min";
     case "grid": case "peers": { if (!v || typeof v !== "object") return ""; return gridRows(f,v,{}).map(r=>{const c=v[r.key]||{};return (r.memberName?r.memberName+" — ":"")+r.name+": "+[c.score?c.score+"/"+(f.max||5):"",c.answer?String(c.answer):"",c.note?plain(c.note):""].filter(Boolean).join(" — ");}).join("\n"); }
@@ -88207,26 +88215,37 @@ function saveBlob(data, name, type) {
 /* ---------- baked data and defaults ---------- */
 const DATA = (() => { try { return clone(bridge.data); } catch (e) { return {}; } })();
 const STUDENT = !!DATA._student;
-function defaultForms() {
+function defaultForms() {   /* v637: the activity record, the lesson plan and the reflection form follow the topics of the methodology course. planning: kept off the screen when a record is presented to the class */
   return {
     activity: [
+      { id: "learners", label: "Who it is for", type: "text", planning: true, hint: "Grade, level, class size and what they already know, e.g. “grade 8, A2, 22 students, have read the first page”. No names." },
       { id: "time", label: "Time", type: "duration", hint: "How long the activity takes in class. About 20 minutes is ideal; 30 is the limit.", presets: [5, 10, 15, 20, 25, 30], ideal: 20, max: 30 },
-      { id: "objectives", label: "Objectives", type: "objectives", stem: "Students will be able to", max: 4, hint: "Two to four objectives, one per card. Tag each with the thinking it asks for (Bloom) and start with a verb — the chips suggest some. Be specific about the text." },
-      { id: "technique", label: "Technique & form", type: "technique", hint: "Pick the technique(s) the activity rests on and how the class is organised. Add your own if it is not on the list.", options: BLOCK_DEFS.technique.defaults.options.slice(), forms: BLOCK_DEFS.technique.defaults.forms.slice(), own: true },
+      { id: "objectives", label: "Objectives", type: "objectives", stem: "Students will be able to", max: 4, hint: "One main aim first, then one or two small ones (<i>cieľ, čiastkové ciele</i>). Could you film it? “Do exercises 1 to 4” is an activity; “tell a partner three things about the story” is an aim. The Bloom tag helps you to sort. A lower level is not a worse one." },
+      { id: "technique", label: "Technique & form", type: "technique", hint: "Pick the technique(s) the activity rests on and how the class is organised. Then say in one sentence why it fits this class and this text.", ownPh: "Your own technique, or why this one fits this class…", options: BLOCK_DEFS.technique.defaults.options.slice(), forms: BLOCK_DEFS.technique.defaults.forms.slice(), own: true },
       { id: "aids", label: "Teaching aids", type: "rich", hint: "List everything the teacher needs to run the activity (e.g. worksheets, slides, cards, board, projector). Paste links to any files." },
-      { id: "procedure", label: "Step-by-step procedure and instructions", type: "steps", timed: true, hint: "Write clear, numbered steps. Show exactly what the teacher says or does and what the students do. Keep instructions short and student-friendly." },
+      { id: "procedure", label: "Step-by-step procedure and instructions", type: "steps", timed: true, hint: "Write clear, numbered steps: what the teacher does and what the students do. For every instruction (<i>pokyn</i>): get quiet, show it, say it short, check, go. Write at least one instruction word for word, and count the time for moving and handing out paper." },
+      { id: "check", label: "First own words and check", type: "rich", planning: true, hint: "<ul><li>When do most students first say or write something that nobody else could say for them? Name the step or the minute.</li><li>How will you see what they have learned while there is still time to react (<i>formatívne hodnotenie</i>)?</li><li>What will you do if half of them are wrong?</li></ul>" },
+      { id: "help", label: "Same aim, different help", type: "table", planning: true, start: 2, cols: ["What could stop somebody", "The help, with the same aim"], hint: "Describe the need, not the person, and no diagnosis: “reads slowly”, “is afraid to speak in front of the class”. Add a row for early finishers. (<i>diferenciácia, podporné opatrenia</i>)" },
+      { id: "problems", label: "What could go wrong", type: "table", planning: true, start: 2, cols: ["Problem", "What we will do"], hint: "Problems come in through four doors: meaning, form, pronunciation, organisation. One line for each that you expect. (<i>predpokladané problémy a riešenia</i>)" },
       { id: "files", label: "Attachments", type: "file", hint: "Worksheets, cards, slides, photos of your materials — upload them here or add a link.", max: 10, links: true },
-      { id: "sources", label: "Sources", type: "rich", hint: "<ul><li>If you adapted the activity from somewhere, give the original source (book, article, website).</li><li>Say clearly how you modified or developed it (e.g. “adapted a role-play activity into a debate format”).</li><li>If it rests on a common technique (jigsaw reading, information gap, think–pair–share), name it.</li><li>If you used any AI tools, be transparent: name the tool, give the prompts you entered, and say which parts were generated and which you wrote.</li><li>Crediting sources and tools correctly shows professionalism and responsibility.</li></ul>" },
-      { id: "reflection", label: "Comments / reflection", type: "rich", hint: "<ul><li>Why you chose this portion of the text (what made it interesting, useful, or adaptable).</li><li>Why you think the activity will work well (it encourages speaking, it is interactive, it connects to students’ experience).</li><li>Challenges you anticipate (timing, level of difficulty, group size, motivation).</li><li>How you plan to handle them (shorter instructions, scaffolding, an optional vocabulary list).</li></ul>" }
+      { id: "sources", label: "Sources", type: "rich", hint: "<ul><li>If you adapted the activity from somewhere, give the original source (book, article, website).</li><li>Say what you <b>selected</b>, <b>adapted</b>, <b>rejected</b> and <b>added</b>, and why.</li><li>If it rests on a common technique (jigsaw reading, information gap, think–pair–share), name it.</li></ul>" },
+      { id: "ai", label: "Use of AI", type: "table", planning: true, start: 1, cols: ["Tool, and what for", "What we changed", "What we checked"], hint: "Write “none” if you used none. Never enter names, health or family details of students, and do not upload pages from a coursebook. Check facts, level and minutes yourself. (<i>priznanie použitia AI</i>)" },
+      { id: "reflection", label: "Comments / reflection", type: "rich", hint: "<ul><li>Why you chose this portion of the text (what made it interesting, useful, or adaptable).</li><li>Why you think the activity will work well with these students.</li><li>After you have tried it: what was different between the plan on paper and the real minutes?</li></ul>" }
     ],
     plan: [
-      { id: "level", label: "Learners", type: "text", hint: "Who the lesson is for: age, level (e.g. B1), class size." },
+      { id: "level", label: "The class and one learner", type: "rich", planning: true, hint: "Grade, level and class size. Then one learner in two sentences, without a name: what is difficult, and what helps." },
+      { id: "standard", label: "Standard and “can do” sentence", type: "rich", planning: true, hint: "Which line of the state programme does the lesson serve (<i>výkonový štandard</i>, with the page)? Which “Can …” sentence of the CEFR fits? Look both up yourself." },
       { id: "duration", label: "Duration", type: "duration", hint: "Total lesson length.", presets: [30, 45, 60, 90], ideal: 45, max: 90 },
-      { id: "aims", label: "Aims", type: "objectives", stem: "By the end of the lesson, learners will be able to", max: 4, hint: "Main aim and 2–3 subsidiary aims. What will learners be able to do by the end that they could not at the start?" },
-      { id: "materials", label: "Materials", type: "rich", hint: "Texts, handouts, media, board plan. Paste links to any files." },
-      { id: "stages", label: "Stages", type: "steps", timed: true, hint: "One stage per numbered step: stage name, minutes, what the teacher and learners do, and the interaction pattern (T–Ss, pairs, groups)." },
-      { id: "problems", label: "Anticipated problems and solutions", type: "rich", hint: "Language, timing, classroom management — and what you will do about each." },
-      { id: "assessment", label: "Assessment and follow-up", type: "rich", hint: "How you will know the aims were met; homework or the next lesson's link." }
+      { id: "aims", label: "Aims", type: "objectives", stem: "By the end of the lesson, learners will be able to", max: 4, hint: "One main aim, then two or three small ones (<i>cieľ hodiny, čiastkové ciele</i>). Could you film it? “To practise the past simple” is not yet an aim: practise it for what?" },
+      { id: "shape", label: "Shape of the lesson", type: "technique", planning: true, hint: "How is the lesson built (<i>model hodiny</i>), and why does this shape fit the aim and the class? There are several good ones.", head: "Shape", ownLabel: "Why:", ownPh: "Why this shape fits, or another one…", options: ["PPP: present, practise, produce", "Task-based: try first, then look at the language", "CAP: context, analysis, practice", "Test–teach–test", "ESA: engage, study, activate", "EUR: evokácia, uvedomenie, reflexia", "Before, while and after a text"], forms: [], own: true },
+      { id: "materials", label: "Materials", type: "rich", hint: "Texts, handouts, media, board plan. Paste links to any files. If you use a page from a coursebook: what do you select, adapt, reject and add, and why?" },
+      { id: "stages", label: "Stages", type: "steps", timed: true, hint: "One stage per numbered step: its name, minutes, what the teacher and learners do, and who talks to whom (T–Ss, pairs, groups). Add its small aim: what does it give to the next stage? Plan about 40 of 45 minutes, and write one instruction word for word." },
+      { id: "check", label: "First own words and check", type: "rich", planning: true, hint: "<ul><li>When do most students first say or write something that nobody else could say for them? Name the step or the minute.</li><li>How will you see what they have learned while there is still time to react (<i>formatívne hodnotenie</i>)?</li><li>What will you do if half of them are wrong?</li></ul>" },
+      { id: "help", label: "Same aim, different help", type: "table", planning: true, start: 2, cols: ["What could stop somebody", "The help, with the same aim"], hint: "Describe the need, not the person, and no diagnosis: “reads slowly”, “is afraid to speak in front of the class”. Add a row for early finishers. (<i>diferenciácia, podporné opatrenia</i>)" },
+      { id: "problems", label: "Anticipated problems and solutions", type: "table", planning: true, start: 2, cols: ["Problem", "What I will do"], hint: "Problems come in through four doors: meaning, form, pronunciation, organisation. One line for each that you expect. (<i>predpokladané problémy a riešenia</i>)" },
+      { id: "assessment", label: "Assessment and follow-up", type: "rich", hint: "How you will know that the aim was met, e.g. a slip of paper at the end (<i>výstupný lístok</i>). Which words or forms will come back, and when? Homework, if it helps." },
+      { id: "ai", label: "Use of AI", type: "table", planning: true, start: 1, cols: ["Tool, and what for", "What I changed", "What I checked"], hint: "Write “none” if you used none. Never enter names, health or family details of students, and do not upload pages from a coursebook. Check facts, level and minutes yourself. (<i>priznanie použitia AI</i>)" },
+      { id: "final", label: "Before I hand it in", type: "checklist", planning: true, allowOther: false, hint: "Seven questions for every plan, also for plans by a machine or a coursebook.", items: ["Aim: the aim, the activities and the check fit together", "Level: the language is right for these learners, also in my instructions", "Facts: everything is true", "World: our learners and their lives appear, too", "Clock: the minutes add up, with time for moving and paper", "Standard: the reference is correct", "Everybody: every learner can take part"] }
     ],
     feedback: [
       { id: "clarity", label: "Clarity of instructions", type: "scale", min: 1, max: 5, lo: "lost", hi: "crystal clear" },
@@ -88257,9 +88276,12 @@ function defaultForms() {
       { id: "prepared", label: "How well prepared was I?", type: "likert", min: 1, max: 5, lo: "not at all", hi: "fully" },
       { id: "share", label: "How much did I contribute to the group's work?", type: "likert", min: 1, max: 5, lo: "very little", hi: "a great deal", colour: "up" },
       { id: "mates", label: "Working with each teammate", type: "peers", hint: "One rating per person, and a word on why if you like. Only the teacher sees this.", max: 5, lo: "not so good", hi: "good", colour: "up", notes: true, notePh: "Why? (optional)" },
+      { id: "saw", label: "What I saw, and what I only assume", type: "table", start: 2, cols: ["I saw or heard (a camera would show it)", "Perhaps it means …"], hint: "“Six people spoke” is seen. “They were bored” is a conclusion. Both are allowed, each in its own column." },
+      { id: "evidence", label: "What the students can do now", type: "write", hint: "What did they say, write or do that shows learning? “They were busy” or “they liked it” does not show it yet. If nothing showed it, say so." },
       { id: "well", label: "What went well for me", type: "write", hint: "Name one moment you are proud of — planning, presenting, or helping a groupmate." },
-      { id: "change", label: "What I would do differently next time", type: "write", hint: "Be specific: a step, a decision, a habit." },
-      { id: "learned", label: "What this project taught me about teaching", type: "write", hint: "Two or three sentences." }
+      { id: "change", label: "What I would do differently next time", type: "write", hint: "Choose one step. How will you notice that it worked?" },
+      { id: "learned", label: "What this project taught me about teaching", type: "write", hint: "“I used to think … Now I think … because …” Or: “I still think …, and now I know why.” What was the moment?" },
+      { id: "ican", label: "I can …", type: "grid", hint: "Nobody marks this. It is a map for you, and a lower number than last time is allowed. Adapted from EPOSTL, the portfolio for future language teachers (Newby and others, 2007).", items: ["write one exact aim for a lesson", "plan how much time an activity needs", "give a short instruction and show it", "create a friendly climate in which people want to speak", "see what a learner does well and what comes next", "accept feedback and use it"], max: 5, lo: "not yet", hi: "yes, with proof", colour: "up", notes: true, notePh: "My proof (optional)" }
     ]
   };
 }
@@ -88273,7 +88295,7 @@ function defaultRoles() {
     { id: "research", name: "Researcher", icon: "🔍", desc: "Finds and checks the sources." }
   ];
 }
-function defaultConfig() { return { groups: [], rounds: [], forms: { feedback: defaultForms().feedback, reflections: [{ id: "reflect", name: "Reflection form", blocks: defaultForms().reflect }] }, reportForms: null, templates: null, feedbackIntro: "", roles: null, roleOf: {}, timeline: { stages: [], progress: {} }, intro: { on: false, title: "", blocks: [] }, skills: { on: false, title: "", intro: "" }, paste: { all: false, allow: [] }, ver: 0 }; }
+function defaultConfig() { return { groups: [], rounds: [], forms: { feedback: defaultForms().feedback, reflections: [{ id: "reflect", name: "Reflection form", std: 637, blocks: defaultForms().reflect }] }, reportForms: null, templates: null, feedbackIntro: "", roles: null, roleOf: {}, timeline: { stages: [], progress: {} }, intro: { on: false, title: "", blocks: [] }, skills: { on: false, title: "", intro: "" }, paste: { all: false, allow: [] }, ver: 0 }; }
 function newClass(id, title) { return { id: id || ("projects-" + new Date().getFullYear()), title: title || "Project Work", config: defaultConfig(), published: 0, publishedVer: 0 }; }
 /* ROOT is what is saved and baked: one relay, several classes. `state` is a window onto the current class so the rest of the code reads state.config / state.title / state.courseId as before. */
 const ROOT = { relayUrl: "", teacherKey: "", theme: "paper", favs: [], classes: [], current: "" };
@@ -90209,7 +90231,7 @@ function formsPdf(forms, docTitle) {
       case "file": label(b, 30); need(16); P.text(M + 13, y + 9, "Files or links:", 8, "F1", .35); blank(M + 75, CW - 75, y + 11); y += 16; blank(M + 13, CW - 13, y + 8); y += 13; break;
       case "duration": { const t = pdfPlain(b.label) || def.label; qn++; need(18); P.text(M, y + 10, qn + ".  " + t, 9, "F2", 0); const lw = pdfW.width(qn + ".  " + t, 9, true) + 10; P.text(M + lw, y + 10, "Minutes:", 8, "F1", .35); blank(M + lw + 38, 40, y + 12); if (b.ideal) P.text(M + lw + 84, y + 10, "(about " + b.ideal + (b.max ? ", at most " + b.max : "") + ")", 7, "F3", .45); y += 17; break; }
       case "objectives": { label(b, 40); const n = Math.max(2, Math.min(5, +b.max || 3)); const stem = pdfPlain(b.stem); if (stem) para(stem + " …", 8, "F3", .35, 13); for (let i = 1; i <= n; i++) { need(LINE); y += LINE; P.text(M + 13, y - 2, i + ".", 7.5, "F1", .45); blank(M + 24, CW - 24, y); } y += 4; break; }
-      case "technique": label(b, 40); flowOptions(b.options || [], "box", 7.5); if (b.forms && b.forms.length) { y += 2; flowOptions(b.forms, "box", 7.5); } if (b.own) { need(14); P.text(M, y + 9, "Other:", 8, "F1", .3); blank(M + 30, CW - 30, y + 11); y += 14; } break;
+      case "technique": label(b, 40); flowOptions(b.options || [], "box", 7.5); if (b.forms && b.forms.length) { y += 2; flowOptions(b.forms, "box", 7.5); } if (b.own) { need(14); P.text(M, y + 9, b.ownLabel || "Other:", 8, "F1", .3); blank(M + 30, CW - 30, y + 11); y += 14; } break;
       default: label(b, 3 * LINE); ruled(3);
     }
     y += 7;
@@ -90486,8 +90508,13 @@ function loadSample() {
     technique: { techs: ["Jigsaw reading"], own: "Home groups of four; expert groups on the same section, then back home to retell.", forms: ["Small groups", "Whole class"] },
     aids: "<ul><li>Four section cards, one per group member</li><li>A one-page timeline handout with blanks</li><li>Board for the final question</li></ul>",
     procedure: [{ kind: "phase", name: "Warm-up" }, { text: "Divide the story into four sections and hand one card to each member of the home group.", min: 2, form: "Whole class", tags: ["cards"] }, { kind: "phase", name: "Main activity" }, { text: "Everyone reads silently; underline two facts and one question.", min: 5, form: "Individual" }, { text: "Expert groups: compare notes on the same section, agree on a three-sentence summary.", min: 5, form: "Small groups", pts: 10 }, { text: "Home groups: retell in order and fill in the timeline together.", min: 6, form: "Small groups", pts: 10, tags: ["timeline handout"] }, { kind: "phase", name: "Close-down" }, { text: "Whole class: When did you first suspect the ending? Two groups answer.", min: 2, form: "Whole class", tags: ["board"] }],
-    sources: "<p>Adapted from the jigsaw technique (Aronson, 1978) as described in Harmer, <i>The Practice of English Language Teaching</i>, ch. 17. The timeline handout is our own. AI transparency: we asked an AI tool for three alternative discussion questions and kept one (the last step); the rest we wrote ourselves.</p>",
+    sources: "<p>Adapted from the jigsaw technique (Aronson, 1978) as described in Harmer, <i>The Practice of English Language Teaching</i>, ch. 17. The timeline handout is our own.</p>",
     files: [{ link: true, url: "https://drive.google.com/", name: "timeline-handout.pdf", mime: "application/pdf", byName: "Petra Horváthová", when: Date.now() - 4 * 3600000 }, { link: true, url: "https://drive.google.com/", name: "section-cards.docx", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", byName: "Marek Novák", when: Date.now() - 3 * 3600000 }],
+    learners: "Grade 9, B1, 24 students. They have not read the story yet.",
+    check: "<ul><li>Step 3: everybody retells a section in their own words.</li><li>Before the last question, each home group shows its timeline.</li><li>If half of them are wrong, two groups compare their timelines before we go on.</li></ul>",
+    help: [["Reads slowly", "The shortest section, with the three key sentences in bold"], ["Is afraid to speak in front of the class", "Retells to one partner first"], ["Finishes early", "Writes one question that the story does not answer"]],
+    problems: [["Groups of uneven size", "Two students share one card"], ["“What means lottery?”", "A picture of a lottery ticket before the reading"]],
+    ai: [["A chatbot, for three alternative discussion questions", "We kept one and rewrote it", "That the story really answers it"]],
     reflection: "<p>We chose the section split because the story's four movements are almost even and each ends on a small reveal, so the retelling has suspense. We expect timing trouble in the expert groups — slow readers will still be underlining — so we will give a two-minute warning. Motivation should be fine: nobody can finish the timeline alone.</p>"
   };
   const data = {}; tpl.blocks.filter(isWorkBlock).forEach(b => { if (txt[b.id]) data[b.id] = txt[b.id]; else if (b.type === "write") data[b.id] = "<p>Sample text for “" + esc(cleanLabel(b.label) || "this section") + "”.</p>"; else if (b.type === "short") data[b.id] = "Sample"; });
@@ -91727,7 +91754,8 @@ function t8Rail(app, t) {
   const fresh = tab => { T.formTab = tab; T.t8open = null; T.t8set = true; T.t8focusName = true; touchCfg(); renderForms(app); };
   grp("Project templates", "What groups write together",
     tplList().filter(x => !x.archived).map(x => mk(x.id, x.name || "Untitled", projectMark(x, "template"), (x.blocks || []).length, x.on === false)),
-    ["New project template", () => { const n = { id: uid("t"), name: "New project", plural: "", icon: "app:project:template-project", on: true, titlePh: "", blocks: [] }; tplList().push(n); fresh(n.id); }]);
+    ["New project template", e => { const empty = () => { const n = { id: uid("t"), name: "New project", plural: "", icon: "app:project:template-project", on: true, titlePh: "", blocks: [] }; tplList().push(n); fresh(n.id); }, more = defaultTemplates().filter(d => !tplList().some(x => x.id === d.id)); if (!more.length || !e) { empty(); return; }
+      t8Menu(e.currentTarget, more.map(d => ({ label: d.name, icon: "page", hint: "Ready to use, with " + d.blocks.length + " questions. You can change all of them.", go: () => { tplList().push(d); fresh(d.id); } })).concat([{ sep: true }, { label: "Empty template", icon: "plus", go: empty }])); }]);
   grp("Feedback & reflection", "Sent after a demonstration",
     [mk("feedback", "Feedback form", t8ic("meter"), (cfg().forms.feedback || []).length)].concat(activeReflectionForms().map(f => mk("refl:" + f.id, f.name || "Reflection form", t8ic("pen"), (f.blocks || []).length))),
     ["New reflection form", () => { const f = { id: uid("refl"), name: "New reflection form", blocks: [] }; cfg().forms.reflections.push(f); fresh("refl:" + f.id); }]);
@@ -91739,6 +91767,27 @@ function t8Rail(app, t) {
   return rail;
 }
 
+/* v637: the built-in templates got new fields. A class that has the older ones is offered them, field by field; wording of
+   its own, the order and the answers already given stay. Asked once for each template */
+function t8New637(app, t, list) {
+  const r = t8Rec(t); if (!r || (r.std || 0) >= 637 || t.introPage || t.skills || t.report) return null;
+  const std = t.reflection ? (r.id === "reflect" ? defaultForms().reflect.map(migrateField) : null) : t.feedback ? null : (defaultTemplates().find(x => x.id === t.id) || {}).blocks;
+  if (!std) return null;
+  const has = new Set(list.map(b => b.id)), miss = std.filter(b => !has.has(b.id)), kept = std.length - miss.length;
+  if (!miss.length || kept < 3) return null;   /* made into something else long ago */
+  const pick = new Set(miss.map(b => b.id)), box = el("section", "t8-fresh"); box.setAttribute("aria-label", "New fields");
+  const done = () => { r.std = 637; touchCfg(); t8Keep(app, null, () => renderForms(app)); };
+  box.append(el("b", "", "New fields for this " + (t.reflection ? "form" : "template")), el("p", "", "Untick what you do not need. Your own wording and the answers already given stay as they are. Students see the new fields after you publish."));
+  const g = el("div", "t8-newg"), add = el("button", "t8-tb on"); add.type = "button";
+  const say = () => { add.textContent = pick.size === 1 ? "Add 1 field" : "Add " + pick.size + " fields"; add.disabled = !pick.size; };
+  miss.forEach(b => { const l = el("label", "t8-newf"), c = el("input"); c.type = "checkbox"; c.checked = true; c.onchange = () => { c.checked ? pick.add(b.id) : pick.delete(b.id); say(); }; l.append(c, el("span", "", cleanLabel(b.label))); g.appendChild(l); });
+  add.onclick = () => {
+    t8Snap(list, "add the new fields"); const n = pick.size;
+    std.forEach((b, i) => { if (!pick.has(b.id)) return; let at = -1; for (let k = i - 1; k >= 0 && at < 0; k--) at = list.findIndex(x => x.id === std[k].id); list.splice(at + 1, 0, clone(b)); });
+    done(); t8Snack(n === 1 ? "1 field added." : n + " fields added.", app); };
+  const no = el("button", "t8-tb", "No, thanks"); no.type = "button"; no.onclick = done;
+  const a = el("div", "t8-newa"); a.append(add, no); box.append(g, a); say(); return box;
+}
 function t8Settings(app, t, refreshHead) {
   const rec = t8Rec(t), kind = t8Kind(t), open = !!T.t8set;
   const box = el("section", "t8-set" + (open ? " is-open" : ""));
@@ -91856,7 +91905,7 @@ function renderForms(app) {
     items.push({ label: "Reset to the built-in", icon: "reset", go: async () => {
       if (!await ask("Reset this " + kind.name.toLowerCase() + "?", "Its blocks are replaced by the built-in " + (t.feedback && !t.reflection && !t.report && !t.skills ? "feedback form" : t.id === "plan" ? "lesson plan" : t.feedback ? kind.name.toLowerCase() : "activity record") + ". You can undo this straight afterwards.", "Reset")) return;
       const d = t.skills ? defaultForms().skills : t.report ? defaultForms().report : t.reflection ? defaultForms().reflect.map(migrateField) : t.feedback ? defaultForms().feedback.map(migrateField) : (defaultTemplates().find(x => x.id === t.id) || defaultTemplates()[0]).blocks;
-      t8Snap(list, "reset"); list.splice(0, list.length, ...clone(d)); T.t8open = null; touchCfg(); renderForms(app); t8Snack("Reset to the built-in.", app); } });
+      t8Snap(list, "reset"); list.splice(0, list.length, ...clone(d)); T.t8open = null; const r7 = t8Rec(t); if (r7 && !t.skills && !t.report) r7.std = 637; touchCfg(); renderForms(app); t8Snack("Reset to the built-in.", app); } });
     if (!t.feedback || t.reflection || t.report) items.push({ label: "Delete " + kind.name.toLowerCase() + "…", icon: "trash", soft: true, go: async () => {
       if (t.reflection) { if (activeReflectionForms().length < 2) { toast("Keep at least one reflection form."); return; } if (!await ask("Delete this reflection form?", "Reflection tasks that use it fall back to the first form.", "Delete")) return; cfg().forms.reflections = cfg().forms.reflections.filter(f => f !== t.reflectionForm); T.formTab = "refl:" + activeReflectionForms()[0].id; }
       else if (t.report) { if (activeReportForms().length < 2) { toast("Keep at least one report form."); return; } if (!await ask("Delete this report form?", "Reports that use it fall back to the first form.", "Delete")) return; cfg().reportForms = cfg().reportForms.filter(f => f !== t.rf); T.formTab = "rf:" + activeReportForms()[0].id; }
@@ -91871,6 +91920,7 @@ function renderForms(app) {
   main.appendChild(el("p", "t8-hint", kind.hint));
   const refreshHead = name => { const n = head.querySelector(".t8-name"); if (n) n.textContent = name; const r = shell.querySelector(".t8-item.on .t8-in"); if (r) r.textContent = name; const rt = shell.querySelector(".t8-railtog b"); if (rt) rt.textContent = name; };
   main.appendChild(t8Settings(app, t, refreshHead));
+  const nf = t8New637(app, t, list); if (nf) main.appendChild(nf);
 
   /* the sheet */
   const sheet = el("div", "t8-sheet"); sheet.setAttribute("role", "list"); sheet.setAttribute("aria-label", "Blocks of " + (t.name || "this sheet")); main.appendChild(sheet);
@@ -93213,7 +93263,7 @@ async function p41Make(o, say) {
         if (isPhase(r)) { para([{ t: plain(r.name || "Part") || "Part", f: "F2", c: p41Ink(gc) }], { size: 9.5, keep: 14, after: 2 }); continue; }
         if (!plain(r.text || "")) continue; n++; const ch = []; if (b.timed !== false && r.min !== "" && r.min != null) ch.push(r.min + " min"); if (r.form) ch.push(r.form); if (r.pts) ch.push(r.pts + " pts"); (r.tags || []).forEach(x => ch.push(plain(x)));
         para([{ t: plain(r.text) }].concat(ch.length ? [{ t: "  (" + ch.join(" · ") + ")", f: "F1", c: P41_MUT }] : []), { ind: 18, mark: n + ".", markW: 18, markF: "F2", markC: P41_INK, after: 3 }); } return; }
-    if (t === "table") { const rows = (Array.isArray(v) ? v : []).map(r => (r || []).map(c => plain(c || ""))).filter(r => r.some(c => c)); const hd = (b.cols || []).map(c => cleanLabel(c)); table(hd.some(Boolean) ? hd : null, rows); return; }
+    if (t === "table") { const rows = tableRows637(v).map(r => (r || []).map(c => plain(c || ""))).filter(r => r.some(c => c)); const hd = (b.cols || []).map(c => cleanLabel(c)); table(hd.some(Boolean) ? hd : null, rows); return; }
     if (t === "checklist") { checklistEntries319(b, v).forEach(e => option(plain(e.text), !!v[e.key], "box", gc, e.retired ? [{ t: "  (an option no longer listed)", f: "F3", c: P41_MUT }] : null));
       customChoices319(v).filter(x => x.trim()).forEach(x => option((cleanLabel(b.otherLabel) || L("choice_other")) + ": " + x, true, "box", gc)); return; }
     if (t === "choice") { const opts = [...new Set((b.opts || []).map(String).filter(x => x.trim()))], cur = String(v);
@@ -93944,7 +93994,7 @@ function packageModal() {/*LS298_AUTHOR_BEGIN*/
  restoreProjectFileHandle=async()=>null;
  manualProjectFileSave=async()=>{flushTeacherConfig320();await bridge.saveMaster();};
  writeProjectFile=async()=>{flushLocalRecovery();return true;};
- applyTheme=function(){const palette=bridge.palette();if(/^(transparent|rgba\([^)]*,\s*0(?:\.0*)?\))$/i.test(String(palette['--lk-pt-color']||'').trim()))palette['--lk-pt-color']=palette['--ink'];Object.entries(palette).forEach(([k,v])=>body.style.setProperty(k,v));body.dataset.theme=bridge.dark()?'dark':'light';body.dataset.suite=bridge.suite();hubDecorateNav(body);Object.assign(body.dataset,bridge.designFlags());const word=body.querySelector('.brand .wm');if(word)word.textContent=bridge.componentTitle();};
+ applyTheme=function(){const palette=bridge.palette();['pt','t','ebt','chip'].forEach(k=>{k='--lk-'+k+'-color';if(/^(transparent|rgba\([^)]*,\s*0(?:\.0*)?\))$/i.test(String(palette[k]||'').trim()))palette[k]=palette['--ink'];});Object.entries(palette).forEach(([k,v])=>body.style.setProperty(k,v));body.dataset.theme=bridge.dark()?'dark':'light';body.dataset.suite=bridge.suite();hubDecorateNav(body);Object.assign(body.dataset,bridge.designFlags());const word=body.querySelector('.brand .wm');if(word)word.textContent=bridge.componentTitle();};
  settingsModal=()=>bridge.settings();appsScriptModal=()=>bridge.settings();packageModal=()=>bridge.export();
  const _refresh=refreshAll;
  refreshAll=async function(quiet){
@@ -132337,7 +132387,7 @@ function fieldsOf(it){const t=tplOf(it,TK.templates),d=it.data||{};
  if(t)return (t.blocks||[]).filter(b=>d[b.id]!=null&&d[b.id]!=='').map(b=>({f:b,v:d[b.id]}));
  return Object.keys(d).map(k=>({f:{id:k,label:k,type:Array.isArray(d[k])?'steps':d[k]&&typeof d[k]==='object'&&d[k].pages?'slides':typeof d[k]==='number'?'duration':'write'},v:d[k]}));}
 const label=f=>plain(f.label||'')||({steps:'Step-by-step procedure',duration:'Time',objectives:'Objectives',technique:'Technique & form',file:'Attachments',slides:'Activity slides'})[f.type]||'';
-const forClass=f=>!/source|reflect|comment|evaluat|self-?assess/i.test(f.id+' '+(f.label||''));
+const forClass=f=>!f.planning&&!/source|reflect|comment|evaluat|self-?assess|anticipated problem/i.test(f.id+' '+(f.label||''));
 const isAid=f=>/aid|material|resource|equipment|need/i.test(f.id+' '+(f.label||''));
 function minutesOf(it){for(const {f,v} of fieldsOf(it))if(f.type==='duration'&&+v>0)return +v;let s=0;for(const {f,v} of fieldsOf(it))if(f.type==='steps'&&Array.isArray(v))v.forEach(r=>{if(r&&r.kind!=='phase'&&+r.min>0)s+=+r.min;});return s||0;}
 function deckOf(it){for(const {f,v} of fieldsOf(it))if(f.type==='slides'&&v&&Array.isArray(v.pages)&&v.pages.some(Boolean))return v;return null;}
@@ -132401,7 +132451,7 @@ function openFull(it){closeFull();const g=groupOf(it.gid),min=minutesOf(it),deck
  const page=mk('div','tkf-page');ov.append(page);
  const head=mk('header','tkf-head');const k=mk('div','tkf-kicker');const dot=mk('i','tk-dot');if(g.colour)dot.style.background=g.colour;k.append(dot,mk('span','',(kindName(it)+' · '+(g.name||'Group'))));
  head.append(k,mk('h1','tkf-title',it.title||'Our activity'));
- const chips=mk('div','tkf-chips');fieldsOf(it).forEach(({f,v})=>{if(f.type==='technique'&&v&&typeof v==='object'){(v.techs||[]).concat(v.own?[v.own]:[]).forEach(x=>chips.append(mk('span','tkf-chip',plain(x))));(v.forms||[]).forEach(x=>chips.append(mk('span','tkf-chip tkf-form',plain(x))));}});
+ const chips=mk('div','tkf-chips');fieldsOf(it).forEach(({f,v})=>{if(f.type==='technique'&&!f.planning&&v&&typeof v==='object'){(v.techs||[]).concat(v.own?[v.own]:[]).forEach(x=>chips.append(mk('span','tkf-chip',plain(x))));(v.forms||[]).forEach(x=>chips.append(mk('span','tkf-chip tkf-form',plain(x))));}});
  if(min)chips.append(mk('span','tkf-chip tkf-time',min+' min'));if(chips.children.length)head.append(chips);page.append(head);
  const grid=mk('div','tkf-grid');const main=mk('main','tkf-main'),side=mk('aside','tkf-side');grid.append(main,side);page.append(grid);
  const fields=fieldsOf(it).filter(x=>forClass(x.f));

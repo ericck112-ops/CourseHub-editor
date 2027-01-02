@@ -164994,7 +164994,7 @@ if(window.courseHub)register();document.addEventListener("coursehub:ready",regis
 .lrb-o>b{display:inline;font-weight:650}.lrb-o>i{float:right;margin-left:6px;font-style:normal;font-variant-numeric:tabular-nums;color:var(--b-s)}.lrb-o>span{display:block;clear:both;margin-top:3px;color:var(--b-s)}
 .lrb p.lrb-said:not(#k#k#k#k#k#k){display:none;margin:7px 0 0;font-size:13px;line-height:18px;color:var(--b-s)}
 @container (max-width:640px){.lrb-o>span{display:none}.lrb p.lrb-said:not(#k#k#k#k#k#k){display:block}.lrb-o:not(#k#k#k#k#k#k){padding:7px 8px;text-align:center}.lrb-o>i{float:none;display:block;margin:0}}
-@container (max-width:330px){.lrb-c{grid-template-columns:repeat(2,minmax(0,1fr))}.lrb-o:nth-child(n+3):not(#k#k#k#k#k#k){border-top:1px solid var(--b-l)}.lrb-o:nth-child(odd):not(#k#k#k#k#k#k#k){border-left:0}}
+@container (max-width:330px){.lrb-c{grid-template-columns:repeat(2,minmax(0,1fr))}.lrb-o:nth-child(n+3):not(#k#k#k#k#k#k){border-top:1px solid var(--b-l)}.lrb-o:nth-child(odd):not(#k#k#k#k#k#k#k){border-left:0}.lrb-c:has(>.lrb-o:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.lrb-c>.lrb-o:nth-child(3):last-child:not(#k#k#k#k#k#k#k#k){border-top:0;border-left:1px solid var(--b-l)}}
 .lrb-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0 2px;border-top:1px solid var(--b-l);font-size:14px}.lrb-tot b{font-size:17px;font-variant-numeric:tabular-nums}.lrb-tot span{color:var(--b-s)}
 @media (pointer:coarse){.lrb-o:not(#k#k#k#k#k#k){min-height:48px}.lrb-i>input:not(#k#k#k#k#k#k#k){height:44px;min-height:44px;font-size:16px}}
 /* the window that shows it */
@@ -165062,7 +165062,7 @@ html body .lrb-g :is(th,td):not(#k#k#k#k#k#k#k):not(:first-child):not(.lrb-gp):n
 .lrb-g td>.lrb-p{padding:0 11px}html body .lrb-g td>textarea+textarea:not(#k#k#k#k#k#k#k#k){margin-top:0!important;color:var(--k-soft)}html body .lrb-g td>.lrb-p+textarea:not(#k#k#k#k#k#k#k#k){margin-top:0!important;padding-top:3px}
 html body .lrb-g td:first-child>textarea:not(#k#k#k#k#k#k#k#k){margin-left:-11px;width:calc(100% + 11px)}.lrb-gl>div{padding:0 0 0 5px}
 /* the choice in a task's settings */
-.lrb-ch{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start}.lrb-ch select{width:100%}.lrb-chl{font-size:13px;line-height:18px}.lrb-ch [hidden]{display:none!important}
+.lrb-ch{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:start}.lrb-ch select{width:100%}.lrb-chl{font-size:13px;line-height:18px}.lrb-ch p.lrb-chs{margin:0;font-size:14px;line-height:20px;color:var(--k-soft)}.lrb-ch [hidden]{display:none!important}
 @media (max-width:760px){.lrb-two{grid-template-columns:minmax(0,1fr)}.lrb-see:not(#k#k#k#k){flex:1 1 100%}html body .lrb-dlg .lrb-b:not(#k#k#k#k#k#k#k#k#k){min-height:44px}html body .lrb-dlg :is(input[type=text],textarea,select):not(#k#k#k#k#k#k#k#k#k){min-height:44px;font-size:16px}}
 /* in Project Work: a shared rubric in place of categories of its own */
 .lrb-offer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0}
@@ -165158,7 +165158,7 @@ function marker(p,scores,o){o=o||{};const n=mk("div","lrb lrb-m"),tot=mk("div","
     const set=v=>{if(v==null)delete scores[x.id];else scores[x.id]=r2(Math.max(0,Math.min(x.max,v)));paint();total();if(o.onChange)o.onChange(scores);};
     inp.addEventListener("input",()=>{const t=inp.value.trim().replace(",",".");if(t===""||num(t)!=null)set(num(t));});inp.addEventListener("change",()=>{inp.value=num(scores[x.id])==null?"":scores[x.id];});
     if(L.length){const f=mk("div","lrb-c");f.setAttribute("role","radiogroup");f.setAttribute("aria-label",x.name);f.style.setProperty("--n",L.length);
-      L.forEach(l=>{const c=mk("label","lrb-o"),r=mk("input");r.type="radio";r.name=g;r.addEventListener("change",()=>{inp.value=l.p;set(l.p);});c.append(r,mk("b","",l.n),mk("i","",String(l.p)));if(l.d)c.append(mk("span","",l.d));f.append(c);cells.push({l,n:c,r});});row.append(f,said);}
+      L.forEach(l=>{const c=mk("label","lrb-o"),r=mk("input");r.type="radio";r.name=g;r.addEventListener("change",()=>{inp.value=l.p;set(l.p);});c.append(r,mk("b","",l.n),mk("i","",String(l.p)));if(l.d){c.append(mk("span","",l.d));c.title=l.d;}f.append(c);cells.push({l,n:c,r});});row.append(f,said);}
     paint();n.append(row);});
   total();n.append(tot);return n;}
 /* a task is found by its id; a question of an exam is marked on the exam's own page, not here */
@@ -165214,7 +165214,28 @@ const plain=(v,n)=>{const d=mk("div");d.innerHTML=str(v);const t=(d.textContent|
 
 /* ---------- to start from ---------- */
 const FOUR=[["Excellent",100],["Good",75],["Fair",50],["Weak",25]];
+/* v639: the forms of the methodology course (lesson plan, activity record, reflection). Four criteria and ten points for each,
+   always the same four; "Full marks" says when. The last entry of a criterion names the questions of the form it looks at. */
+const THREE=[["Full marks",100],["Partly",50],["Not yet",0]];
 const START={
+ plan:["Lesson plan",[
+  ["Understanding","The aim, the shape of the lesson and its stages",["The aim says what learners will be able to do. Shape and stages serve it, and the plan says why.","There is an aim, but some stages do not serve it, or the reasons are general.","A list of exercises. One cannot see what learners will be able to do."],3,["aims","shape","stages"]],
+  ["Evidence","The standard, the \u201ccan do\u201d sentence, and how you check what was learned",["The standard is correct and fits the aim. The check shows who has reached it while there is still time to react.","The standard has little to do with the aim, or the check shows only that learners were busy.","The standard is missing or wrong, or nothing shows what was learned."],3,["standard","check","assessment"]],
+  ["Fit for a real class","Level, minutes, materials, help and likely problems",["It would work with this class in the time given. Everybody can take part, and likely problems have an answer.","It would work with changes: the minutes are too tight, or the help is not meant for this class.","It could be for any class, or it would not fit into the lesson."],3,["level","duration","materials","help","problems"]],
+  ["Openness","Sources and use of AI. \u201cNone\u201d is a full answer",["Sources and any use of AI are named, with what was changed and checked.","They are named, but not what was changed or checked.","Sources or the use of AI are not named."],1,["materials","ai"]]],
+  {levels:THREE,note:"A simple lesson can get full marks."}],
+ activity:["Activity record",[
+  ["Understanding","The objectives and the technique",["One clear aim that one could see or hear. The technique fits it, and the record says why.","There is an aim, but the technique could serve any other aim as well.","It says what to do, but not what for."],3,["objectives","technique"]],
+  ["Evidence","First own words, and how you check what was learned",["It names when learners first use their own words, how one sees what they have learned, and what happens if half of them are wrong.","There is a check, but it shows only that learners were busy, or it comes too late to react.","Nothing shows what was learned."],3,["check"]],
+  ["Fit for a real class","Class, minutes, materials, steps, help and likely problems",["Another teacher could use it tomorrow with this class: steps, instructions, materials and minutes are clear, and everybody can take part.","It would work after a few questions: a step, a material or the help is missing.","One could not use it from this record, or it does not suit the class."],3,["learners","time","aids","procedure","help","problems","files"]],
+  ["Openness","Sources and use of AI. \u201cNone\u201d is a full answer",["Sources and any use of AI are named, with what was changed and checked.","They are named, but not what was changed or checked.","Sources or the use of AI are not named."],1,["sources","ai"]]],
+  {levels:THREE,note:"A simple activity can get full marks."}],
+ reflect:["Reflection",[
+  ["Understanding","Why it happened, with ideas from the course",["It explains why something worked or did not. Ideas from the course are used correctly.","There are reasons, but they are general, or an idea is only named.","It tells what happened, without asking why."],3,["well","learned"]],
+  ["Evidence","What was seen, and what the learners can do now",["What was seen is kept apart from what is assumed. What learners said, wrote or did supports every conclusion.","Something was seen, but some conclusions stand there like facts.","Only impressions, such as \u201cthey liked it\u201d."],3,["saw","evidence"]],
+  ["Fit for a real class","The next step",["One exact step that would work with this class, and how to notice that it worked.","There is a next step, but it is too big or too vague to try out.","No next step, or only \u201cbe better prepared\u201d."],3,["change"]],
+  ["Openness","What was difficult, and any help, also from AI. Say it in any part",["It says what was difficult, and names any help.","It shows only the good side, or it is not clear who or what helped.","Help was used, but it is not named."],1,[]]],
+  {levels:THREE,note:"Your opinions and the numbers you give yourself are not marked. A lesson that went wrong can get full marks."}],
  essay:["Literary essay",[
   ["Argument","A claim about the text that can be disputed",["A clear, original claim is carried through the whole essay.","A clear claim; most paragraphs serve it.","There is a claim, but it is general or gets lost.","The essay retells or describes; no claim can be found."]],
   ["Use of evidence","Quotations and references to the text",["Well-chosen quotations, each explained closely.","Relevant quotations; most are explained.","Few quotations, or they are left to speak for themselves.","Hardly any reference to the text."]],
@@ -165235,10 +165256,17 @@ const START={
   ["Materials","Clear, useful, carefully made",["Clear, attractive and useful to others.","Clear and useful.","Usable with some help.","Unfinished or unclear."]],
   ["Language","Range, accuracy and clarity",["Precise and varied.","Small slips that never disturb.","Mistakes disturb at times.","Often hard to understand."]],
   ["Working together","Shared work, planning, roles",["Everyone contributed; the plan was kept.","Most of the work was shared.","A few did most of the work.","No sign of shared work."]]]]};
-function fresh(kind){const L=FOUR.map(([n,s])=>({id:uid("l"),n,s})),r={id:uid("r"),name:"",note:"",levels:L,rows:[],at:Date.now()};
+const READY=["plan","activity","reflect","essay","talk","short","group"];
+/* a ready-made one counts as there already while it keeps its name; only then is it used again instead of made anew */
+const made=k=>all().find(r=>r&&r.from===k&&str(r.name)===START[k][0]),sketch=new Map(),look=id=>{if(!/^new:/.test(id||""))return R.byId(id);const k=id.slice(4);if(!START[k])return null;if(!sketch.has(k))sketch.set(k,fresh(k));return sketch.get(k);};
+function make(id){if(!/^new:/.test(id||""))return id;const k=id.slice(4),h=made(k);if(h)return h.id;const r=fresh(k);all().push(r);keep();return r.id;}
+/* the choices for a list: the rubrics of this course, then the ready-made ones that are not among them */
+function fillList(s,first){s.replaceChildren();const add=(h,v,t)=>{const p=mk("option","",t);p.value=v;h.append(p);},part=(t,l)=>{if(!l.length)return;const g=mk("optgroup");g.label=t;l.forEach(([v,x])=>add(g,v,x));s.append(g);};
+  add(s,"",first);part("In this course",R.list().map(r=>[r.id,R.plan(r).name]));part("Ready-made",READY.filter(k=>!made(k)).map(k=>["new:"+k,START[k][0]]));}
+function fresh(kind){const L=(((START[kind]||[])[2]||{}).levels||FOUR).map(([n,s])=>({id:uid("l"),n,s})),r={id:uid("r"),name:"",note:"",levels:L,rows:[],at:Date.now()};
   if(kind==="points"){r.levels=[];r.rows=[{id:uid("c"),name:"",hint:"",max:5,d:{}}];return r;}
   const t=START[kind];if(!t){r.rows=[{id:uid("c"),name:"",hint:"",max:4,d:{}}];return r;}
-  r.name=t[0];r.rows=t[1].map(([name,hint,d])=>({id:uid("c"),name,hint,max:4,d:Object.fromEntries(L.map((l,i)=>[l.id,d[i]]))}));return r;}
+  r.name=t[0];r.from=kind;r.note=(t[2]||{}).note||"";r.rows=t[1].map(([name,hint,d,max,at])=>{const x={id:uid("c"),name,hint,max:max||4,d:Object.fromEntries(L.map((l,i)=>[l.id,d[i]]))};if(at&&at.length)x.at=at.slice();return x;});return r;}
 /* a table copied from Word, Excel or a web page: the first row holds the levels, the first column the criteria */
 function fromTable(html,text){let g=[];if(html){const d=new DOMParser().parseFromString(html,"text/html"),t=d.querySelector("table");
     if(t)g=[...t.rows].map(r=>[...r.cells].flatMap(c=>{c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));const ps=[...c.querySelectorAll("p,li,div")].filter(p=>!p.querySelector("p,li,div"));const v=(ps.length?ps.map(p=>p.textContent.replace(/\s+/g," ").trim()).filter(Boolean).join("\n"):c.textContent.replace(/[ \t\u00a0]+/g," ")).trim();return [v].concat(Array(Math.max(0,Math.min(12,c.colSpan||1)-1)).fill(""));}));}
@@ -165289,15 +165317,15 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
   const view=(hd,n)=>{top0.replaceChildren(...hd);bd.replaceChildren(...n);bd.scrollTop=0;c.classList.toggle("is-ed",!!cur);};
 
   /* all of them */
-  function home(focus){if(cur)flush();cur=null;const P=places(),out=[],h=mk("h2","","Rubrics");h.tabIndex=-1;out.push(mk("p","lrb-lead","Write a rubric once and use it for essays, journal entries, exam answers and projects. Students see it before they begin, unless you choose otherwise."));
+  function home(focus){if(cur)flush();cur=null;const P=places(),out=[],h=mk("h2","","Rubrics");h.tabIndex=-1;out.push(mk("p","lrb-lead","Write a rubric once and use it for assignments, essays, journal entries, exam answers and projects. Students see it before they begin, unless you choose otherwise."));
     if(!all().length)out.push(lsUi.empty("app:hub:uiWorksheet","No rubrics yet.","Start with one of these and change it to your needs."));
     else{const ul=mk("ul","lrb-all");all().forEach(r=>{const p=R.plan(r),n=P.filter(x=>x.get()===r.id).length,li=mk("li"),t=mk("div","lrb-w"),b=btn(p.name,()=>edit(r,"name"),"lrb-open");b.dataset.id=r.id;t.append(b,mk("small","",R.size(p)+" \u00b7 "+(n?"used in "+plural(n,"place"):"not used yet")));
         const A=(l,f)=>{const x=btn(l,f,"lrb-q");x.setAttribute("aria-label",l+" \u201c"+p.name+"\u201d");return x;};
-        li.append(t,A("Make a copy",()=>{const k=copy(r);k.id=uid("r");k.name=p.name+" (copy)";all().splice(all().indexOf(r)+1,0,k);keep();edit(k,"name");tell("A copy, used nowhere yet.");}),
+        li.append(t,A("Make a copy",()=>{const k=copy(r);k.id=uid("r");delete k.from;k.name=p.name+" (copy)";all().splice(all().indexOf(r)+1,0,k);keep();edit(k,"name");tell("A copy, used nowhere yet.");}),
           A("Delete",()=>{const at=all().indexOf(r),was=usedBy(r.id).map(x=>[x.key,x.see()]);if(was.length&&!confirm("\u201c"+p.name+"\u201d is used in "+plural(was.length,"place")+". Delete it there as well? Marks already given stay."))return;
             places().filter(x=>x.get()===r.id).forEach(x=>x.set(""));all().splice(at,1);keep();home();tell("Deleted \u201c"+p.name+"\u201d.",()=>{all().splice(at,0,r);const Q=places();was.forEach(([k,s])=>{const x=Q.find(y=>y.key===k);if(x)x.set(r.id,s);});keep();home();});}));ul.append(li);});out.push(ul);}
     const nw=mk("div","lrb-new");nw.append(mk("h3","","New rubric"));const rw=mk("div","lrb-row");
-    [["essay","Literary essay"],["talk","Presentation"],["short","Short answer"],["group","Group project"],["blank","Empty, with levels"],["points","Empty, points only"]].forEach(([k,l])=>rw.append(btn(l,()=>{const r=fresh(k);all().push(r);keep();edit(r,"name");tell(START[k]?"Change the words as you like.":"");},"lrb-start")));
+    [["plan","Lesson plan"],["activity","Activity record"],["reflect","Reflection"],["essay","Literary essay"],["talk","Presentation"],["short","Short answer"],["group","Group project"],["blank","Empty, with levels"],["points","Empty, points only"]].forEach(([k,l])=>rw.append(btn(l,()=>{const r=fresh(k);all().push(r);keep();edit(r,"name");tell(START[k]?"Change the words as you like.":"");},"lrb-start")));
     rw.append(btn("Paste a table from Word or Excel",()=>{const r=fresh("blank");all().push(r);keep();edit(r);pasteBox();},"lrb-start"));nw.append(rw);out.push(nw);view([h],out);const f=focus?bd.querySelector('[data-id="'+focus+'"]'):h;(f||h).focus({preventScroll:!focus});}
 
   /* one of them */
@@ -165335,7 +165363,7 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
     if(mine.length){const ul=mk("ul","lrb-all");mine.forEach(p=>{const li=mk("li"),w=mk("div","lrb-w"),l=mk("label","lrb-see"),s=mk("select");w.append(mk("span","lrb-n",p.label),mk("small","",p.group));SEE[p.kind].forEach(([v,t])=>{const o=mk("option","",t);o.value=v;o.selected=p.see()===v;s.append(o);});s.onchange=()=>{p.set(r.id,s.value);keep();tell("Saved.");};s.setAttribute("aria-label","Students see it for "+p.label);l.append(mk("span","","Students see it"),s);
         const x=btn("Remove",()=>{const see=p.see();p.set("");keep();uses(host,"add");tell("No longer used for \u201c"+p.label+"\u201d.",()=>{p.set(r.id,see);keep();uses(host,"add");});},"lrb-q");x.setAttribute("aria-label","Stop using it for "+p.label);li.append(w,l,x);ul.append(li);});host.append(ul);}
     if(rest.length){const s=mk("select","lrb-add"),o0=mk("option","","Use it for\u2026");o0.value="";s.append(o0);s.dataset.f="add";s.setAttribute("aria-label","Use this rubric for");
-      ["Lecture tasks","Journal entries","Exam questions","Project Work"].forEach(g=>{const l=rest.filter(p=>p.group===g);if(!l.length)return;const og=mk("optgroup");og.label=g;l.forEach(p=>{const q=R.byId(p.get()),o=mk("option","",p.label+(q?" (now: "+R.plan(q).name+")":p.own&&p.own()?" (now: categories of its own)":""));o.value=p.key;og.append(o);});s.append(og);});
+      ["Assignments","Lecture tasks","Journal entries","Exam questions","Project Work"].forEach(g=>{const l=rest.filter(p=>p.group===g);if(!l.length)return;const og=mk("optgroup");og.label=g;l.forEach(p=>{const q=R.byId(p.get()),o=mk("option","",p.label+(q?" (now: "+R.plan(q).name+")":p.own&&p.own()?" (now: categories of its own)":""));o.value=p.key;og.append(o);});s.append(og);});
       s.onchange=()=>{const p=P.find(x=>x.key===s.value);if(!p)return;const was=p.get(),see=p.see(),own=p.own&&p.own();if(own&&!confirm("\u201c"+p.label+"\u201d has categories of its own. Use this rubric instead? Marks already given stay."))return s.value="";p.set(r.id,"");keep();uses(host,"add");tell("Used for \u201c"+p.label+"\u201d.",own?null:()=>{p.set(was,see);keep();uses(host,"add");});};host.append(s);}
     else if(!mine.length)host.append(mk("p","lrb-lead","There is no writing task, journal entry or project yet."));
     host.append(mk("p","lrb-ft","Students get it with the next student file or online update. The questions of a protected exam have to be put online again."));
@@ -165346,12 +165374,17 @@ function open(id,o){o=o||{};if(W)W.off();document.getElementById("lsRubrics")?.r
   W={box:w,off};document.body.append(w);const r=R.byId(id);if(o.make){const n=fresh("essay");n.name=o.make===true?"":o.make;all().push(n);keep();if(o.use)o.use(n.id);edit(n,"name");}else if(r)edit(r);else home();}
 
 /* ---------- the choice in a task's settings and in a journal entry's ---------- */
-/* o: the task or the entry; live: choices count at once (a task), otherwise with apply() (the entry's window has a Save) */
-function choice(o,kind,live){const n=mk("div","lrb-ch"),s=mk("select","f-input"),v=mk("select","f-input"),b=btn("",()=>{if(s.value)open(s.value,{done:fill});else open("",{make:true,use:id=>{want.id=id;write();},done:fill});},"lrb-q btn btn-sm"),want={id:o.rubric||"",see:o.rubricSee||""};
-  const write=f=>{if(!live&&!f)return;if(want.id)o.rubric=want.id;else delete o.rubric;if(want.id&&want.see)o.rubricSee=want.see;else delete o.rubricSee;if(live){keep();try{renderCanvas();}catch(e){quiet(e,5);}}};
-  const fill=()=>{if(want.id&&!R.byId(want.id))want.id="";s.replaceChildren();[["","No rubric"]].concat(R.list().map(r=>[r.id,R.plan(r).name])).forEach(([k,t])=>{const p=mk("option","",t);p.value=k;s.append(p);});s.value=want.id;v.replaceChildren();SEE[kind].forEach(([k,t])=>{const p=mk("option","",t);p.value=k;v.append(p);});v.value=want.see;v.hidden=!want.id;v.previousSibling&&(v.previousSibling.hidden=!want.id);b.textContent=want.id?"Change the rubric":"New rubric";};
-  s.setAttribute("aria-label","Rubric");v.setAttribute("aria-label","Students see the rubric");s.onchange=()=>{want.id=s.value;write();fill();};v.onchange=()=>{want.see=v.value;write();};
-  n.append(s,mk("span","lrb-chl","Students see it"),v,b);fill();return {node:n,apply:()=>write(true)};}
+/* o: the task or the entry; live: choices count at once (a task), otherwise with apply() (the entry's window has a Save).
+   A ready-made rubric joins the rubrics of the course only when it is really used or changed. after(r): what is chosen now */
+function choice(o,kind,live,after){const want={id:o.rubric||"",see:o.rubricSee||""},n=mk("div","lrb-ch"),s=mk("select","f-input"),v=mk("select","f-input"),sum=mk("p","lrb-chs"),row=mk("div","lrb-row");let hint="";
+  const b=btn("",()=>{if(want.id){want.id=make(want.id);if(hint)hint=want.id;write();fill();open(want.id,{done:fill});}else open("",{make:true,use:id=>{want.id=id;write();},done:fill});},"lrb-q btn btn-sm"),eye=btn("See it as students do",()=>{const p=R.plan(look(want.id));if(p&&p.rows.length)R.show(p,"How this is marked",eye);},"lrb-q btn btn-sm");
+  const write=f=>{if(!live&&!f)return;want.id=make(want.id);if(want.id)o.rubric=want.id;else delete o.rubric;if(want.id&&want.see)o.rubricSee=want.see;else delete o.rubricSee;if(live){keep();try{renderCanvas();}catch(e){quiet(e,5);}}};
+  const fill=()=>{if(want.id&&!look(want.id))want.id="";fillList(s,"No rubric");s.value=want.id;v.replaceChildren();SEE[kind].forEach(([k,t])=>{const p=mk("option","",t);p.value=k;v.append(p);});v.value=want.see;v.hidden=!want.id;v.previousSibling&&(v.previousSibling.hidden=!want.id);b.textContent=want.id?"Change the rubric":"New rubric";
+    const q=look(want.id),p=R.plan(q);eye.hidden=sum.hidden=!p||!p.rows.length;sum.textContent=p?p.rows.map(x=>x.name+" "+x.max).join(", ")+". Together "+plural(R.full(p),"point")+".":"";if(after)after(q);};
+  s.setAttribute("aria-label","Rubric");v.setAttribute("aria-label","Students see the rubric");s.onchange=()=>{want.id=s.value;hint="";write();fill();};v.onchange=()=>{want.see=v.value;write();};
+  row.append(eye,b);n.append(s,sum,mk("span","lrb-chl","Students see it"),v,row);fill();
+  /* suggest: the ready-made one that suits; it gives way when something else is suggested, never to what the teacher chose */
+  return {node:n,apply:()=>write(true),suggest:k=>{if(want.id&&want.id!==hint)return;const h=START[k]?made(k):null;want.id=hint=h?h.id:START[k]?"new:"+k:"";fill();}};}
 if(typeof window.addSpoilerRow==="function"){const old=window.addSpoilerRow;window.addSpoilerRow=function(body,b){const r=old.apply(this,arguments);try{if(!b||!OPEN.includes(b.type)&&!b.rubric||body.__rubOpt)return r;body.__rubOpt=1;const u=arr(state.units).find(u=>arr(u.pages).some(p=>arr(p.blocks).includes(b)));if(u&&u.journal)return r;
       const host=body.__opts||body.querySelector(".blk-opts-body")||body,sec=mk("div","blk-opt-sec");sec.append(mk("div","blk-opt-lbl","Rubric"),choice(b,u&&u.exam?"exam":"task",true).node,mk("div","dd-hint","You mark the answer on its criteria. The same rubric can be used for many tasks."));host.append(sec);}catch(e){quiet(e,6);}return r;};}
 
@@ -165363,9 +165396,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function adopt(rows,name){const r=fresh("points");r.name=name||"";r.rows=arr(rows).map(x=>({id:x.id||uid("c"),name:str(x.name),hint:str(x.hint),max:Number(x.max)||5,d:{}}));all().push(r);keep();return r.id;}
 /* the line in Project Work that puts a shared rubric in place of categories of its own; key: which place */
 function offer(key,own,name,done){const p=()=>places().find(x=>x.key===key);if(!p())return null;const n=mk("div","lrb-offer");
-  if(R.list().length){const s=mk("select");s.setAttribute("aria-label","Use a shared rubric");[["","Use a shared rubric\u2026"]].concat(R.list().map(r=>[r.id,R.plan(r).name])).forEach(([k,t])=>{const o=mk("option","",t);o.value=k;s.append(o);});s.onchange=()=>{if(!s.value)return;p().set(s.value);keep();done();};n.append(s);}
+  {const s=mk("select");s.setAttribute("aria-label","Use a shared rubric");fillList(s,"Use a shared rubric\u2026");s.onchange=()=>{if(!s.value)return;p().set(make(s.value));keep();done();};n.append(s);}
   const named=arr(own).filter(x=>str(x.name));const b=btn(named.length?"Save as a shared rubric":"Write a shared rubric",()=>{if(named.length){const id=adopt(own,name);p().set(id);open(id,{done});}else open("",{make:name||true,use:id=>p().set(id),done});},"lrb-lk");n.append(b);return n;}
-Object.assign(R,{offer,adopt,open,choice,places,usedBy,follow,_fromTable:fromTable,_fresh:fresh});
+Object.assign(R,{ready:k=>START[k]?R.plan(look("new:"+k)):null,offer,adopt,open,choice,places,usedBy,follow,_fromTable:fromTable,_fresh:fresh});
 /*LS298_AUTHOR_END*/
 })();
 </script>
@@ -166313,6 +166346,7 @@ html body .ash h3.as-sub:not(#k#k#k#k){font:700 21px/29px var(--as-f);margin:28p
 @media (forced-colors:active){.as-num input:checked+span,.as-k:has(:checked),.as-tick:has(:checked){outline:3px solid Highlight}.as-chip,.as-paper,.as-card{border:1px solid}}
 @media print{.as-bar,.as-nav,.as-path,.as-cm{display:none!important}.as-paper{border:0;box-shadow:none;padding:0}}
 .as-k>span{flex:1 1 auto;min-width:0}.as-pick .as-k:has(:checked)>span{padding-right:20px}
+.asg-set .as-rdy{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.as-rdy[hidden]{display:none!important}.as-rdy>small{flex:1 1 260px;margin:0}html body .asg-set .as-rdy .as-rd:not(#k#k#k#k#k#k){flex:none;border:1px solid color-mix(in srgb,var(--k-ink) 32%,var(--k-card));border-radius:var(--k-r,8px);padding:7px 13px;margin:0}
 html body .asg-set .as-asks summary:not(#k#k#k#k#k){display:flex;align-items:baseline;gap:9px;min-height:28px;padding:0;border:0;background:none;list-style:none;cursor:pointer;font-weight:650;color:var(--k-ink)}.as-asks summary::-webkit-details-marker{display:none}.as-asks summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 2px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(-45deg);transition:transform .15s}.as-asks details[open]>summary::before{transform:translateY(-3px) rotate(45deg)}html body .asg-set .as-asks summary:not(#k#k#k#k#k) small{display:inline;font-weight:400}.as-asks details>p{margin:4px 0 8px}
 .ash ul.as-list{margin:0 0 20px;padding:0;list-style:none;columns:2 300px;column-gap:28px}.as-list li{display:flex;gap:10px;padding:5px 0;break-inside:avoid;font-size:15px;line-height:22px;color:var(--k-ink)}
 </style>
@@ -166762,18 +166796,22 @@ function settings(u0,k0){const u=u0||fresh(),b=blockOf(u),j=u.journal,v=lsPeer.w
   const ti=inp(u.title);ti.maxLength=140;const pr=mk("textarea","f-input");pr.value=b.prompt||"";pr.rows=5;const prW=mk("div","asg-f"),prL=mk("span","","The task");prW.append(prL,pr);
   const oD=inp(u.releaseDate,"date"),oT=inp(u.releaseTime||"","time"),dD=inp(u.dueDate,"date"),dT=inp(u.dueTime||"","time"),late=tick("Take work after the due date as well (it is shown as late)",j.late!==false);
   const mi=inp(b.minWords||"","number"),ma=inp(b.maxWords||"","number"),files=tick("Students may add files (PDF, Word, pictures)",j.files);[mi,ma].forEach(n=>{n.min=0;n.step=50;});
-  const how=sel([["points","A mark"],["rubric","A rubric"],["none","Comments only"]],b.rubric?"rubric":j.mark==="none"?"none":"points"),pt=inp(b.points||20,"number"),ptF=field("Out of",pt);pt.min=1;const hold={rubric:b.rubric,rubricSee:b.rubricSee},ch=lsRubrics.choice(hold,"task"),chF=mk("div","asg-f");chF.append(mk("span","","Rubric"),ch.node);
+  let kind={form:null},rub=null;/* criteria of a ready-made rubric that look only at questions nobody is asked */
+  function lack(){const F=kind.form,on=F?new Set(lsForm.parts(F).map(q=>q.id)):null,own=F&&F.blocks.some(q=>arr(rub&&rub.rows).some(x=>arr(x.at).includes(q.id))),L=own?arr(rub.rows).filter(x=>arr(x.at).length&&!x.at.some(id=>on.has(id))).map(x=>"\u201c"+str(x.name)+"\u201d"):[];
+    gap.textContent=L.length?L.join(" and ")+(L.length>1?" look":" looks")+" at questions that are not asked. Tick them above, or change the rubric.":"";gap.hidden=!L.length;}
+  const how=sel([["points","A mark"],["rubric","A rubric"],["none","Comments only"]],b.rubric?"rubric":j.mark==="none"?"none":"points"),pt=inp(b.points||20,"number"),ptF=field("Out of",pt);pt.min=1;const hold={rubric:b.rubric,rubricSee:b.rubricSee},rdy=mk("div","asg-f as-rdy"),gap=mk("p","asg-soft"),ch=lsRubrics.choice(hold,"task",false,q=>{rub=q;lack();}),chF=mk("div","asg-f");chF.append(mk("span","","Rubric"),ch.node,gap);gap.setAttribute("role","status");
   const tr=sel([["1","Once"],["2","Two versions"],["3","Three versions"],["0","As often as they like"]],String(j.tries==null?1:j.tries)),d2=inp(j.due2,"date"),d2t=inp(j.due2t||"","time"),d2F=group(field("Last day for a new version",d2),field("Time",d2t));
   const hid=tick("Hide it from students for now",j.hidden);
   /* the kind: fixed once somebody has handed in */
   const K=kinds(),f0=A.formOf(b);if(f0){const i=K.findIndex(k=>k.id===f0.id&&k.form),x={id:f0.id,name:f0.name,sub:"As it is set now",form:JSON.parse(JSON.stringify(f0))};if(i>=0)K[i]=x;else K.push(x);}if(k0&&k0.form){const i=K.findIndex(k=>k.id===k0.id);if(i>=0)K[i]=k0;else K.push(k0);}
-  let kind=f0?K.find(k=>k.id===f0.id&&k.form):k0?K.find(k=>k.id===k0.id)||K[0]:K[0],auto=!u0;const fixed=!!u0&&people().some(s=>stand(s,u).n>0||stand(s,u).began),pk=mk("fieldset","as-pick ash"),kg=mk("div","as-kinds"),asks=mk("div","as-asks");pk.append(mk("legend","","What they hand in"),kg);
-  K.forEach(k=>{const l=mk("label","as-k"),c=mk("input"),w=mk("span");c.type="radio";c.name="asKind";c.checked=k===kind;c.disabled=fixed&&k!==kind;c.onchange=()=>{kind=k;draw();show();};w.append(mk("b","",k.name),mk("small","",k.sub));l.append(c,A.sheet(k.form,{on:1}),w);kg.append(l);});if(fixed)pk.append(mk("small","asg-soft","Somebody has begun, so the kind stays as it is."));
+  kind=f0?K.find(k=>k.id===f0.id&&k.form):k0?K.find(k=>k.id===k0.id)||K[0]:K[0];let auto=!u0;const fixed=!!u0&&people().some(s=>stand(s,u).n>0||stand(s,u).began),pk=mk("fieldset","as-pick ash"),kg=mk("div","as-kinds"),asks=mk("div","as-asks");pk.append(mk("legend","","What they hand in"),kg);
+  K.forEach(k=>{const l=mk("label","as-k"),c=mk("input"),w=mk("span");c.type="radio";c.name="asKind";c.checked=k===kind;c.disabled=fixed&&k!==kind;c.onchange=()=>{kind=k;draw();if(how.value==="rubric")ch.suggest(k.id);show();};w.append(mk("b","",k.name),mk("small","",k.sub));l.append(c,A.sheet(k.form,{on:1}),w);kg.append(l);});if(fixed)pk.append(mk("small","asg-soft","Somebody has begun, so the kind stays as it is."));
   const draw=()=>{const f=kind.form,names=K.map(k=>k.id?k.name:"");if(auto&&(!str(ti.value)||names.includes(str(ti.value))))ti.value=f?f.name:"";asks.hidden=!f;asks.replaceChildren();if(!f)return;const L=f.blocks.filter(q=>lsForm.kinds[q.type]),cn=mk("summary"),box=mk("details"),tell=()=>{cn.textContent="Questions";cn.append(mk("small","",L.filter(q=>!q.off).length+" of "+L.length));};box.append(cn,mk("p","","Untick what you do not need this time. To change the wording, use Project Work, Templates, before you set the assignment."));
     L.forEach(q=>{const l=tick(lsForm.nameOf(q),!q.off);l.lastChild.append(mk("small","",lsForm.kinds[q.type]));l.c.onchange=()=>{if(l.c.checked)delete q.off;else q.off=true;tell();show();};box.append(l);});tell();asks.append(box);};
-  const show=()=>{const F=kind.form,hasFile=!!F&&lsForm.parts(F).some(q=>q.type==="file");lenF.hidden=!!F;files.hidden=hasFile;prL.textContent=F?"The task (what they plan or look at)":"The task";ptF.hidden=how.value!=="points";chF.hidden=how.value!=="rubric";d2F.hidden=tr.value==="1";};how.onchange=tr.onchange=show;
+  const show=()=>{const F=kind.form,hasFile=!!F&&lsForm.parts(F).some(q=>q.type==="file");lenF.hidden=!!F;files.hidden=hasFile;prL.textContent=F?"The task (what they plan or look at)":"The task";ptF.hidden=how.value!=="points";chF.hidden=how.value!=="rubric";d2F.hidden=tr.value==="1";const p=F&&how.value!=="rubric"?lsRubrics.ready(kind.id):null;rdy.hidden=!p;rdy.replaceChildren();if(p){const g=btn("Use the ready-made criteria",()=>{how.value="rubric";ch.suggest(kind.id);show();chF.querySelector("select").focus();});g.classList.add("as-rd");rdy.append(g,mk("small","",p.rows.map(x=>x.name+" "+x.max).join(", ")+". Together "+plural(lsRubrics.full(p),"point")+"."));}lack();};
+  how.onchange=()=>{if(how.value==="rubric"&&kind.form)ch.suggest(kind.id);show();};tr.onchange=show;
   const lenF=group(field("At least (words)",mi),field("At most (words)",ma));draw();show();
-  f.append(pk,asks,field("Title",ti),prW,head("When"),group(field("Opens",oD,"Empty: open at once"),field("Time",oT),field("Due",dD),field("Time",dT)),late,lenF,files,head("How you mark it"),group(field("With",how),ptF),chF,group(field("They may hand in",tr,"A new version can follow once you have sent your feedback.")),d2F,hid);
+  f.append(pk,asks,field("Title",ti),prW,head("When"),group(field("Opens",oD,"Empty: open at once"),field("Time",oT),field("Due",dD),field("Time",dT)),late,lenF,files,head("How you mark it"),group(field("With",how),ptF),rdy,chF,group(field("They may hand in",tr,"A new version can follow once you have sent your feedback.")),d2F,hid);
   v.sc.append(f);const save=btn(u0?"Save":"Set this assignment",()=>done(),"tw-main"),act=mk("div","asg-act tw");act.append(save);
   if(u0){let sure=false;const del=btn("Delete",()=>{if(!sure){sure=true;del.textContent="Yes, delete it";const n=people().filter(s=>stand(s,u).n>0).length;say.textContent=n?plural(n,"student has","students have")+" handed something in. Their texts stay in the saved records, but nobody sees them here any more.":"This cannot be undone.";return;}const i=state.units.indexOf(u);if(i>=0)state.units.splice(i,1);keep();v.off();told="\u201c"+nameOf(u)+"\u201d is deleted.";sid0="";A.go(null);});del.classList.add("asg-del");act.append(del);}
   v.ft.append(act,say);setTimeout(()=>{safe(()=>{const n=miniRich(pr,"What should they work on? What will you look for?");pr.classList.add("hidden");pr.after(n);if(pr.__rich){pr.__rich.setAttribute("aria-label","The task");pr.__rich.setAttribute("role","textbox");pr.__rich.setAttribute("aria-multiline","true");if(pr.value)pr.__rich.innerHTML=pr.value;}});(u0?ti:kg.querySelector("input:checked")||ti).focus();},0);f.onsubmit=e=>{e.preventDefault();done();};

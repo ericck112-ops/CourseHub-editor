@@ -9639,7 +9639,7 @@ function doUndo() {/*LS298_AUTHOR_BEGIN*/
   if (!undoStack.length) return;
   redoStack.push(lsEditorSnapshots.stringify(state));
   const was = state.units[curUnit];
-  const id0 = state.pid, no0 = state.courseId; state = lsEditorSnapshots.parse(undoStack.pop()); if (id0 && !state.pid && state.courseId === no0) state.pid = id0;   /* v625 */
+  const id0 = state.pid, no0 = state.courseId; const cur0 = state, step0 = undoStack.pop(); state = lsEditorSnapshots.parse(step0); if (window.lsGit && lsGit.rebase) lsGit.rebase(state, step0, cur0);   /* v636 */ if (id0 && !state.pid && state.courseId === no0) state.pid = id0;   /* v625 */
   lastSnap = lsEditorSnapshots.stringify(state);
   lsEditorSnapshots.prune();clampSelection(was); applyTheme(); renderEditor(); syncUndoButtons(); if (typeof scheduleAutosave === "function") scheduleAutosave();   /* v625 */
 /*LS298_AUTHOR_END*/}
@@ -9648,7 +9648,7 @@ function doRedo() {/*LS298_AUTHOR_BEGIN*/
   if (!redoStack.length) return;
   undoStack.push(lsEditorSnapshots.stringify(state));
   const was = state.units[curUnit];
-  const id0 = state.pid, no0 = state.courseId; state = lsEditorSnapshots.parse(redoStack.pop()); if (id0 && !state.pid && state.courseId === no0) state.pid = id0;   /* v625 */
+  const id0 = state.pid, no0 = state.courseId; const cur0 = state, step0 = redoStack.pop(); state = lsEditorSnapshots.parse(step0); if (window.lsGit && lsGit.rebase) lsGit.rebase(state, step0, cur0);   /* v636 */ if (id0 && !state.pid && state.courseId === no0) state.pid = id0;   /* v625 */
   lastSnap = lsEditorSnapshots.stringify(state);
   lsEditorSnapshots.prune();clampSelection(was); applyTheme(); renderEditor(); syncUndoButtons(); if (typeof scheduleAutosave === "function") scheduleAutosave();   /* v625 */
 /*LS298_AUTHOR_END*/}
@@ -144718,6 +144718,14 @@ body.darkmode .ghw .ghw-note.is-bad{color:#f0a98a}
 .ghw .gh-main:hover:where(:not(.ls-tap *)):where(:not(.ls-tap *)){background:var(--p-ac);filter:brightness(1.1)}
 .ghw-foot{flex-wrap:wrap}
 .ghw-3{justify-content:flex-end}
+.ghw-clash{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:12px 0 0;border:0;border-top:1px solid var(--p-line);min-width:0}
+.ghw-clash>legend{float:left;grid-column:1/-1;width:100%;padding:0 0 2px;font-size:13px;font-weight:650;line-height:1.4;color:var(--p-ink)}
+.ghw .ghw-side{display:flex;gap:9px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--p-line);border-radius:10px;cursor:pointer;min-width:0}
+.ghw-side:has(input:checked){border-color:var(--p-ac);background:color-mix(in srgb,var(--p-ac) 7%,transparent)}
+.ghw-side input{flex:none;width:16px;height:16px;min-height:0;margin:2px 0 0;accent-color:var(--p-ac)}
+.ghw-side .ghw-w>small{font-size:13px;line-height:1.45;color:var(--p-ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;overflow-wrap:anywhere}
+.gh-mates{list-style:none;margin:2px 0 8px;padding:0;display:grid;gap:4px}.gh-mates li{display:flex;flex-wrap:wrap;gap:0 7px;margin:0;font-size:13px;line-height:1.45}.gh-mates li::marker{content:none}.gh-mates small{font-size:12.5px;opacity:.8}
+@media (max-width:520px){.ghw-clash{grid-template-columns:1fr}}
 .ghw .pl5-btn{white-space:normal;min-height:34px;height:auto;padding:8px 14px;line-height:1.2}
 .ghw-sec{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:12px 0 0;border-top:1px solid var(--p-line)}
 .ghw-body>.ghw-sec:first-child{border-top:0;padding-top:0}
@@ -144998,7 +145006,7 @@ async function pieces(c){
   const sorted=o=>{const r={};Object.keys(o).sort().forEach(k=>{r[k]=o[k];});return r;};
   files.set("course.json",nice({format:"course-hub-work",v:1,title:c.title,left:Object.keys(c.rec).length>0,lectures:list,values:sorted(small),hub:hub?sorted(hs):null,parts:sorted(parts)}));title.set("course.json","course settings");
   const seen=new Set();files.forEach(t=>{for(const m of t.matchAll(REF))seen.add("media/"+m[1]);});
-  c.files=files;c.names=title;c.lectures=units.length;c.pages=units.reduce((n,u)=>n+arr(u.pages).length,0);
+  c.seq=list;c.files=files;c.names=title;c.lectures=units.length;c.pages=units.reduce((n,u)=>n+arr(u.pages).length,0);
   c.blobs=new Map();names.forEach((k,id)=>{if(seen.has(k.file))c.blobs.set(k.file,Object.assign({val:c.media.get(id)},k));});
   c.shas=new Map();for(const [f,t] of files)c.shas.set(f,await gitSha(utf(t)));c.blobs.forEach((k,f)=>c.shas.set(f,k.sha));
   /* one short name for all of it, without the numbers that old tasks get anew each time the course is opened */
@@ -145011,8 +145019,9 @@ async function seen(pid,gist){const x=arr(await db.get("seen:"+set.repo+":"+pid)
 const PARTS={settings:"settings",seminarDoor:"syllabus","courseHub.project":"projects","courseHub.projectSources":"projects","courseHub.components":"start page","courseHub.journal":"journal","courseHub.gradebook":"gradebook","courseHub.signups":"sign-ups","courseHub.talk":"discussion",classNames:"class list",patchNotes:"notices","courseHub.notices":"notices",dossierSets:"dossier sets",visualSets:"visual sets",gloss:"glossary"};
 const PART=k=>PARTS[k]||(/seminar|deck/i.test(k)?"seminars":"course settings");
 /* and back again */
+const fill=(t,media)=>t.replace(REF,(m,f,h)=>{const v=media.get("media/"+f);if(v==null)return m;return JSON.stringify(/\.txt$/.test(f)?v.text:"data:"+decodeURIComponent(h)+";base64,"+v.b64).slice(1,-1);});
 function join(texts,media){
-  const put=t=>t.replace(REF,(m,f,h)=>{const v=media.get("media/"+f);if(v==null)return m;return JSON.stringify(/\.txt$/.test(f)?v.text:"data:"+decodeURIComponent(h)+";base64,"+v.b64).slice(1,-1);});
+  const put=t=>fill(t,media);
   const J=f=>{const t=texts.get(f);if(t==null)throw new Stop("other","A part of the course is missing in the project ("+f+").");return JSON.parse(put(t));};
   const c=J("course.json");if(c.format!=="course-hub-work")throw new Stop("other","This folder does not hold a course.");
   const d=Object.assign({},c.values);if(c.hub)d.courseHub=Object.assign({},c.hub);
@@ -145056,19 +145065,21 @@ const within=(h,folder)=>{const m=new Map(),p=WORK+folder+"/";h.tree.forEach((s,
 const folderOf=(h,pid)=>{for(const f of h.tree.keys()){if(!f.startsWith(WORK))continue;const n=f.slice(WORK.length).split("/")[0];if(n.endsWith("-"+pid)&&h.tree.has(WORK+n+"/course.json"))return n;}return "";};
 const bare=m=>[...m].filter(x=>!/^(about\.json$|media\/)/.test(x[0])).map(x=>x.join()).sort().join("\n"),same=(a,b)=>!!a&&!!b&&bare(a)===bare(b);
 const print=m=>sha1(utf(bare(m)));               // which state of the files the sign in about.json speaks of
-async function text(sha){return (await ask("GET",R()+"/git/blobs/"+sha,null,{raw:true,keep:true,long:true})).b.text();}
+const texts0=new Map();
+async function text(sha){let t=texts0.get(sha);if(t!=null)return t;t=await (await ask("GET",R()+"/git/blobs/"+sha,null,{raw:true,keep:true,long:true})).b.text();if(t.length<1e6){texts0.set(sha,t);if(texts0.size>80)texts0.delete(texts0.keys().next().value);}return t;}
 async function about(tree){try{return obj(JSON.parse(await text(tree.get("about.json"))));}catch(e){if(e instanceof Stop&&e.kind!=="gone")throw e;return {};}}
 function setBase(pid,b){bases.set(pid,b);db.put("base:"+set.repo+":"+pid,{folder:b.folder,commit:b.commit,sign:b.sign,tree:[...b.tree]});}
 
 /* one step: some files changed or gone, on top of what we know. `entries`: path → {sha} | {text} | null */
-async function step(entries,note,pid){
+async function step(entries,note,pid,aside){
   for(let n=0;n<4;n++){
     const tree=[];for(const [path,e] of entries){if(!e){if(head.tree.has(path))tree.push({path,mode:"100644",type:"blob",sha:null});}
       else if(e.sha)tree.push({path,mode:"100644",type:"blob",sha:e.sha});else tree.push({path,mode:"100644",type:"blob",content:e.text});}
-    if(!tree.length)return head;
-    const t=(await ask("POST",R()+"/git/trees",{base_tree:head.root,tree},{long:true})).j,c=(await ask("POST",R()+"/git/commits",{message:note,tree:t.sha,parents:[head.commit]})).j;
+    if(!tree.length&&!aside)return head;
+    const t=tree.length?(await ask("POST",R()+"/git/trees",{base_tree:head.root,tree},{long:true})).j:{sha:head.root},c=(await ask("POST",R()+"/git/commits",{message:note,tree:t.sha,parents:[aside||head.commit]})).j;
     const u=await ask("PATCH",R()+"/git/refs/heads/"+encodeURIComponent(set.branch),{sha:c.sha,force:false},{allow:[409,422]});
     if(u.s===200){past.add(head.commit);for(const [path,e] of entries)if(!e)head.tree.delete(path);else head.tree.set(path,e.sha||e.own);head={commit:c.sha,root:t.sha,tree:head.tree};refTag="";return head;}
+    if(aside)throw new Stop("split","");
     /* somebody else saved in between: look again; the caller decides whether that touches this course */
     await wait(300+n*600);await lookUp(true);const b=pid&&bases.get(pid);if(b&&!same(within(head,b.folder),b.tree))throw new Stop("split","");
   }
@@ -145083,6 +145094,8 @@ const now={};let dirty=false,dirtyAt=0,editAt=0,sentAt=0,text0=null,acted=false,
 const on=()=>!!(set&&state&&state.pid&&obj(set.on)[state.pid]);
 const pace=()=>{const m=state&&state.settings&&state.settings.saveMode;return m==="onExit"?null:m==="rare"?{idle:6e4,gap:6e5}:{idle:1e4,gap:12e4};};
 let chain=Promise.resolve();
+/* v636: what this window sent last, until GitHub has confirmed it: a confirmation can get lost on the way */
+const sent=new Map();
 const skip=new Set(),late=new Map();      // too large for GitHub; changes of a course that is no longer open
 const line=f=>{const p=chain.then(f);chain=p.catch(()=>{});return p;};
 const say=t=>{step0=t;draw();};
@@ -145094,7 +145107,7 @@ function noteOf(c,ch){
   const a=l.slice(0,3).concat(l.length>3?[count(l.length-3,"more lecture")]:[]).concat(p.slice(0,3));return a.length?a.join(", ").slice(0,180):"";
 }
 /* sends what is new of `c` on top of what is known; gives the files that changed */
-async function push(c,note){
+async function push(c,note,aside){
   const pid=c.pid;await safePlace();await lookUp();if(!c.files)await pieces(c);
   let b=bases.get(pid);if(!b){b={folder:folderOf(head,pid)||clean(c.title)+"-"+pid,commit:head.commit,tree:new Map(),sign:""};b.tree=within(head,b.folder);if(b.tree.has("course.json"))throw new Stop("split","");bases.set(pid,b);}
   const there=within(head,b.folder);if(!same(there,b.tree))throw new Stop("split","");b.tree=there;
@@ -145118,11 +145131,18 @@ async function push(c,note){
   gone.forEach(f=>entries.set(P+f,null));
   const now0=new Map(c.shas);skip.forEach(f=>now0.delete(f));
   const old=b.tree.has("about.json")?await about(b.tree):{},ab=nice({title:c.title,pid,course:c.course,at:c.at,of:await print(now0),gist:c.gist,lectures:c.lectures,pages:c.pages,sign:c.sign,big:c.big||undefined,ed:c.ed,by:by(),tone:c.tone,complete:old.complete,completeAt:old.completeAt});entries.set(P+"about.json",{text:ab,own:await gitSha(utf(ab))});
+  if(aside){const tree=[];entries.forEach((e,path)=>{if(e||head.tree.has(path))tree.push({path,mode:"100644",type:"blob",...(!e?{sha:null}:e.sha?{sha:e.sha}:{content:e.text})});});
+    return (await ask("POST",R()+"/git/commits",{message:note,tree:(await ask("POST",R()+"/git/trees",{base_tree:head.root,tree},{long:true})).j.sha,parents:[head.commit]})).j.sha;}
+  sent.set(pid,[{tree:now0,text:c.text},...arr(sent.get(pid))].slice(0,6));
   await step(entries,note||(first?"First save of "+c.title:noteOf(c,ch.concat(gone))||"Small changes"),pid);
-  const tree=new Map(c.shas);skip.forEach(f=>tree.delete(f));tree.set("about.json",head.tree.get(P+"about.json"));
+  const tree=new Map(c.shas);skip.forEach(f=>tree.delete(f));tree.set("about.json",head.tree.get(P+"about.json"));sent.delete(pid);
   setBase(pid,{folder:b.folder,commit:head.commit,tree,sign:c.sign});await remember(pid,c.gist,head.commit);return ch.concat(gone);
 }
 function keepMedia(b,part,P){part.forEach((v,k)=>b.tree.set(k.slice(P.length),v.sha));b.commit=head.commit;}
+
+/* v636: this computer's version goes among the older versions, and the one on GitHub goes on. Both in one step: when the
+   connection breaks, either all of it has happened or nothing */
+async function shelve(c,what,pid){const k=await push(c,"Kept for later, from this computer: "+what,true);if(typeof k==="string")await step(new Map(),"Went on with the version from GitHub",pid,k);}
 
 /* one save of the open course; edits made meanwhile are sent with the next */
 function save(o){
@@ -145153,7 +145173,12 @@ const fileOf=()=>{try{return masterHandle||null;}catch(e){return null;}};
 const lastMark=()=>{const m=window.__lsGitMark;return m&&state&&m.p===state.pid&&set&&m.r===set.repo?m:null;};
 /* the parts that differ */
 const diff=(x,y)=>{const s=new Set();x.forEach((v,f)=>{if(y.get(f)!==v)s.add(f);});y.forEach((v,f)=>{if(!x.has(f))s.add(f);});return [...s].filter(f=>!/^media\/|^about/.test(f));};
-async function look(){if(on()&&await line(look1)==="new")return save({first:true});}
+async function look(){if(!on())return;const r=await line(look1);if(r==="new")return save({first:true});if(r==="send"&&(pace()||hurry))return save();}
+/* everything out, also when a colleague's changes have to come in first */
+async function sendAll(){
+  for(let i=0;i<4;i++){hurry++;try{if(incoming)await look();if(ask0)break;if(dirty||busy)await save({now:true});await chain;}finally{hurry--;}if(!dirty||ask0||fail)break;}
+  return !dirty&&!fail&&!ask0;
+}
 /* a course file that was never saved by itself has no sign of its own: the course number says which course it is */
 function adopt(){if(!window.__lsNoPid||!set||!state)return;const p=obj(set.ids)[state.courseId];if(p)state.pid=p;}
 const markOn=()=>{ensurePid();set.on=Object.assign({},set.on,{[state.pid]:1});if(state.courseId)set.ids=Object.assign({},set.ids,{[state.courseId]:state.pid});keep();};
@@ -145166,8 +145191,16 @@ async function look1(){
     let folder=folderOf(head,pid);if(!folder&&window.__lsNoPid&&!bases.has(pid)){const p=await same1();if(p){window.__lsNoPid=false;const o=Object.assign({},set.on);delete o[pid];set.on=o;state.pid=current=pid=p;markOn();folder=folderOf(head,pid);}}
     if(!folder){bases.delete(pid);dirty=true;fail=null;return "new";}
     const remote=within(head,folder),b=bases.get(pid);
-    if(b&&same(b.tree,remote)){if(ask0&&ask0.pid===pid)ask0=null;fail=null;draw();return;}
-    const ab=await about(remote),c=cut();let mark=lastMark(),base=null,open=dirty,old=false;
+    if(b&&arrivedAlready(pid,b,remote)){setBase(pid,Object.assign(b,{folder,commit:head.commit,tree:remote}));ask0=null;incoming=null;fail=null;tries=0;now[pid]={at:Date.now()};draw();return dirty?"send":"";}
+    if(b&&same(b.tree,remote)){if(ask0&&ask0.pid===pid)ask0=null;incoming=null;fail=null;draw();return;}
+    const ab=await about(remote);let clash=null;
+    /* v636: this window knew the state before, so what the others changed comes in by itself. Only a block that was changed on both sides is asked about */
+    if(b){if(!dirty&&acted&&text0!==null&&lsEditorSnapshots.stringify(state)!==text0)dirty=true;
+      const r=await takeIn(pid,remote,b,{open:dirty,force:hurry>0});if(state.pid!==pid||r.gone)return;
+      if(r.wait){incoming={pid,w:r.w,at:ab.at,by:other(ab.by),since:incoming&&incoming.pid===pid?incoming.since:Date.now()};ask0=null;fail=null;draw();return;}
+      incoming=null;if(r.done){ask0=null;fail=null;tries=0;now[pid]={at:ab.at,big:ab.big||0};settled1(pid,folder,remote,r);if(r.w.news)news(ab,r.w);draw();return r.near.length?"send":"";}
+      clash=r.clash;}
+    const c=cut();let mark=lastMark(),base=null,open=dirty,old=false;
     if(ab.sign&&ab.of===await print(remote)&&(ab.sign===c.sign||!dirty&&mark&&mark.h===ab.sign)){bases.set(pid,{folder,commit:head.commit,tree:remote,sign:c.sign});text0=c.text;setBase(pid,bases.get(pid));now[pid]={at:ab.at,big:ab.big||0};ask0=null;fail=null;draw();return;}
     if(!b&&!mark){await pieces(c);
       if(ab.of===await print(remote)&&ab.gist===c.gist){setBase(pid,{folder,commit:head.commit,tree:remote,sign:c.sign});text0=c.text;dirty=false;dirtyAt=0;await remember(pid,c.gist,head.commit);now[pid]={at:ab.at,big:ab.big||0};ask0=null;fail=null;draw();return;}
@@ -145180,44 +145213,206 @@ async function look1(){
     else{far.push(...diff(c.shas,remote));if(!far.length){setBase(pid,{folder,commit:head.commit,tree:remote,sign:c.sign});now[pid]={at:ab.at,big:ab.big||0};ask0=null;fail=null;draw();return;}}
     const there={names:new Map(c.names)};if(far.length<60)await Promise.all(far.filter(f=>f.startsWith("lectures/")&&remote.has(f)).map(async f=>{const t=str(JSON.parse(await text(remote.get(f))).title)||"Lecture";there.names.set(f,t);if(!c.names.has(f))c.names.set(f,t);}));
     if(state.pid!==pid)return;
-    ask0={pid,folder,commit:head.commit,remote,base,open:!!base&&near.length>0,known:!!base,far,near,both,slip:!!base&&!old&&!open&&diff(base.tree,c.shas).length>0,cut:c,at:ab.at,by:other(ab.by),made:Date.now()};fail=null;ask0.names=(l,far)=>noteOf(far?there:c,l);draw();
+    if(base&&open&&!clash)clash=(await weave(c,remote,base,true)).clash;if(state.pid!==pid)return;
+    ask0={clash,pid,folder,commit:head.commit,remote,base,open:!!base&&near.length>0,known:!!base,far,near,both,slip:!!base&&!old&&!open&&diff(base.tree,c.shas).length>0,cut:c,at:ab.at,by:other(ab.by),made:Date.now()};fail=null;ask0.names=(l,far)=>noteOf(far?there:c,l);draw();
   }catch(e){if(state.pid===pid)trouble(e,pid);}
 }
-/* both changed, but different lectures: the parts are put together */
-const canJoin=a=>a&&a.open&&(!a.both.length||a.both.length===1&&a.both[0]==="course.json");
-const CLASH={},three=(o,far,near)=>{const q=JSON.stringify,out={};for(const k of [...new Set([...Object.keys(obj(far)),...Object.keys(obj(near))])].sort()){const A=obj(o)[k],B=obj(far)[k],C=obj(near)[k];
-  const v=q(B)===q(A)?C:q(C)===q(A)||q(B)===q(C)?B:CLASH;if(v===CLASH)return CLASH;if(v!==undefined)out[k]=v;}return out;};
-async function mix(a,c){
-  const J=async m=>JSON.parse(await text(m.get("course.json"))),o=await J(a.base.tree),r=await J(a.remote),l=JSON.parse(c.files.get("course.json"));
-  const v=three(o.values,r.values,l.values),h=l.hub&&r.hub?three(o.hub,r.hub,l.hub):l.hub||r.hub,p=three(o.parts,r.parts,l.parts);if(v===CLASH||h===CLASH||p===CLASH)return null;
-  const O=arr(o.lectures),L=arr(l.lectures),list=arr(r.lectures).filter(f=>L.includes(f)||!O.includes(f));L.forEach((f,i)=>{if(!list.includes(f)&&!O.includes(f))list.splice(i?list.indexOf(L[i-1])+1||list.length:0,0,f);});
-  return nice(Object.assign({},r,{title:l.title!==o.title?l.title:r.title,lectures:list,values:v,hub:h,parts:p}));
+/* ---------- v636: several people work on one course ----------
+   Three states are compared: the last one this window and GitHub had in common, the one on GitHub now, and the one open
+   here. What only one side changed is taken from that side: whole lectures, pages, single blocks, single settings. A block
+   is never mixed: if both changed the same one, the teacher chooses. What one side deleted and the other changed, stays.
+   The open course is changed in place, so the editor, the cursor and the steps of Undo go on working. */
+let incoming=null,hurry=0,keyAt=0,held=0,undoFix=[];
+const mates=new Map(),company=()=>[...mates.values()].some(x=>Date.now()-x.at<12e5);
+const NO=undefined,plain=v=>!!v&&typeof v==="object"&&!Array.isArray(v),has=(o,k)=>plain(o)&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:NO;
+const sign1=v=>v===NO?"":JSON.stringify(v,(k,x)=>plain(x)?Object.fromEntries(Object.keys(x).sort().map(n=>[n,x[n]])):x),eq=(a,b)=>a===b||sign1(a)===sign1(b);
+const alike=(a,b)=>{const f=v=>sign1(v).replace(/"id":"[a-z0-9]{4,12}"/g,'"id":""');return f(a)===f(b);};   // old tasks get new numbers whenever the course is opened
+const ids=v=>{if(!Array.isArray(v))return null;const s=new Set();for(const x of v){if(!plain(x)||typeof x.id!=="string"||!x.id||s.has(x.id))return null;s.add(x.id);}return [...s];};
+/* one order out of two */
+const line3=(o,f,n)=>{const c=o.filter(x=>f.includes(x)&&n.includes(x)),r=l=>l.filter(x=>c.includes(x)).join("\n"),s=r(f)===r(o)?n:f,t=s===n?f:n,out=s.slice();
+  t.forEach((x,i)=>{if(out.includes(x))return;let k=-1;for(let j=i-1;j>=0&&k<0;j--)k=out.indexOf(t[j]);out.splice(k+1,0,x);});return out;};
+const words=v=>{if(v===NO)return "Deleted";if(!v||typeof v!=="object")return str(v)||"Empty";
+  const t=[];(function w(x,k){if(t.join(" ").length>420)return;if(typeof x==="string"){if(!/^(id|type|color|src|img|image|audio|url|poster|source|style)$|^__/.test(k)&&!/^(data:|\[\[media:|#[0-9a-f]{3,8}$)/i.test(x)){let s=x;if(/[<&]/.test(x))try{s=new DOMParser().parseFromString(x.replace(/<(br|\/p|\/li|\/h\d)[^>]*>/gi," $&"),"text/html").body.textContent;}catch(e){}s=s.replace(/\s+/g," ").trim();if(s)t.push(s);}}else if(x&&typeof x==="object")Object.keys(x).forEach(n=>w(x[n],Array.isArray(x)?k:n));})(v,"");
+  return t.join(" \u00b7 ").slice(0,420)||"Changed, without text of its own";};
+const sortOf=v=>v&&v.type?(typeof BLOCK_NAMES!=="undefined"&&BLOCK_NAMES[v.type]||str(v.type)):"";
+const FIELDS={title:"title",html:"text",spotlight:"spotlight",color:"colour",bg:"background",audio:"voice",theme:"theme",font:"font"};
+/* o: before, f: on GitHub, n: here. x: {pick(id), clash:[]} */
+function m3(o,f,n,x,path,deep,trail){
+  if(eq(f,n))return f;if(eq(f,o))return n;if(eq(n,o))return f;
+  const F=ids(f),N=ids(n),O=o===NO||Array.isArray(o)&&!o.length?[]:ids(o);
+  if(deep>0&&F&&N&&O&&(F.length||N.length)){
+    const m=(l,a)=>new Map((a||[]).map((i,k)=>[i,l[k]])),mo=m(o,O),mf=m(f,F),mn=m(n,N),out=[];
+    line3(O,F,N).forEach(i=>{const a=mo.get(i),b=mf.get(i),c=mn.get(i);if(b!==NO&&c!==NO){const pg=plain(b)&&Array.isArray(b.blocks);out.push(m3(a,b,c,x,path+"/"+i,pg?deep-1:0,trail.concat(pg?str(c.title)||"a page":sortOf(c)||str(c.title||c.name))));return;}
+      const v=b!==NO?b:c;if(a===NO||!alike(v,a))out.push(v);});
+    return out;}
+  if(deep>0&&plain(f)&&plain(n)&&(o===NO||plain(o))){const out={};
+    for(const k of new Set([...Object.keys(n),...Object.keys(f)])){const v=m3(has(o,k),has(f,k),has(n,k),x,path+"/"+k,deep-1,trail.concat(k==="pages"||k==="blocks"?[]:FIELDS[k]||k));if(v!==NO)out[k]=v;}return out;}
+  if(o!==NO&&alike(f,o))return n;if(o!==NO&&alike(n,o))return f;
+  /* the editor adds default values to a block when it draws it: something only added stands beside what the other changed */
+  if(plain(o)&&plain(f)&&plain(n)){const more=(a,b)=>Object.keys(o).every(k=>k in a&&alike(a[k],o[k]))&&Object.keys(a).every(k=>k in o||!(k in b)||eq(a[k],b[k]));
+    if(more(n,f)||more(f,n))return Object.assign({},more(n,f)?n:f,more(n,f)?f:n);}
+  /* counters and dates of the editor itself: the later one */
+  if(typeof f==="number"&&typeof n==="number")return Math.max(f,n);
+  if(typeof f==="string"&&typeof n==="string"&&/^\d{4}-\d\d-\d\dT/.test(f)&&/^\d{4}-\d\d-\d\dT/.test(n))return f>n?f:n;
+  x.clash.push({id:path,where:trail.filter(Boolean).join(" \u203a "),mine:words(n),theirs:words(f)});return x.pick(path)==="theirs"?f:n;
 }
-const noJoin=()=>new Stop("other","The two versions cannot be put together: the same lecture was changed on both. Choose one of them; the other stays under older versions.");
-async function settle(how){
-  const a=ask0;if(!a||busy)return;ask0=null;
+/* one moved a block to another page while the other changed it: it stands once, in the new place, with the change */
+function once(l,o){
+  if(!l||!Array.isArray(l.pages))return l;const at0=new Map(),was=new Map();arr(o&&o.pages).forEach(p=>arr(p.blocks).forEach(b=>{if(b&&b.id)was.set(b.id,[p.id,b]);}));
+  const drop=new Set();l.pages.forEach(p=>arr(p.blocks).forEach((b,i)=>{if(!b||typeof b.id!=="string")return;const e=at0.get(b.id);if(!e){at0.set(b.id,[p,b]);return;}if(e[0]===p)return;
+    const w=was.get(b.id),first=!w||e[0].id!==w[0],keep=first?e:[p,b],gone=first?[p,b]:e;if(w&&!alike(gone[1],w[1])&&alike(keep[1],w[1]))keep[0].blocks[keep[0].blocks.indexOf(keep[1])]=Object.assign({},gone[1]);
+    drop.add(gone[1]);at0.set(b.id,keep);}));
+  if(drop.size)l.pages.forEach(p=>{if(Array.isArray(p.blocks))p.blocks=p.blocks.filter(b=>!drop.has(b));});return l;
+}
+const canJoin=a=>a&&a.open&&!!a.base&&Array.isArray(a.clash);
+/* what has to change in the open course. `c` is a cut of it, in pieces */
+async function weave(c,remote,base,open,picks){
+  if(!c.files)await pieces(c);
+  const J=async(m,f)=>m.has(f)?JSON.parse(await text(m.get(f))):NO,L=f=>c.files.has(f)?JSON.parse(c.files.get(f)):NO;
+  const near=open?diff(base.tree,c.shas):[],w={names:c.names,near,clash:[],lect:new Map(),keys:new Map(),list:null,before:new Map(),far:[]},x={clash:w.clash,pick:id=>picks&&picks.get(id)||"mine"};
+  const far=diff(base.tree,remote).filter(f=>remote.get(f)!==c.shas.get(f));if(!far.length)return w;
+  /* the lectures */
+  const todo=far.filter(f=>f.startsWith("lectures/")),there=new Map();
+  await Promise.all(todo.map(async f=>{const F=await J(remote,f),mine=near.includes(f),O=mine?await J(base.tree,f):NO;there.set(f,[O,F,mine]);}));
+  for(const f of todo){const [O,F,mine]=there.get(f),N=L(f);if(F!==NO)c.names.set(f,str(F.title)||c.names.get(f)||"Lecture");
+    let v=F;if(mine)v=F===NO?N:N===NO?F:once(m3(O,F,N,x,f,5,[str(N.title)||"Lecture"]),O);
+    if(v===NO?N!==NO:!eq(v,N)){w.lect.set(f,v);w.before.set(f,mine);w.far.push(f);}}
+  /* order, settings and everything else, one by one */
+  const C=L("course.json"),RC=remote.get("course.json")===c.shas.get("course.json")?C:await J(remote,"course.json"),OC=base.tree.get("course.json")===c.shas.get("course.json")?C:base.tree.get("course.json")===remote.get("course.json")?RC:await J(base.tree,"course.json");
+  if(!RC||RC.format!=="course-hub-work")throw new Stop("other","The course on GitHub could not be read.");
+  const lf=arr(RC.lectures),ln=arr(C.lectures),lo=arr(obj(OC).lectures),stays=f=>lf.includes(f)&&ln.includes(f)||(lf.includes(f)?!lo.includes(f)||open&&base.tree.get(f)!==remote.get(f):!lo.includes(f)||open&&near.includes(f)&&c.files.has(f));
+  const list=line3(lo,lf,open?ln:ln.filter(f=>lo.includes(f))).filter(stays);
+  for(const f of list)if(!c.files.has(f)&&!w.lect.has(f)){const v=await J(remote,f);if(v===NO)throw new Stop("other","A lecture is missing on GitHub.");w.lect.set(f,v);w.far.push(f);c.names.set(f,str(v.title)||"Lecture");}
+  if(list.join("\n")!==ln.join("\n"))w.list=list;ln.forEach(f=>{if(!list.includes(f)){w.lect.set(f,NO);if(!w.far.includes(f))w.far.push(f);}});
+  const look2=(C0,m)=>{const r=new Map();Object.keys(obj(C0.values)).forEach(k=>r.set(k,{v:C0.values[k]}));Object.keys(obj(C0.hub)).forEach(k=>r.set(k.startsWith("courseHub.")?k:"courseHub."+k,{v:C0.hub[k]}));Object.keys(obj(C0.parts)).forEach(k=>r.set(k,{f:C0.parts[k],s:m.get(C0.parts[k])}));return r;};
+  const sameKey=(a,b)=>!a||!b?a===b:a.f||b.f?!!a.s&&a.s===b.s:eq(a.v,b.v),ko=look2(obj(OC),base.tree),kf=look2(RC,remote),kn=look2(C,c.shas),val=async(e,m)=>!e?NO:e.f?m?await J(m,e.f):L(e.f):e.v;
+  for(const k of new Set([...kf.keys(),...ko.keys()])){const a=ko.get(k),b=kf.get(k),n=kn.get(k);if(k==="pid"||k==="courseId"||sameKey(a,b)||sameKey(b,n))continue;if(!b&&LEFT.includes(k))continue;   // names and marks are never taken out by somebody who does not have them
+    const F=await val(b,remote);let v=F;if(open&&!sameKey(a,n))v=m3(await val(a,base.tree),F,await val(n),x,k,5,[PART(k)]);if(!eq(v,await val(n))){w.keys.set(k,v);w.far.push("parts/"+k);}}
+  w.news=w.far.length>0;return w;
+}
+/* may it be changed now, without disturbing? */
+const writing=()=>{const a=document.activeElement;return !!a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button|range)$/.test(a.type));};
+const covered=()=>{const n=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!n&&!n.closest("#editor,#courseHubScreen,.gh-bar")||[...document.querySelectorAll("dialog[open],[aria-modal=true]")].some(d=>d.getClientRects().length>0);};
+function calm(w){
+  const t=Date.now(),idle=t-keyAt;if(held&&t-held<15e3||window.__dragPage||idle<1200||t-editAt<1200)return false;if(!w)return true;
+  const u=state.units[curUnit],here=!!u&&!!w.cur&&w.cur===u.id;
+  if(!here&&!w.keys.size)return !writing()||idle>1500;
+  if(covered())return false;return !writing()||idle>5000;
+}
+/* the changes of the others go into the open course */
+async function takeIn(pid,remote,base,o){
+  const S=lsEditorSnapshots;let w=null;
+  for(let n=0;n<5;n++){
+    if(o.open&&acted)try{clearTimeout(snapTimer);quietly++;snapshot();}catch(e){oops(e,"snap");}finally{quietly--;}
+    const c=cut();await pieces(c);w=await weave(c,remote,base,o.open,o.picks);if(state.pid!==pid)return {gone:true};
+    if(!o.picks&&w.clash.length)return {clash:w.clash};
+    const un=state.units.filter(u=>u&&!u._revision)[c.seq.findIndex(f=>w.lect.has(f)&&state.units[curUnit]&&c.files.has(f)&&JSON.parse(c.files.get(f)).id===state.units[curUnit].id)];w.cur=un?un.id:"";
+    if(w.news){
+      if(!o.force&&!calm(w))return {wait:true,w};
+      const media=await mediaOf(w,c,remote),ed=obj((await about(remote)).ed);
+      if(state.pid!==pid)return {gone:true};if(S.stringify(state)!==c.text){await wait(300);continue;}   // written on in the meantime
+      putIn(w,c,media,ed);
+    }else if(S.stringify(state)!==c.text)continue;
+    return {done:true,near:w.near,w};
+  }
+  return {wait:true,w};
+}
+async function mediaOf(w,c,remote){
+  const need=new Set(),m=new Map(),t=JSON.stringify([[...w.lect.values()],[...w.keys.values()]]);for(const x of t.matchAll(REF))need.add("media/"+x[1]);
+  for(const f of need){const k=c.blobs.get(f);if(k){m.set(f,k.plain?{text:k.val}:{b64:k.val.slice(k.val.indexOf(";base64,")+8)});continue;}
+    if(!remote.has(f))continue;say("Opening pictures and recordings");const b=(await ask("GET",R()+"/git/blobs/"+remote.get(f),null,{raw:true,keep:true,long:true})).b;m.set(f,/\.txt$/.test(f)?{text:await b.text()}:{b64:await toB64(b)});}
+  if(step0&&!busy)step0="";return m;
+}
+/* `t` becomes `v`, and whatever is the same in both stays the very same object: open editors hold on to it */
+function graft(t,v){
+  if(t===v)return t;
+  if(Array.isArray(t)&&Array.isArray(v)){const by=ids(t)&&ids(v)?new Map(t.map(x=>[x.id,x])):null,out=v.map((x,i)=>{const y=by?by.get(x.id):t[i];return y===NO?x:graft(y,x);});t.splice(0,t.length,...out);return t;}
+  if(plain(t)&&plain(v)){Object.keys(t).forEach(k=>{if(!(k in v))delete t[k];});Object.keys(v).forEach(k=>{t[k]=graft(t[k],v[k]);});return t;}
+  return v;
+}
+function putIn(w,c,media,ed){
+  const S=lsEditorSnapshots,open=v=>v===NO?NO:JSON.parse(fill(JSON.stringify(v),media)),U=state.units,real=U.filter(u=>u&&!u._revision),unit=f=>real[c.seq.indexOf(f)];
+  const was=U[curUnit],pgWas=was&&arr(was.pages)[curPage],before=pgWas?S.stringify(pgWas):"",play=U[playUnit],playPg=play&&arr(play.pages)[playIdx],fix={olds:new Set([...undoStack,...redoStack]),lect:[],list:null,keys:[...w.keys.keys()]};
+  const fresh=new Map();w.lect.forEach((v,f)=>{const u=unit(f);if(v===NO){fix.lect.push([u&&u.id,u,NO]);return;}const n=open(v);if(ed[f])n.__ed=ed[f];else if(u&&u.__ed)n.__ed=u.__ed;
+    fix.lect.push([n.id,u?S.parse(S.stringify(u)):NO,S.parse(S.stringify(n))]);fresh.set(f,u?graft(u,n):n);});
+  if(w.list){fix.list=[real.map(u=>u.id),w.list.map(f=>(fresh.get(f)||unit(f)).id)];const out=w.list.map(f=>fresh.get(f)||unit(f));
+    U.forEach((u,i)=>{if(!u||!u._revision)return;let k=-1;for(let j=i-1;j>=0&&k<0;j--)k=out.indexOf(U[j]);out.splice(k<0?out.length:k+1,0,u);});U.splice(0,U.length,...out);}
+  if(w.keys.size){const d={courseHub:{}};w.keys.forEach((v,k)=>{const x=open(v);if(x===NO)return;if(k.startsWith("courseHub."))d.courseHub[k.slice(10)]=x;else d[k]=x;});
+    const mine=unfold(takeRecords(JSON.parse(S.stringify(state))));giveRecords(d,mine);
+    w.keys.forEach((v,k)=>{const h=k.startsWith("courseHub."),t=h?state.courseHub||(state.courseHub={}):state,n=h?k.slice(10):k,x=h?d.courseHub[n]:d[n];if(x===NO)delete t[n];else t[n]=graft(t[n],x);});}
+  if(fix.olds.size)undoFix.push(fix);const live=new Set([...undoStack,...redoStack]);undoFix=undoFix.filter(p=>[...p.olds].some(t=>live.has(t)));
+  /* the same lecture and page as before, wherever they stand now */
+  if(was){const i=U.indexOf(was);if(i>=0){curUnit=i;const p=was.pages.indexOf(pgWas);curPage=p>=0?p:Math.max(0,Math.min(curPage,was.pages.length-1));}else if(U.length)clampSelection(was);}
+  if(play){const i=U.indexOf(play);if(i>=0){playUnit=i;const p=play.pages.indexOf(playPg);if(p>=0)playIdx=p;}else playUnit=Math.max(0,Math.min(playUnit,U.length-1));}
+  lastSnap=S.stringify(state);S.prune();
+  const pgNow=U[curUnit]&&U[curUnit].pages[curPage],changed=pgNow!==pgWas||before!==(pgNow?S.stringify(pgNow):"");
+  try{
+    if(w.keys.size){applyTheme();applyStaticLabels();syncAppearanceInputs();}
+    if(w.keys.size||changed){const back=cursor(pgNow===pgWas?pgNow:null);renderEditor();back();}else renderUnitList();
+    syncUndoButtons();const h=document.getElementById("courseHubScreen");if(h&&h.getClientRects().length&&!covered()&&!writing()&&h.querySelector(".hub-hero,.hub-cards,.hub-card")){const y=h.scrollTop,z=window.scrollY;Promise.resolve(courseHub.home()).then(()=>{const q=document.getElementById("courseHubScreen");if(q)q.scrollTop=y;window.scrollTo(0,z);}).catch(e=>oops(e,"hub"));}
+  }catch(e){oops(e,"show");}
+}
+/* the cursor, by block and place in its text */
+function cursor(page){
+  const none=()=>{},a=document.activeElement,h=page&&a&&a.closest&&a.closest("#blocksHost>.block");if(!h)return none;const FF=a.tagName.toLowerCase()+(a.isContentEditable?"[contenteditable=true]":"")+(a.classList[0]?"."+CSS.escape(a.classList[0]):""),all=()=>[...document.querySelectorAll("#blocksHost>.block")],blk=page.blocks[all().indexOf(h)],k=[...h.querySelectorAll(FF)].indexOf(a);if(!blk||k<0)return none;
+  let s=null;if(a.isContentEditable){const g=getSelection();if(g.rangeCount){const r=g.getRangeAt(0),q=document.createRange();q.selectNodeContents(a);try{q.setEnd(r.startContainer,r.startOffset);s=q.toString().length;}catch(e){}}}else try{s=a.selectionStart;}catch(e){}
+  return ()=>{const n=all()[page.blocks.indexOf(blk)],f=n&&n.querySelectorAll(FF)[k];if(!f)return;f.focus({preventScroll:true});if(s==null)return;
+    if(!f.isContentEditable){try{f.setSelectionRange(s,s);}catch(e){}return;}
+    const t=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);let x,left=s;while(x=t.nextNode()){if(left<=x.length){getSelection().collapse(x,left);return;}left-=x.length;}};
+}
+/* this window and GitHub have the state `remote` in common now */
+function settled1(pid,folder,remote,r){
+  const S=lsEditorSnapshots,t=S.stringify(state);sent.delete(pid);setBase(pid,{folder,commit:head.commit,tree:new Map(remote),sign:r.near.length?"":signOf(t)});
+  if(r.near.length){dirty=true;dirtyAt=dirtyAt||Date.now();}else{dirty=false;dirtyAt=0;text0=t;}
+  if(fileOf()){if(r.w.news&&(()=>{try{return autosaveOn;}catch(e){return false;}})())setTimeout(()=>{try{writeMaster(true);}catch(e){oops(e,"file");}},400);}else if(!r.near.length&&window.lsKeptElsewhere)lsKeptElsewhere(t);
+}
+/* files that stand on GitHub exactly as this window sent them are its own work, also when the answer never came */
+function arrivedAlready(pid,b,remote){
+  let n=0,whole0=null;for(const k of arr(sent.get(pid))){let all=true;new Set([...k.tree.keys(),...b.tree.keys(),...remote.keys()]).forEach(f=>{if(f==="about.json")return;const r=remote.get(f);if(r!==k.tree.get(f)){if(!f.startsWith("media/"))all=false;return;}if(b.tree.get(f)!==r){n++;if(r)b.tree.set(f,r);else b.tree.delete(f);}});
+    if(all&&!whole0)whole0=k;}
+  if(!n||!same(b.tree,remote))return false;
+  /* only when all of it arrived is the course as it was then the one that is saved */
+  sent.delete(pid);text0=whole0?whole0.text:null;dirty=!whole0||lsEditorSnapshots.stringify(state)!==whole0.text;if(!dirty){dirtyAt=0;if(window.lsKeptElsewhere&&!fileOf())lsKeptElsewhere(whole0.text);}return true;
+}
+/* Undo goes back to a whole earlier state of the course. What others changed since is put on top of it again */
+function rebase(s,t,cur){
+  const S=lsEditorSnapshots,x={clash:[],pick:()=>"theirs"};
+  for(const p of undoFix){if(!p.olds.has(t))continue;
+    try{const copy=v=>v===NO?NO:JSON.parse(JSON.stringify(v)),by=new Map(s.units.map(u=>[u.id,u]));
+      p.lect.forEach(([id,o,f])=>{const n=by.get(id);if(f===NO){if(n&&(!o||alike(bareUnit(n),bareUnit(o))))by.delete(id);return;}by.set(id,n?Object.assign(once(m3(bareUnit(o),bareUnit(f),bareUnit(n),x,"",5,[]),bareUnit(o)),{__ed:f.__ed}):copy(f));});
+      let order=s.units.map(u=>u.id);if(p.list)order=line3(p.list[0],p.list[1],order);by.forEach((u,id)=>{if(!order.includes(id)&&p.list&&p.list[1].includes(id))order.push(id);});
+      const units=order.filter(id=>by.has(id)).map(id=>by.get(id));if(units.length)s.units=units;
+      p.keys.forEach(k=>{const h=k.startsWith("courseHub."),a=h?obj(cur.courseHub):cur,b=h?s.courseHub||(s.courseHub={}):s,n=h?k.slice(10):k;if(n in a)b[n]=copy(a[n]);else delete b[n];});
+    }catch(e){oops(e,"undo");}}
+}
+const bareUnit=u=>{if(!u)return NO;const n=Object.assign({},u);delete n.__ed;return n;};
+/* who did it, and what */
+function news(ab,w){
+  const l=w.far.filter(f=>f.startsWith("lectures/")).length,c={names:new Map()};w.far.forEach(f=>c.names.set(f,f.startsWith("parts/")?PART(f.slice(6)):lectName(f,w)));const what=noteOf(c,w.far),who=other(ab.by);
+  if(who)mates.set(str(ab.by.login),{name:who,at:+ab.at||Date.now(),what});tell((who||"Another window of yours")+" changed "+(what||"the course")+". It is in your course now.",l||what?9000:6000);
+}
+const lectName=(f,w)=>{const v=w.lect.get(f);return v&&str(v.title)||w.names.get(f)||"a lecture";};
+async function settle(how,picks){
+  const a=ask0;if(!a||busy)return;ask0=null;let joined=false;
   const P=WORK+a.folder+"/";
   busy=line(async()=>{
     try{
       say(how==="mine"?"Saving":"Opening");await lookUp(true);if(!same(within(head,a.folder),a.remote))throw new Stop("split","");
       if(how==="mine"){bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});const c=cut();await push(c,"Kept the version of this computer: "+(noteOf(a.cut,a.near.length?a.near:a.far)||c.title));text0=c.text;if(lsEditorSnapshots.stringify(state)===c.text)dirty=false;now[a.pid]={at:Date.now()};}
       else if(how==="both"){
-        const c=cut();await pieces(c);const near=diff(a.base.tree,c.shas),both=near.filter(f=>a.far.includes(f)&&a.remote.get(f)!==c.shas.get(f));if(both.some(f=>f!=="course.json"))throw noJoin();
-        const course=both.length?await mix(a,c):null;if(both.length&&!course)throw noJoin();
-        const e=new Map(),want=new Map(a.remote);
-        for(const f of near){const s=c.shas.get(f);if(f==="course.json"&&course){e.set(P+f,{text:course,own:await gitSha(utf(course))});want.set(f,e.get(P+f).own);continue;}
-          if(!s){e.set(P+f,null);want.delete(f);}else{e.set(P+f,{sha:await sendBlob(await toB64(new Blob([c.files.get(f)])),s)});want.set(f,s);}}
-        for(const [f,m] of c.blobs)if(!want.has(f)){if(![...head.tree.values()].includes(m.sha))await sendBlob(m.plain?await toB64(new Blob([m.val])):m.val.slice(m.val.indexOf(";base64,")+8),m.sha);e.set(P+f,{sha:m.sha});want.set(f,m.sha);}
-        const ab=await about(a.remote),info=nice(Object.assign({},ab,{title:c.title,at:Date.now(),by:by(),of:"",sign:"",lectures:[...want.keys()].filter(f=>f.startsWith("lectures/")).length,ed:Object.assign({},ab.ed,Object.fromEntries(near.filter(f=>c.ed[f]).map(f=>[f,c.ed[f]])))}));e.set(P+"about.json",{text:info,own:await gitSha(utf(info))});
-        bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});await step(e,"Put together: "+(noteOf(c,near)||"both versions"),a.pid);
-        await fetchInto(within(head,a.folder),{pid:a.pid,folder:a.folder,commit:head.commit});}
+        const P0=new Map(Object.entries(obj(picks)));let c=cut();await pieces(c);
+        const w=await weave(c,a.remote,a.base,true,P0);if(w.clash.some(x=>!P0.has(x.id)))throw new Stop("other","Something more was changed in the meantime. Please look again.");
+        /* a block of this computer that gives way is kept as an older version first */
+        if(w.clash.some(x=>P0.get(x.id)==="theirs")){bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});await shelve(c,noteOf(c,w.near)||c.title,a.pid);}
+        const r=await takeIn(a.pid,a.remote,a.base,{open:true,force:true,picks:P0});if(!r.done)throw new Stop("other","The two could not be put together just now. Please try again.");
+        settled1(a.pid,a.folder,within(head,a.folder),r);joined=true;
+        c=cut();await pieces(c);await push(c,"Put together: "+(noteOf(c,r.near)||"both versions"));text0=c.text;if(lsEditorSnapshots.stringify(state)===c.text){dirty=false;dirtyAt=0;}now[a.pid]={at:Date.now()};}
       else{
         /* the version of this computer is kept as an older version first, then the other one goes on */
-        if(a.open||!a.known||a.slip||dirty){bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});const c=cut();await push(c,"Kept for later, from this computer: "+(noteOf(a.cut,a.near.length?a.near:a.far)||c.title));
-          const e=new Map(),mine=within(head,a.folder);a.remote.forEach((s,f)=>{if(mine.get(f)!==s)e.set(P+f,{sha:s});});mine.forEach((s,f)=>{if(!a.remote.has(f))e.set(P+f,null);});await step(e,"Went on with the version from the other computer",a.pid);}
+        if(a.open||!a.known||a.slip||dirty){bases.set(a.pid,{folder:a.folder,commit:a.commit,tree:a.remote,sign:""});const c=cut();await pieces(c);await shelve(c,noteOf(a.cut,a.near.length?a.near:a.far)||c.title,a.pid);}
         await fetchInto(a.remote,{pid:a.pid,folder:a.folder,commit:head.commit});}
       fail=null;tries=0;return true;
-    }catch(e){if(e.kind==="split"){look(true);return false;}ask0=a;trouble(e,a.pid);if(e.kind==="other"){fail=null;ask0=Object.assign({},a,{open:false,known:a.known,both:a.both,word:e.message});}return false;}
+    }catch(e){if(e.kind==="split"){look(true);return false;}if(!joined)ask0=a;trouble(e,a.pid);if(e.kind==="other"&&!joined){fail=null;ask0=Object.assign({},a,{open:false,known:a.known,both:a.both,word:e.message});}return false;}
     finally{busy=null;step0="";draw();}
   });
   draw();return busy;
@@ -145238,7 +145433,7 @@ async function fetchInto(tree,o){
   let away=false;r.list.forEach((f,i)=>{if(ed[f]&&d.units[i])d.units[i].__ed=ed[f];});
   if(r.left){const kept=same0?takeRecords(JSON.parse(lsEditorSnapshots.stringify(state))):null,rec=kept&&Object.keys(kept).length?unfold(kept):obj(await db.get("rec:"+o.pid)).rec;if(!giveRecords(d,rec))away=true;}
   d.pid=o.pid;if(o.commit)setBase(o.pid,{folder:o.folder,commit:o.commit,tree:new Map(within(head,o.folder)),sign:""});
-  window.__lsGitMark=null;
+  window.__lsGitMark=null;incoming=null;sent.delete(o.pid);undoFix=[];
   quietly++;try{importProject(JSON.stringify(d),d.title||"Course","replace");}finally{quietly--;}
   if(state.pid!==o.pid)throw new Stop("other","The course could not be opened.");
   const i=u?state.units.findIndex(x=>x.id===u):-1;if(i>=0){curUnit=i;curPage=Math.min(pg,Math.max(0,arr(state.units[i].pages).length-1));renderEditor();}
@@ -145254,7 +145449,7 @@ async function fetchInto(tree,o){
 function unfold(rec){const S=lsEditorSnapshots;return JSON.parse(S.rewrite(JSON.stringify(rec),id=>JSON.stringify(S.value(id)).slice(1,-1)));}
 /* is there work in the open course that would be lost? */
 async function leave(){
-  if(!on())return;if(dirty&&!ask0)await save({now:true});
+  if(!on())return;if(dirty&&!ask0)await sendAll();
   if(dirty&&!fileOf())throw new Stop("other",ask0?"“"+str(state.title)+"” has two different versions. Choose first which one goes on: until then your last changes are only in this browser.":"The last changes of “"+str(state.title)+"” could not be sent to GitHub, so it stays open. "+(fail?fail.message:"Try again in a moment."));
 }
 const loose=()=>{let p=false;try{p=lsPendingChanges();}catch(e){}return on()?dirty:p&&acted;};
@@ -145281,7 +145476,7 @@ async function versions(folder){
   return arr(l).map(c=>({commit:c.sha,note:str(obj(c.commit).message).split("\n")[0],at:Date.parse(obj(obj(c.commit).committer).date||obj(obj(c.commit).author).date)||0})).filter(v=>!/^(Pictures and recordings of |Whole course file)/.test(v.note));
 }
 async function goBack(v){
-  if(dirty){if(!await save({now:true}))throw fail||new Stop("other","Your last changes could not be saved first.");}
+  if(dirty||incoming){if(!await sendAll())throw fail||new Stop("other","Your last changes could not be saved first.");}
   const pid=state.pid,b=bases.get(pid);await line(async()=>{try{say("Opening");const t=within(await treeOf(v.commit),b.folder);if(!t.has("course.json"))throw new Stop("other","This version cannot be opened.");await fetchInto(t,{pid,folder:b.folder});}finally{step0="";draw();}});
   dirty=true;dirtyAt=Date.now();noteNext="Went back to the version of "+when(v.at);return save({now:true});
 }
@@ -145311,7 +145506,7 @@ async function weekly(){
 /* ---------- when ---------- */
 let tickT=0;
 function due(){
-  if(!on()||!dirty||busy||ask0||weekT)return false;const t=Date.now();
+  if(!on()||!dirty||busy||ask0||weekT||incoming)return false;const t=Date.now();
   if(fail)return retryAt>0&&t>=retryAt;const p=pace();if(!p)return false;
   return t-sentAt>45e3&&(t-editAt>=p.idle||t-dirtyAt>=p.gap);
 }
@@ -145319,7 +145514,7 @@ function touched(){
   if(quietly||!acted)return;editAt=Date.now();if(!dirtyAt)dirtyAt=editAt;const was=dirty;dirty=true;if(!was)draw();
 }
 function course(){                       // another course is open now
-  if(!state)return;const p=state.pid||"";if(p===current)return;current=p;dirty=false;dirtyAt=0;text0=null;fail=null;ask0=null;acted=false;noteNext="";draw();point();if(on()){if(state.courseId&&obj(set.ids)[state.courseId]!==p)markOn();}if(on())setTimeout(()=>look(),200);
+  if(!state)return;const p=state.pid||"";if(p===current)return;current=p;dirty=false;dirtyAt=0;text0=null;fail=null;ask0=null;incoming=null;undoFix=[];mates.clear();acted=false;noteNext="";draw();point();if(on()){if(state.courseId&&obj(set.ids)[state.courseId]!==p)markOn();}if(on())setTimeout(()=>look(),200);
 }
 let polled=0,lateAt=0;
 function beat(){
@@ -145327,15 +145522,19 @@ function beat(){
   if(late.size&&!busy&&Date.now()>lateAt){lateAt=Date.now()+3e4;const [p,c]=[...late][0];late.delete(p);line(()=>push(c)).then(()=>draw(),e=>trouble(e,p,c));}
   if(!on())return;
   if(due()){save();return;}
+  if(incoming&&!busy){if(calm(incoming.w))look();else draw();return;}
   if(ask0&&dirty&&!busy&&editAt>ask0.made&&Date.now()-ask0.made>2e4){look();return;}   // edited since the question was put
-  if(!document.hidden&&!busy&&!weekT&&!fail&&!ask0&&bases.has(state.pid)&&Date.now()-polled>6e4){polled=Date.now();if(!dirty&&acted&&text0!==null&&lsEditorSnapshots.stringify(state)!==text0)touched();look();}   // also finds a change nobody announced
+  if(!document.hidden&&!busy&&!weekT&&!fail&&!ask0&&bases.has(state.pid)&&Date.now()-polled>(company()?15e3:3e4)){polled=Date.now();if(!dirty&&acted&&text0!==null&&lsEditorSnapshots.stringify(state)!==text0)touched();look();}   // also finds a change nobody announced
   if(!document.hidden&&!busy&&!ask0&&!bases.has(state.pid)&&(!fail||retryAt>0&&Date.now()>=retryAt)&&Date.now()-polled>15e3){polled=Date.now();look();}
   draw();
 }
 const sched0=window.scheduleAutosave;window.scheduleAutosave=function(){touched();return sched0.apply(this,arguments);};
 ["pointerdown","keydown","drop","paste"].forEach(t=>window.addEventListener(t,()=>{acted=true;},{capture:true,passive:true}));
+/* v636: when the teacher last wrote or held something, so that nothing changes under their hands */
+["keydown","input"].forEach(t=>window.addEventListener(t,()=>{keyAt=Date.now();},{capture:true,passive:true}));
+["pointerdown","pointerup","pointercancel","dragend"].forEach(t=>window.addEventListener(t,()=>{held=t==="pointerdown"?Date.now():0;},{capture:true,passive:true}));
 window.addEventListener("online",()=>{if(fail&&fail.kind==="net"){restUntil=0;retryAt=Date.now()+1500;}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){if(on()&&dirty&&!busy&&!ask0&&!fail&&pace())save();}else polled=Math.min(polled,Date.now()-55e3);});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(on()&&dirty&&!busy&&!ask0&&!fail&&pace())save();}else polled=0;});
 /* the course file says which state of the project it holds, so that no computer mixes up old and new */
 const exp0=window.lsExportData;window.lsExportData=function(student,given){const d=exp0.apply(this,arguments);if(!student&&!given&&on()&&d.pid===state.pid){const b=bases.get(state.pid),m=lastMark();try{if(b)d._gh={p:state.pid,r:set.repo,c:b.commit,d:dirty?1:0,h:signOf(lsEditorSnapshots.stringify(state))};else if(m)d._gh=Object.assign({},m,dirty?{d:1}:{});}catch(e){oops(e,"mark");}}return d;};
 const imp0=window.importProject;window.importProject=function(){if(!quietly&&on()&&dirty&&!ask0&&pace())save();const was=state,r=imp0.apply(this,arguments);if(state!==was){window.__lsNoPid=!state.pid;if(!quietly){adopt();if(hosted&&set&&!athome)markOn();bases.delete(state.pid);current="";}}/* a file may be older than what this window knew: look again */if(!quietly)setTimeout(course,0);return r;};
@@ -145368,19 +145567,21 @@ function view(){
   const n=obj(now[state.pid]),p=pace(),big=n.big?" "+count(n.big,"recording")+" too large for GitHub "+(n.big===1?"stays":"stay")+" in your file only.":"";
   if(step0)return {k:"saving",head:step0+"…",detail:"You can go on working."};
   if(ask0)return ask0.open||!ask0.known?{k:"error",head:"Two different versions",detail:"Choose which one goes on. Until then nothing is sent to GitHub.",act:"Choose…"}:{k:"error",head:"GitHub has newer work",detail:"Saved "+when(ask0.at)+(ask0.by?" by "+ask0.by+".":", on another computer or in another window."),act:"See it…"};
+  if(incoming)return {k:"pending",head:(incoming.by||"Another window")+" saved changes",detail:"They come into your course as soon as you pause."+(dirty?" Yours are sent right after.":"")};
   if(fail)return /^(net|busy|limit)$/.test(fail.kind)?{k:"pending",head:fail.kind==="net"?"Waiting for the internet":"Waiting for GitHub",detail:fail.message}:{k:"error",head:"Not saved on GitHub",detail:fail.message,act:/^(key|right|gone|public)$/.test(fail.kind)?"Put it right…":"Try again"};
   if(dirty)return {k:"pending",head:"Changes waiting for GitHub",detail:(p?"They are sent shortly after you stop.":"They are sent when you press Save now.")+big};
   return bases.has(state.pid)?{k:"saved",head:"Saved on GitHub",detail:(n.at?"The last change was saved "+when(n.at)+".":"Nothing is waiting.")+big}:{k:"saving",head:"Looking at GitHub…",detail:""};
 }
-async function saveNow(){if(!on())return true;fail=null;restUntil=0;if(ask0){door("ask");return false;}if(!bases.has(state.pid)){await look();if(ask0)return false;}if(!dirty&&!busy&&text0!==null&&lsEditorSnapshots.stringify(state)===text0)return !fail;return save({now:true});}
+async function saveNow(){if(!on())return true;fail=null;restUntil=0;if(ask0){door("ask");return false;}if(!bases.has(state.pid)){await look();if(ask0)return false;}if(incoming)return sendAll();if(!dirty&&!busy&&text0!==null&&lsEditorSnapshots.stringify(state)===text0)return !fail;dirty=true;return sendAll();}
 
 /* in the Saving menu */
 function inMenu(pop){
-  const box=pop.querySelector(".sv5-git");if(!box)return;const v=view(),key=[v.k,v.head,v.detail,v.act,!!set,!!fileOf()].join("|");if(box.dataset.key===key)return;const had=box.contains(document.activeElement)&&document.activeElement.className;box.dataset.key=key;box.replaceChildren(E("legend","","On GitHub"));
+  const box=pop.querySelector(".sv5-git");if(!box)return;const v=view(),key=[v.k,v.head,v.detail,v.act,!!set,!!fileOf(),[...mates.values()].map(x=>x.name+x.at)].join("|");if(box.dataset.key===key)return;const had=box.contains(document.activeElement)&&document.activeElement.className;box.dataset.key=key;box.replaceChildren(E("legend","","On GitHub"));
   if(!set){box.append(E("p","gh-hint gh-first","Also keep the course in a private project of your own on GitHub, saved while you edit."),link0("Set it up…",()=>go("setup")));}
   else{
     const l=E("label","sv5-opt"),i=E("input"),b=E("span","sv5-box"),w=E("span","sv5-ow");i.type="checkbox";i.checked=on();b.setAttribute("aria-hidden","true");b.innerHTML=pic('<path d="m5.5 12.5 4.2 4.2 8.8-9.4"/>',12);
     w.append(E("b","","Save this course on GitHub"));if(on()&&fileOf()){const s=E("small","gh-say",v.head+(v.detail?". "+v.detail:""));s.dataset.k=v.k;w.append(s);}l.append(i,b,w);i.addEventListener("change",()=>turn(i.checked));box.append(l);
+    const m=on()?[...mates.values()].filter(x=>Date.now()-x.at<36e5).sort((x,y)=>y.at-x.at).slice(0,4):[];if(m.length){const u=E("ul","gh-mates");m.forEach(x=>{const li=E("li");li.append(E("b","",x.name),E("small","","saved "+when(x.at)+(x.what?": "+x.what:"")));u.append(li);});box.append(E("p","gh-hint","Also working on this course"),u);}
     const r=E("div","gh-links");if(v.act)r.append(link0(v.act,()=>v.act==="Try again"?saveNow():go(v.act==="Put it right…"?"setup":"ask")));r.append(link0("Courses and older versions…",()=>go("list")));if(on()&&!fileOf())r.append(link0("Also keep a file on this computer…",()=>{try{lsSave502.close(false);}catch(e){}toggleAutosave();}));box.append(r);
   }
   if(had){const f=[...box.querySelectorAll("button,input")].find(n=>n.className===had);if(f)f.focus({preventScroll:true});}
@@ -145400,7 +145601,7 @@ function door(name,o){
       else if(e.key==="Tab"){const f=[...card.querySelectorAll("button,input,a[href]")].filter(n=>!n.disabled&&n.offsetParent!==null);if(!f.length)return;const k=f.indexOf(document.activeElement);if(e.shiftKey&&k<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(k<0||k===f.length-1)){e.preventDefault();f[0].focus();}}}};
     back.addEventListener("mousedown",e=>{if(e.target===back)shut();});document.addEventListener("keydown",win.keys,true);document.body.append(back);
   }
-  win.name=name;win.hold=false;draw();VIEWS[name](o||{});const f=win.card.querySelector("[data-first]")||win.card;try{f.focus({preventScroll:true});}catch(e){}
+  win.name=name;win.hold=false;draw();VIEWS[name](o||{});if(!win)return;const f=win.card.querySelector("[data-first]")||win.card;try{f.focus({preventScroll:true});}catch(e){}
 }
 function frame(title,sub,back0){
   const h=E("header","pl5-head"),t=E("span","pl5-tile"),w=E("div","pl5-words"),ti=E("h2","pl5-title",title),x=E("button","pl5-x"),b=E("div","ghw-body"),f=E("footer","pl5-foot ghw-foot");ti.id="ghwTitle";t.innerHTML=pic(CLOUD,18);t.setAttribute("aria-hidden","true");
@@ -145495,13 +145696,17 @@ const VIEWS={
   },
   ask(){
     const a=ask0;if(!a){door("list");return;}
-    const two=a.open||!a.known,{b,f}=frame(two?"Two different versions":"GitHub has newer work",str(state.title||"Course")),row=(t,s)=>{const r=E("div","ghw-sec");r.append(E("b","",t),E("small","",s));b.append(r);};
+    const two=a.open||!a.known,{b,f}=frame(a.clash&&a.clash.length?a.by?"You and "+a.by+" changed the same place":"The same place was changed twice":two?"Two different versions":"GitHub has newer work",str(state.title||"Course")),row=(t,s)=>{const r=E("div","ghw-sec");r.append(E("b","",t),E("small","",s));b.append(r);};
     row("On GitHub","Saved "+when(a.at)+(a.by?" by "+a.by:"")+(a.known&&a.far.length?". Changed there: "+a.names(a.far,true):!a.known&&a.names(a.far,true)?". Different from the one here in: "+a.names(a.far,true):""));
     row("Open here",a.open?"Changed here: "+a.names(a.near):a.known?"An older state of the same course.":"Different from the one on GitHub in: "+(a.names(a.far)||"small things"));
     if(a.word)b.append(Object.assign(E("p","ghw-note is-bad",a.word),{}));b.append(E("p","ghw-p",two?"Whatever you choose, the other version stays in the list of older versions.":"Open it to go on where the work stopped."));
-    const theirs=()=>during("Opening the version from GitHub",()=>settle("theirs").then(done)),mine=()=>during("Saving this version",()=>settle("mine").then(done)),both=()=>during("Putting the two together",()=>settle("both").then(done));
+    const theirs=()=>during("Opening the version from GitHub",()=>settle("theirs").then(done)),mine=()=>during("Saving this version",()=>settle("mine").then(done)),both=()=>during("Putting the two together",()=>settle("both",picks).then(done)),picks={};
     function done(r){if(ask0)setTimeout(()=>door("ask"),0);else if(!r&&fail)throw fail;return r;}
-    if(canJoin(a)){f.classList.add("ghw-3");f.append(btn("Keep this one",mine),btn("Open the one from GitHub",theirs),btn("Put both together",both,true));}
+    if(canJoin(a)&&a.clash.length){
+      b.lastChild.textContent="Everything else is put together by itself. Choose for "+(a.clash.length===1?"the one place":"the "+a.clash.length+" places")+" that both of you changed; the other text stays in the list of older versions.";
+      a.clash.forEach((x,i)=>{picks[x.id]="mine";const g=E("fieldset","ghw-clash");g.append(E("legend","",x.where));
+        [["mine","Yours",x.mine],["theirs",a.by||"On GitHub",x.theirs]].forEach(([v,t,q])=>{const l=E("label","ghw-side"),r=E("input"),w=E("span","ghw-w");r.type="radio";r.name="ghwc"+i;r.value=v;r.checked=v==="mine";r.addEventListener("change",()=>{picks[x.id]=v;});w.append(E("b","",t),E("small","",q));l.append(r,w);g.append(l);});b.append(g);});}
+    if(canJoin(a)){f.classList.add("ghw-3");f.append(btn("Only my version",mine),btn(a.by?"Only the version of "+a.by:"Only the version on GitHub",theirs),btn("Put both together",both,true));}
     else if(two)f.append(btn("Keep the one open here",mine),btn("Open the one from GitHub",theirs,!a.known));
     else f.append(btn("Keep the one open here",mine),btn("Open the newer one",theirs,true));
     f.lastChild.setAttribute("data-first","");
@@ -145509,10 +145714,11 @@ const VIEWS={
 };
 
 /* ---------- a quiet line at the bottom, only when the teacher is needed ---------- */
-let strip=null,later="",told="";
-function tell(t){told=t;draw();}
+let strip=null,later="",told="",toldT=0;
+function tell(t,ms){told=t;draw();clearTimeout(toldT);if(ms)toldT=setTimeout(()=>{if(told===t){told="";draw();}},ms);}
 function bar(){
   let v=null;if(told)v={id:"t"+told,t:told,no:"Close",x:()=>{told="";}};
+  else if(incoming&&!step0&&Date.now()-incoming.since>6e4)v={id:"i"+incoming.since,t:(incoming.by||"Another window")+" saved changes. They come in when you pause or close this window.",go:"Bring them in now",f:()=>{sendAll();}};
   else if(ask0&&!step0)v={id:"a"+ask0.commit+ask0.open,t:ask0.open||!ask0.known?"The version on GitHub and the one open here are different.":"GitHub has newer work on this course, saved "+when(ask0.at)+(ask0.by?" by "+ask0.by:"")+".",go:ask0.open||!ask0.known?"Choose…":"Open it…",f:()=>door("ask")};
   else if(fail&&!/^(net|busy|limit)$/.test(fail.kind)&&(fail.kind!=="other"||tries>2))v={id:"f"+fail.kind,t:"Not saved on GitHub: "+fail.message,go:/^(key|right|gone|public)$/.test(fail.kind)?"Put it right…":"Try again",f:()=>/^(key|right|gone|public)$/.test(fail.kind)?door("setup"):saveNow()};
   if(!v||v.id===later||win||home||!teacher()||document.body.classList.contains("ls-previewing")){if(strip){strip.remove();strip=null;}return;}
@@ -145528,7 +145734,7 @@ function shelf(){
 }
 function start(){if(hosted){try{setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);current="";settle1();if(set&&wanted())startPage(true);}catch(e){oops(e,"start");settle1();}return;}try{if(state&&state._gh){window.__lsGitMark=state._gh;delete state._gh;}}catch(e){}adopt();current="";course();setInterval(()=>{try{beat();}catch(e){oops(e,"beat");}},2500);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(start,1500));else setTimeout(start,1500);
-window.lsGit={get hosted(){return hosted;},get athome(){return athome;},open:()=>door(set?"list":"setup"),door,view,inMenu,shelf,saveNow,on,get me(){return on()?me():null;},get linked(){return !!set;},get dirty(){return dirty;},_t:{set:()=>set,look:()=>look(),save,beat,get ask(){return ask0;},get fail(){return fail;},bases,settle,whole,versions,courses,cut,pieces,openCourse,goBack}};
+window.lsGit={get hosted(){return hosted;},get athome(){return athome;},open:()=>door(set?"list":"setup"),door,view,inMenu,shelf,saveNow,on,rebase,get me(){return on()?me():null;},get linked(){return !!set;},get dirty(){return dirty;},_t:{set:()=>set,look:()=>look(),save,beat,get ask(){return ask0;},get fail(){return fail;},bases,settle,get incoming(){return incoming;},takeIn,weave,m3,sent,mates,sendAll,whole,versions,courses,cut,pieces,openCourse,goBack}};
 /* ---------- the hub opened through a link: no course inside, a start page instead ---------- */
 /* The online editor is this same file with an empty course in it ("_home"), so that a public page holds nothing of the
    courses. They come from the private project; the address ends with the sign of the open one, so each has its own link. */
